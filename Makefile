@@ -1,0 +1,231 @@
+# Makes the five Lisa Office System install diskettes from the CHM source, in
+# the izlisa emulator. `make` runs every step that is out of date:
+#
+#   fetch     every external input, before anything is built: checks that
+#             lisa-source.zip is there, clones izlisa and Alex's repository
+#             and builds izlisa, downloads Apple's diskettes; the targets
+#             below all start with it
+#   workshop  the Workshop 3.0 from its diskettes 1-6 (disk 1 with the
+#             large-disk ProFile driver) on a blank 65,488-block ProFile
+#   setup     (host) the build disk: the patched source, Alex's exec files and
+#             ours, and ChangeSeg, ALERT, the small fonts and the bad page
+#             message from Apple's diskettes, written on a copy of the
+#             Workshop disk
+#   build     <LOS/BUILD: everything the diskettes hold
+#   disks     <ALEX/PACK/OFFICE, then disks 1 to 5: out/disks/LOS1-5.dc42
+#   test      install from those on a blank 10 MB ProFile and start it
+#             (default; out/disks/installed-10MB.image)
+#   clean     remove out/, everything made here
+#   distclean also what was fetched: fetched/
+#
+# Each step writes one file (out/disks/.made for the five diskettes), so make
+# sees what is out of date. Each step starts from what the step before left
+# in out/checkpoints and is checked (scripts/host/checkimage.py and
+# checkdisk.py) before its output is kept, so a run that stopped early leaves
+# nothing behind that looks finished.
+
+SHELL := /bin/bash
+.SHELLFLAGS := -eo pipefail -c
+.ONESHELL:
+.DELETE_ON_ERROR:
+.NOTPARALLEL:
+.SUFFIXES:
+
+# The emulator and Alex's scripts, from GitHub at the commits used here
+IZLISA_REPO   := https://github.com/ivanizag/izlisa.git
+IZLISA_COMMIT := 238ffce2e9804daf241c4c44497735c1eb941cf4
+ALEX_REPO     := https://github.com/alexthecat123/LisaSourceCompilation.git
+ALEX_COMMIT   := e56247a93ba87b6228395266c8c404379c0da6f2
+# Apple's diskettes, downloaded into fetched/originals and checked against
+# SHA256SUMS
+MIRROR ?= https://bitsavers.mirrorservice.org/bits/Apple/Lisa
+OFFICE_ARCHIVE := Lisa_Office_System_3.1.7z
+
+R    := $(CURDIR)
+P    := $(R)/scripts/izlisa
+T    := $(R)/scripts/host
+X    := $(R)/scripts/exec
+O    := $(R)/fetched/originals
+IZLISA := $(R)/fetched/repositories/izlisa
+ALEX := $(R)/fetched/repositories/LisaSourceCompilation
+OUT  := $(R)/out
+EMU  := $(OUT)/bin/izlisa-headless
+UN7Z := $(OUT)/bin/un7z
+W    := $(OUT)/work
+C    := $(OUT)/checkpoints
+D    := $(OUT)/disks
+
+WS1 := $(O)/688-0036_Pascal_Workshop_3.0_1.dc42
+WS2_6 := $(foreach n,2 3 4 5 6,$(O)/688-00$(shell echo $$((35+$(n))))_Pascal_Workshop_3.0_$(n).dc42)
+# Workshop disk 1 with the large-disk ProFile driver
+WS1P := $(W)/$(basename $(notdir $(WS1))).patched.dc42
+WS7 := $(O)/688-0042_Pascal_Workshop_3.0_7.dc42
+WS9 := $(O)/688-0044_Pascal_Workshop_3.0_9.dc42
+OS1 := $(O)/682-0096-B_Office_System_3.1_1.dc42
+OS4 := $(O)/682-0099-B_Office_System_3.1_4.dc42
+# The files the build needs from Apple's diskettes, DISKETTE:NAME:LISANAME
+COPIES := $(WS7):ChangeSeg.Obj:ChangeSeg.Obj $(WS9):ALERT:ALERT \
+  $(OS1):FONT.HEUR:APIN/FONT.HEUR $(OS1):font.lib:APIN/FONT.LIB \
+  $(OS4):SYSTEM.BADPAGEMSG.LOTUS:system.BadPageMsg.lotus
+# The build disk's size: a multiple of 16, or the driver's interleave puts
+# some of the last pages past the end of the disk, and under 65,536, the
+# most the boot loader can read
+BUILD_BLOCKS := 65488
+
+SRC   := $(OUT)/source/.patched
+IZLISA_PIN := $(IZLISA)/.git/pinned-$(IZLISA_COMMIT)
+ALEX_PIN   := $(ALEX)/.git/pinned-$(ALEX_COMMIT)
+ALEX_FILES := $(shell find $(ALEX)/src -type f 2>/dev/null)
+EXEC_FILES := $(wildcard $(X)/*.TEXT)
+VOLTOOLS   := $(T)/lisavol.py $(T)/dc42vol.py $(T)/checkimage.py
+DISKS := $(D)/.made
+
+# script FILE: a scripts/izlisa/ emulator script as one -script argument
+script = "$$(tr '\n' ' ' < $(P)/$(1))"
+# izlisa with the build disk b.image
+RUN = timeout 3500 $(EMU) -pram "" -ram 2048 -profile b.image -frames 14000
+CHECK = python3 $(T)/checkimage.py
+
+.PHONY: all test fetch disks build setup workshop clean distclean help
+# the step names fetch first (in order, as .NOTPARALLEL), so a missing input
+# stops make before any step runs
+all test: fetch $(D)/installed-10MB.image
+disks: fetch $(DISKS)
+build: fetch $(C)/build.image
+setup: fetch $(C)/setup.image
+workshop: fetch $(C)/workshop.image
+fetch: $(R)/lisa-source.zip $(IZLISA_PIN) $(ALEX_PIN) $(EMU) \
+  $(WS1) $(WS2_6) $(WS7) $(WS9) $(OS1) $(OS4)
+help:
+	@sed -n '2,25s/^# \{0,1\}//p' $(R)/Makefile
+clean:
+	rm -rf $(OUT)
+distclean: clean
+	rm -rf $(R)/fetched
+
+$(W) $(C) $(D) $(O):
+	mkdir -p $@
+
+# ---- inputs
+
+# the CHM source release can't be fetched: it is downloaded by hand, after
+# accepting its license
+$(R)/lisa-source.zip:
+	@echo "lisa-source.zip is missing: download it from" >&2
+	@echo "https://info.computerhistory.org/apple-lisa-code and place it in $(R)" >&2
+	@exit 1
+
+# pin REPO COMMIT DIR: DIR a clone of REPO with COMMIT checked out (git only
+# touches the files that change, so make sees what a new commit changes)
+define pin
+[ -d $(3)/.git ] || git clone -q $(1) $(3)
+git -C $(3) cat-file -e $(2)^{commit} 2>/dev/null || git -C $(3) fetch -q origin
+git -C $(3) checkout -q $(2)
+touch $@
+endef
+
+$(IZLISA_PIN):
+	$(call pin,$(IZLISA_REPO),$(IZLISA_COMMIT),$(IZLISA))
+
+$(ALEX_PIN):
+	$(call pin,$(ALEX_REPO),$(ALEX_COMMIT),$(ALEX))
+
+$(EMU): $(IZLISA_PIN)
+	cd $(IZLISA) && go build -o $@ ./frontend/headless
+
+$(UN7Z): $(T)/un7z/main.go $(T)/un7z/go.mod $(T)/un7z/go.sum
+	cd $(T)/un7z && go build -o $@ .
+
+# keep a fetched file FILE.part as FILE if SHA256SUMS has its hash
+keep = [ "$$(sha256sum < $@.part | cut -d' ' -f1)" = \
+  "$$(grep ' $(notdir $@)$$' $(R)/SHA256SUMS | cut -d' ' -f1)" ] && mv $@.part $@
+
+$(O)/688-%.dc42: | $(O)
+	curl -fsS -o $@.part $(MIRROR)/workshop_3.0/$(notdir $@)
+	$(keep)
+
+$(O)/$(OFFICE_ARCHIVE): | $(O)
+	curl -fsS -o $@.part $(MIRROR)/office_3.x/$(notdir $@)
+	$(keep)
+
+# the Office System diskettes come in one archive; as secondary files, it and
+# un7z are made only when a diskette is missing, and never deleted
+.SECONDARY: $(O)/$(OFFICE_ARCHIVE) $(UN7Z)
+$(O)/682-%.dc42: $(O)/$(OFFICE_ARCHIVE) | $(UN7Z)
+	$(UN7Z) $< $(notdir $@) > $@.part
+	$(keep)
+
+# the CHM source, unzipped and patched with Alex's patch_files.py
+$(ALEX)/scripts/patch_files.py $(ALEX_FILES): | $(ALEX_PIN) ;
+
+$(SRC): $(R)/lisa-source.zip $(ALEX)/scripts/patch_files.py
+	rm -rf $(OUT)/source
+	mkdir -p $(OUT)/source
+	unzip -q $< -d $(OUT)/source -x '__MACOSX/*'
+	python3 -I $(ALEX)/scripts/patch_files.py $(OUT)/source/Lisa_Source/ | tail -1
+	touch $@
+
+# ---- steps
+
+$(WS1P): $(WS1) $(T)/patchcdprofile.py $(T)/blankdc42.py $(VOLTOOLS) | $(W)
+	python3 $(T)/patchcdprofile.py $< $@
+
+$(C)/workshop.image: $(WS1P) $(WS2_6) $(P)/workshop.script $(VOLTOOLS) | $(EMU) $(C)
+	cd $(W)
+	cp $(WS1P) w1.dc42
+	n=2; for f in $(WS2_6); do cp $$f w$$n.dc42; n=$$((n+1)); done
+	head -c $$(($(BUILD_BLOCKS)*532)) /dev/zero > b.image
+	timeout 2400 $(EMU) -pram "" -profile b.image -frames 3000 \
+	  -script $(call script,workshop.script) \
+	  w1.dc42 w2.dc42 w3.dc42 w4.dc42 w5.dc42 w6.dc42 w1.dc42 | tail -1
+	rm -f w?.dc42
+	$(CHECK) b.image --min 50 Code.Obj Assembler.Obj Linker.Obj system.os
+	mv b.image $@
+
+$(C)/setup.image: $(C)/workshop.image $(SRC) $(ALEX_FILES) $(EXEC_FILES) \
+  $(WS7) $(WS9) $(OS1) $(OS4) $(T)/stage.py $(T)/sourcelist.py \
+  $(T)/mkbuilddisk.py $(T)/checkdisk.py $(VOLTOOLS)
+	rm -rf $(OUT)/stage
+	python3 $(T)/stage.py $(OUT)/stage $(OUT)/source/Lisa_Source \
+	  $(ALEX)/src $(X)
+	python3 $(T)/mkbuilddisk.py $< $(OUT)/stage $@.tmp $(COPIES)
+	python3 $(T)/checkdisk.py $< $@.tmp $(OUT)/stage $(COPIES)
+	mv $@.tmp $@
+
+$(C)/build.image: $(C)/setup.image $(P)/build.script | $(EMU) $(W)
+	cd $(W)
+	cp $(C)/setup.image b.image
+	$(RUN) -script $(call script,build.script) -png build.png | tail -1
+	$(CHECK) b.image --new $(C)/setup.image 400 LCORBGLIB.OBJ
+	mv b.image $(C)/build.image
+
+$(DISKS): $(C)/build.image $(P)/disks.script $(T)/blankdc42.py | $(EMU) $(W) $(D)
+	cd $(W)
+	cp $(C)/build.image b.image
+	for n in 1 2 3 4 5; do python3 $(T)/blankdc42.py new$$n.dc42; done
+	python3 $(T)/blankdc42.py blank1.dc42
+	$(RUN) -script $(call script,disks.script) -png disks.png | tail -1
+	$(CHECK) new1.dc42 --min 20 SYSTEM.OS SYSTEM.SHELL SYSTEM.BT_PROFILE
+	$(CHECK) new2.dc42 --min 6 LCORBGLIB.OBJ SYS1LIB.OBJ
+	$(CHECK) new3.dc42 --min 5 SYS2LIB.OBJ TKLIB.OBJ
+	$(CHECK) new4.dc42 --min 27 SYSTEM.DMALERTSPHRASE 'shell.Office System'
+	$(CHECK) new5.dc42 --min 5 FONT.LIB
+	for n in 1 2 3 4 5; do mv new$$n.dc42 $(D)/LOS$$n.dc42; done
+	rm -f blank1.dc42 b.image
+	touch $@
+
+$(D)/installed-10MB.image: $(DISKS) $(P)/test.script | $(EMU) $(W)
+	cd $(W)
+	for n in 1 2 3 4 5; do cp $(D)/LOS$$n.dc42 inst$$n.dc42; done
+	head -c 10350592 /dev/zero > installed.image
+	timeout 2400 $(EMU) -pram "" -profile installed.image -frames 600 \
+	  -floppyboot -after 9000 -script $(call script,test.script) \
+	  inst1.dc42 inst2.dc42 inst3.dc42 inst4.dc42 inst5.dc42 inst1.dc42 | tail -1
+	rm -f inst?.dc42
+	$(CHECK) installed.image --min 50 system.os 'shell.Office System'
+	cp installed.image before-boot.image
+	timeout 900 $(EMU) -pram "" -profile installed.image -frames 1 \
+	  -script "idle=1800,100000" -png test-desktop.png | tail -1
+	$(CHECK) installed.image --new before-boot.image 1
+	rm -f before-boot.image
+	mv installed.image $@

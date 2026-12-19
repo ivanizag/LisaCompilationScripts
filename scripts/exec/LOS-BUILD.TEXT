@@ -1,0 +1,1 @@
+$EXEC{Builds everything for the five diskettes, then switches the Lisa off}$SUBMIT LOS/ALL$DOIT$SUBMIT LOS/OFF$ENDEXEC

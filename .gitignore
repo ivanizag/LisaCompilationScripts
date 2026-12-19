@@ -1,0 +1,8 @@
+# The CHM source release (Apple Academic License)
+lisa-source.zip
+
+# What make makes, or fetches
+/out/
+/fetched/
+
+__pycache__/
