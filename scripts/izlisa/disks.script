@@ -1,5 +1,5 @@
 forget click=148,109 60 click=549,149 6000
-type=R 1200 type=<ALEX/PACK/OFFICE| 350000 png=disks-packed.png
+type=R 1200 type=<ALEX/PACK/OFFICE| idle=16000,1000000 png=disks-packed.png
 disk=new1.dc42 3000 type=R 1200 type=<ALEX/MAKE/DISK1| 1200 type=| 600 png=disks-1.png
 disk=new2.dc42 3000 type=R 1200 type=<ALEX/MAKE/DISK2| 1200 type=| 600
 disk=new3.dc42 3000 type=R 1200 type=<ALEX/MAKE/DISK3| 1200 type=| 600

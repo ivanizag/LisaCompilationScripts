@@ -43,7 +43,7 @@ SHELL := /bin/bash
 
 # The emulator and Alex's scripts, from GitHub at the commits used here
 IZLISA_REPO   := https://github.com/ivanizag/izlisa.git
-IZLISA_COMMIT := 238ffce2e9804daf241c4c44497735c1eb941cf4
+IZLISA_COMMIT := 26d3d00391fd950c7ca2d13fb093653255241750
 ALEX_REPO     := https://github.com/alexthecat123/LisaSourceCompilation.git
 ALEX_COMMIT   := e56247a93ba87b6228395266c8c404379c0da6f2
 # Apple's diskettes, downloaded into fetched/originals and checked against
