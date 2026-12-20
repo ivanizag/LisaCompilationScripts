@@ -1,0 +1,67 @@
+100
+?
+Espere
+Alto
+Nota
+Atención
+Cancelar
+Aceptar
+
+1 note alert
+Impresora de margarita: ^L
+El Lisa no ha encontrado el mensaje que debería aparecer aquí.  Si
+no puede continuar, póngase en contacto con un técnico de servicio autorizado
+e indique el número ^N.
+
+;Alert Error .. never called by the PrMgr!
+2 stop alert
+Impresora de margarita: ^L
+El Lisa tiene dificultades para acceder a la
+información de impresión del disco de arranque.^L^L
+Consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Dificultad para acceder al disco».^L^L
+Si informa de este problema, indique el número ^1.
+
+5 caution insist alert
+Impresora de margarita: ^L
+Introduzca la siguiente hoja de papel, con el borde superior justo
+debajo de la barra sujetapapeles.^L^L
+Después levante la barra sujetapapeles para imprimir cerca del borde superior.^L
+Haga clic en Aceptar cuando esté listo.  Vuelva a bajar la barra sujetapapeles cuando
+se hayan impreso los primeros dos centímetros.^L^L
+Para detener ahora la impresión, haga clic en Cancelar.
+
+6 caution insist alert
+Impresora de margarita: ^L
+Si la impresora está imprimiendo, espere a que se detenga.  Después introduzca la siguiente hoja de papel, con el
+borde superior justo debajo de la barra sujetapapeles.  Haga clic en Aceptar cuando el papel esté colocado.^L^L
+Para detener ahora la impresión, haga clic en Cancelar.
+
+7 caution insist alert
+Impresora de margarita: ^L
+El Lisa va a hacer retroceder el papel para imprimir cerca del
+borde superior de la página.  Si es la primera hoja del montón, levante
+la barra sujetapapeles para evitar atascos.^L^L
+Haga clic en Aceptar cuando esté listo.  Vuelva a bajar la barra sujetapapeles cuando
+se hayan impreso los primeros dos centímetros.^L^L
+Para detener ahora la impresión, haga clic en Cancelar.
+
+8 note alert
+Impresora de margarita: ^L
+La impresora de margarita necesita una margarita, un papel o un alimentador de papel
+distintos de los usados la última vez.  En cuanto haya hecho
+los cambios necesarios, haga clic en Aceptar.^L^L
+
+9 caution cancel alert
+Impresora de margarita: ^L
+El Lisa tiene dificultades para imprimir el documento en la impresora
+de margarita.  Compruebe que la impresora está encendida, que los cables están bien conectados,
+que las tapas de la impresora están bien cerradas, que no se ha acabado la cinta
+y que el indicador READY no parpadea.  Para cancelar ahora la impresión,
+haga clic en Cancelar.^L^L
+
+0
+
+;Change Log:
+;  1/17/84 BH: Alert phrase file for background parent print process.
+

@@ -1,0 +1,71 @@
+100
+?
+Espere
+Alto
+Nota
+Atención
+Cancelar
+Aceptar
+
+1 note alert
+El Lisa no ha encontrado el mensaje que debería aparecer aquí.  Si
+no puede continuar, póngase en contacto con un técnico de servicio autorizado
+e indique el número ^N.
+
+;Alert Error .. never called by the PrMgr!
+2 stop alert
+El Lisa tiene dificultades para acceder a la
+información de impresión del disco de arranque.^L^L
+Consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Dificultad para acceder al disco».^L^L
+Si informa de este problema, indique el número ^1.
+
+;Not enough disk space left to spool.  PrDocStart/PrPageStart
+5 stop alert
+No queda espacio suficiente en el disco de arranque
+para terminar de preparar el documento para la impresión.  Tire
+documentos que ya no necesite o mueva algunos documentos a otro disco para
+dejar más espacio.^L^L  Consulte el manual del Office System, Apéndice A,
+Mensajes de error del Office System, en «Espacio insuficiente en el disco».^L^L
+
+;Specified pages outside of page range of document. PrDocStart
+6 note alert
+El documento seleccionado no se imprimirá porque no
+contiene ninguna página dentro del intervalo de páginas indicado.^L^L
+
+;Spooling
+7 wait alert
+Se está preparando «^1» para la impresión.^L^L
+Para detener la impresión ahora, mantenga pulsada la tecla Apple mientras escribe un punto.^L^L
+
+;No printer, but you may choose another
+8 ask alert
+La impresora indicada para este documento no está conectada.  Puede cancelar ahora
+o volver a dar formato al documento eligiendo otra impresora.^L^L
+^!Cancelar^?Cambiar impresora…
+
+;No printer, no choice
+9 stop alert
+Este documento no se puede imprimir porque la impresora para la que
+tiene formato no está disponible en este Lisa.^L^L
+
+;The world has ended.
+10 stop alert
+Falta el software necesario para imprimir o está dañado.^L^L
+Tendrá que volver a instalar el software del Lisa Office System.  Consulte el
+manual del Lisa Office System, capítulo 8, Solución de problemas, en «Reparación
+del disco».  Si informa de este problema, indique el número ^1.^L
+
+;Not enough disk space to make more than one copy
+11 caution cancel alert
+No se pueden imprimir varias copias del documento porque no
+queda espacio suficiente en el disco de arranque.^L^L  Puede dejar más espacio
+tirando documentos que ya no necesite o moviendo algunos documentos a otro
+disco.  Si desea hacerlo antes de imprimir, haga clic en Cancelar.^L^L  Si
+desea imprimir ahora una sola copia, haga clic en Aceptar.^L
+
+0
+
+;Change Log:
+;  4/10/84 BH: Changes made as requested by NPR.
+;  1/13/84 BH: Completely rewritten for spring release.

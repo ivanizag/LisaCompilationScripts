@@ -1,0 +1,66 @@
+100
+?
+Espere
+Alto
+Nota
+Atención
+Cancelar
+Aceptar
+
+;
+1 Note Alert
+Imagewriter / || DMP:^L
+El Lisa no ha encontrado el mensaje que debería aparecer aquí. Si no puede
+continuar, póngase en contacto con un técnico de servicio autorizado e indique el
+número ^N.
+
+;Alert Error ,,, never called by the PrMgr.
+2  Stop Alert
+Imagewriter / || DMP:^L
+El Lisa tiene dificultades técnicas para acceder a la información de impresión del disco de arranque.^L^L
+Consulte el manual del Lisa Office System, Apéndice A, Mensajes de error del Office System, en
+«Dificultad para acceder al disco». ^l^l
+Si informa de este problema, indique el número 1.
+
+;Next sheet dirty DMZ alert
+5 caution insist alert
+Imagewriter / || DMP:^L
+Introduzca la siguiente hoja de papel y levante la barra sujetapapeles para imprimir
+cerca del borde superior del papel.^L
+Haga clic en Aceptar cuando el papel esté colocado.
+Vuelva a bajar la barra sujetapapeles cuando se hayan impreso los primeros dos centímetros.
+Para detener ahora la impresión, haga clic en Cancelar.^L^L
+
+;Disconnect alert
+6 Caution insist alert
+Imagewriter / || DMP:^L
+El Lisa tiene dificultades para imprimir el documento. Compruebe lo siguiente:^L
+¿Está encendida la impresora?^L
+¿Hay papel en la impresora?^L
+¿Están bien conectados los cables?^L
+Si tiene una impresora serie, ¿tiene un cable de módem nulo?^L
+Para detener ahora la impresión, haga clic en Cancelar.^L^L
+
+;Change feeder or PageSize.
+7 Note alert
+Imagewriter / || DMP:^L
+El tipo de papel de este documento es distinto del del documento anterior. Compruebe que
+el papel que está usando coincide con lo elegido en el cuadro de diálogo Imprimir...
+
+; Not enough room to print.
+8 Stop Alert
+Imagewriter / || DMP:^L
+El Lisa no puede imprimir el documento porque no hay espacio suficiente en el disco de arranque. Puede dejar
+más espacio tirando documentos que ya no necesite o moviendo algunos documentos a otro disco. Consulte el manual del Lisa
+Office System, Apéndice A, Mensajes de error del Office System, en «Espacio insuficiente en el disco».
+
+;Print files are screwed up.
+9 Stop Alert
+Imagewriter / || DMP:^L
+El Lisa ha encontrado un error irrecuperable y no podrá imprimir el documento en este
+momento.
+
+0
+
+;Change Log:
+;  2/27/84 EZ Made cialerts from parentalerts.

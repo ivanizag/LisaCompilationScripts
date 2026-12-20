@@ -25,6 +25,8 @@
 # The same in Spanish, with the message files of messages/es:
 #   all_es    text_es, disks_es and test_es: out/disks/es/
 #
+#   all_languages  all for every folder of messages/: out/disks/NAME/
+#
 # Other targets:
 #   help      lists the targets
 #   clean     removes out/, everything made
@@ -115,7 +117,7 @@ RUN = timeout 3500 $(EMU) -pram "" -ram 2048 -profile b.image -frames 14000
 CHECK = python3 $(T)/checkimage.py
 
 .PHONY: all test fetch disks text pack build setup workshop clean distclean help \
-  all_es test_es disks_es text_es
+  all_es test_es disks_es text_es all_languages
 # the step names fetch first (in order, as .NOTPARALLEL), so a missing input
 # stops make before any step runs
 all test: fetch $(DD)/installed-10MB.image
@@ -124,6 +126,10 @@ text: fetch $(TEXT)
 # all_es is all with MESSAGES=es, and so on
 all_es test_es disks_es text_es:
 	$(MAKE) --no-print-directory MESSAGES=es $(@:_es=)
+all_languages:
+	for l in $(notdir $(wildcard $(R)/messages/*)); do
+	  $(MAKE) --no-print-directory MESSAGES=$$l all
+	done
 pack: fetch $(C)/pack.image
 build: fetch $(C)/build.image
 setup: fetch $(C)/setup.image

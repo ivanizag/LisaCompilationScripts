@@ -1,0 +1,98 @@
+2
+   4  << Ci Format CkFm >> Format: cMu comment/muID  cBtn iBtnUsr comment/h v dh dv R fam BIQAT Label
+   0     4    0
+-660  -320  -90  -30 =   0 bicCR Aceptar
+-660     2  -90  -30 =   0 bicCr Cancelar
+-475  -320 -150  -30 =   0 bicCr Otra impresora...
+   0     0    0    0 =   0 bilIs Formato para la impresora ImageWriter - /
+   0     0    0    0 R   0 bilIs ....+....+....+....+....+....+/
+
+  0      7    1
+  0    -25    0    0 =   0 bilIs Tamaño del papel
+-25    -50   15   10 =   4 biRCs Carta (8,5 x 11")
+-25    -70   15   10 =   4 biRCs Legal (8,5 x 14")
+  0      0    0    0 =   0 bilIs  /
+-25    -90   15   10 =   4 biRCs A4 (210 x 297 mm)
+-25   -110   15   10 =   4 biRCs 210 mm x 12"
+  0      0    0    0 =   0 bilIs  /
+-25   -130   15   10 =   4 biRCs Tamaño especial
+
+   1    20    0
+-363   -35    0    0 =   7 BilIs Medidas del tamaño especial:
+-400   -53    0    0 =   7 BilIs Ancho:
+-460   -53    0    0 =   7 bicNs ...4/
+  -5     0    0    0 R   7 bilIs pulgadas
+ -10     0    0    0 R   7 bicNs ...4/
+  -5     0    0    0 R   7 bilIs 16avos
+-487   -85    0    0 =   7 bIlIs o
+ -10     0    0    0 R   7 bicNs ...4/
+  -5     0    0    0 R   7 bilIs mm
+-400  -120    0    0 =   7 BilIs Alto:
+-460  -120    0    0 =   7 bicNs ...4/
+  -5     0    0    0 R   7 bilIs pulgadas
+ -10     0    0    0 R   7 bicNs ...4/
+  -5     0    0    0 R   7 bilIs 16avos
+-487  -152    0    0 =   7 bIlIs o
+ -10     0    0    0 R   7 bicNs ...4/
+  -5     0    0    0 R   7 bilIs mm
+-640   -69    0    0 =   7 bIlIs (Ancho máximo) /
+-640  -136    0    0 =   7 bIlIs (Alto máximo) /
+-640   -69    0    0 =   7 bIlIs (Ancho mínimo) /
+-640  -136    0    0 =   7 bIlIs (Alto mínimo) /
+
+   0     5    0
+   0  -155    0    0 =   0 bilIs Orientación del papel y la impresión
+ -18  -185    0    0 =  22 bicKs 12 13
+ -10     0    0    0 R  22 bicKs 83 13
+ -10     0    0    0 R  22 bicKs 82 81
+ -10     0    0    0 R  22 bicKs 80 81
+   0  -155    0    0 =   0 bilIs Orientación de la impresión
+
+   0    2    1
+   0 -250    0    0 =  0 bilIs Calidad de impresión
+ -25 -275   15   10 =  4 biRCs Alta resolución
+  10    0   15   10 R  4 biRCs Baja resolución
+
+   4  << Ci Ins CkFm >> Format: cMu comment/muID  cBtn iBtnUsr comment/h v dh dv R fam BIQAT Label
+   0    4    1
+-650 -182 -100  -30 =  0 bicCr Aceptar
+-650    2 -100  -30 =  0 bicCR Cancelar
+   0     0    0    0 =   0 bilIs  /
+   0     0    0    0 =   0 bilIs Imprimir en la impresora ImageWriter - /
+   0     0    0    0 R   0 bilIs ....+....+....+....+....+....+/
+
+   2    1    0
+ -25  -25   15   10 =  4 biRCs Calidad final
+  10    0   15   10 R  4 biRCs Borrador rápido (solo texto)
+
+   0    2    1
+   0  -50    0    0 =  0 bilIs Alimentación del papel
+ -25  -75   15   10 =  4 biRCs Papel continuo
+  10    0   15   10 R  4 biRCs Hojas sueltas
+
+   0   10    1
+   0 -100    0    0 =  0 bilIs Número de copias
+ -25 -125   21   14 =  7 bicCs 1
+   4    0   21   14 R  7 bicCs 2
+   4    0   21   14 R  7 bicCs 3
+   4    0   21   14 R  7 bicCs 4
+   4    0   21   14 R  7 bicCs 5
+   4    0   21   14 R  7 bicCs 6
+   4    0   21   14 R  7 bicCs 7
+   4    0   21   14 R  7 bicCs 8
+   4    0   21   14 R  7 bicCs 9
+   4    0   21   14 R  7 bicCs 10
+
+   1    5    1
+   0 -157    0    0 =  0 bilIs Páginas que imprimir
+ -25 -182   15   10 =  4 biRCs Todas
+ -15    0   15   10 R  4 biRCs Solo las páginas:
+  -5    0    0    0 R  4 bicNs ....+...1/
+  -5    0    0    0 R  4 bilIs Hasta:
+  -5    0    0    0 R  4 bicNs ....+...1/
+
+   0  << dummy CkFm >> Format: cMu comment/muID  cBtn iBtnUsr comment/h v dh dv R fam BIQAT Label
+   0    1    0
+   0    0    0    0 =  0 bilIs ....+....+....+....+....+....+....+....+
+   0    0    0    0 =  0 bilIs ....+....+....+....+....+....+....+....+
+

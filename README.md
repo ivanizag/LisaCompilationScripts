@@ -41,6 +41,7 @@ The full build does all these steps:
 The same in Spanish, with the message files of messages/es:
 - `make all_es`: runs `text_es`, `disks_es` and `test_es`, into `out/disks/es/`. The steps
             before `text` are shared with the English build, so only those three run.
+- `make all_languages`: runs `all` for every folder of messages/, into `out/disks/NAME/`.
 
 Other targets are:
 - `make help` lists the targets; each step below is one.
