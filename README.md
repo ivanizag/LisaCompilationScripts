@@ -16,7 +16,7 @@ Then run `make`. The result will be the five Lisa Office System install diskette
 
 ## Build steps
 
-The build needs `make`, `bash`, `git`, `go`, `curl`, `unzip` and `python3`. I may work on a docker based build eventually.
+The build needs GNU `make` (3.81, the one macOS has, or later), `bash`, `git`, `go`, `curl`, `unzip`, `shasum` and `python3`. I may work on a docker based build eventually.
 
 The full build does all these steps:
 - `make fetch`: prepares every external input, before anything is built: checks that

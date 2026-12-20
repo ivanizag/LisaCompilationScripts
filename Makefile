@@ -44,9 +44,10 @@
 # out/disks/NAME/), so the languages don't replace each other: the _es
 # targets are make MESSAGES=es.
 
-SHELL := /bin/bash
-.SHELLFLAGS := -eo pipefail -c
-.ONESHELL:
+# Works with GNU make 3.81, the one macOS has: a recipe that needs one shell
+# for several commands (a cd) joins them with ; and \, and -e and pipefail
+# come with SHELL
+SHELL := /bin/bash -eo pipefail
 .DELETE_ON_ERROR:
 .NOTPARALLEL:
 .SUFFIXES:
@@ -113,7 +114,7 @@ DISKS := $(DD)/.made
 # script FILE: a scripts/izlisa/ emulator script as one -script argument
 script = "$$(tr '\n' ' ' < $(P)/$(1))"
 # izlisa with the build disk b.image
-RUN = timeout 3500 $(EMU) -pram "" -ram 2048 -profile b.image -frames 14000
+RUN = $(EMU) -pram "" -ram 2048 -profile b.image -frames 14000
 CHECK = python3 $(T)/checkimage.py
 
 .PHONY: all test fetch disks text pack build setup workshop clean distclean help \
@@ -127,8 +128,8 @@ text: fetch $(TEXT)
 all_es test_es disks_es text_es:
 	$(MAKE) --no-print-directory MESSAGES=es $(@:_es=)
 all_languages:
-	for l in $(notdir $(wildcard $(R)/messages/*)); do
-	  $(MAKE) --no-print-directory MESSAGES=$$l all
+	for l in $(notdir $(wildcard $(R)/messages/*)); do \
+	  $(MAKE) --no-print-directory MESSAGES=$$l all; \
 	done
 pack: fetch $(C)/pack.image
 build: fetch $(C)/build.image
@@ -177,7 +178,7 @@ $(UN7Z): $(T)/un7z/main.go $(T)/un7z/go.mod $(T)/un7z/go.sum
 	cd $(T)/un7z && go build -o $@ .
 
 # keep a fetched file FILE.part as FILE if SHA256SUMS has its hash
-keep = [ "$$(sha256sum < $@.part | cut -d' ' -f1)" = \
+keep = [ "$$(shasum -a 256 < $@.part | cut -d' ' -f1)" = \
   "$$(grep ' $(notdir $@)$$' $(R)/SHA256SUMS | cut -d' ' -f1)" ] && mv $@.part $@
 
 $(O)/688-%.dc42: | $(O)
@@ -211,15 +212,15 @@ $(WS1P): $(WS1) $(T)/patchcdprofile.py $(T)/blankdc42.py $(VOLTOOLS) | $(W)
 	python3 $(T)/patchcdprofile.py $< $@
 
 $(C)/workshop.image: $(WS1P) $(WS2_6) $(P)/workshop.script $(VOLTOOLS) | $(EMU) $(C)
-	cd $(W)
-	cp $(WS1P) w1.dc42
-	n=2; for f in $(WS2_6); do cp $$f w$$n.dc42; n=$$((n+1)); done
-	head -c $$(($(BUILD_BLOCKS)*532)) /dev/zero > b.image
-	timeout 2400 $(EMU) -pram "" -profile b.image -frames 3000 \
+	cd $(W); \
+	cp $(WS1P) w1.dc42; \
+	n=2; for f in $(WS2_6); do cp $$f w$$n.dc42; n=$$((n+1)); done; \
+	head -c $$(($(BUILD_BLOCKS)*532)) /dev/zero > b.image; \
+	$(EMU) -pram "" -profile b.image -frames 3000 \
 	  -script $(call script,workshop.script) \
-	  w1.dc42 w2.dc42 w3.dc42 w4.dc42 w5.dc42 w6.dc42 w1.dc42 | tail -1
-	rm -f w?.dc42
-	$(CHECK) b.image --min 50 Code.Obj Assembler.Obj Linker.Obj system.os
+	  w1.dc42 w2.dc42 w3.dc42 w4.dc42 w5.dc42 w6.dc42 w1.dc42 | tail -1; \
+	rm -f w?.dc42; \
+	$(CHECK) b.image --min 50 Code.Obj Assembler.Obj Linker.Obj system.os; \
 	mv b.image $@
 
 $(C)/setup.image: $(C)/workshop.image $(SRC) $(ALEX_FILES) $(EXEC_FILES) \
@@ -233,19 +234,19 @@ $(C)/setup.image: $(C)/workshop.image $(SRC) $(ALEX_FILES) $(EXEC_FILES) \
 	mv $@.tmp $@
 
 $(C)/build.image: $(C)/setup.image $(P)/build.script | $(EMU) $(W)
-	cd $(W)
-	cp $(C)/setup.image b.image
-	$(RUN) -script $(call script,build.script) -png build.png | tail -1
-	$(CHECK) b.image --new $(C)/setup.image 400 LCORBGLIB.OBJ
+	cd $(W); \
+	cp $(C)/setup.image b.image; \
+	$(RUN) -script $(call script,build.script) -png build.png | tail -1; \
+	$(CHECK) b.image --new $(C)/setup.image 400 LCORBGLIB.OBJ; \
 	mv b.image $(C)/build.image
 
 # PACKSEG packs the code of the programs and libraries, as ALEX/PACK/OFFICE
 $(C)/pack.image: $(C)/build.image $(P)/pack.script | $(EMU) $(W)
-	cd $(W)
-	cp $(C)/build.image b.image
-	$(RUN) -script $(call script,pack.script) -png pack.png | tail -1
+	cd $(W); \
+	cp $(C)/build.image b.image; \
+	$(RUN) -script $(call script,pack.script) -png pack.png | tail -1; \
 	$(CHECK) b.image --new $(C)/build.image 24 APIN/SYSTEM.OS_PACKED \
-	  APIN/LISADESK_PACKED.OBJ APIN/CALC_PACKED.OBJ
+	  APIN/LISADESK_PACKED.OBJ APIN/CALC_PACKED.OBJ; \
 	mv b.image $(C)/pack.image
 
 # the message files of messages/$(MESSAGES) written by the host as MSG/...,
@@ -259,41 +260,41 @@ $(TEXT): $(C)/pack.image $(MSG_FILES) $(TEXT_EXEC) $(P)/text.script \
 	python3 $(T)/stagetext.py $(MSG) $(TEXT_EXEC) $(OUT)/text
 	python3 $(T)/mkbuilddisk.py $< $(OUT)/text $(W)/b.image
 	python3 $(T)/checkdisk.py $< $(W)/b.image $(OUT)/text
-	cd $(W)
-	cp b.image before-text.image
-	$(RUN) -script $(call script,text.script) -png text.png | tail -1
-	python3 $(T)/checktext.py before-text.image b.image $(TEXT_EXEC)
-	rm before-text.image
+	cd $(W); \
+	cp b.image before-text.image; \
+	$(RUN) -script $(call script,text.script) -png text.png | tail -1; \
+	python3 $(T)/checktext.py before-text.image b.image $(TEXT_EXEC); \
+	rm before-text.image; \
 	mv b.image $@
 
 $(DISKS): $(TEXT) $(P)/disks.script $(T)/blankdc42.py | $(EMU) $(W) $(DD)
-	cd $(W)
-	cp $(TEXT) b.image
-	for n in 1 2 3 4 5; do python3 $(T)/blankdc42.py new$$n.dc42; done
-	python3 $(T)/blankdc42.py blank1.dc42
-	$(RUN) -script $(call script,disks.script) -png disks.png | tail -1
-	$(CHECK) new1.dc42 --min 20 SYSTEM.OS SYSTEM.SHELL SYSTEM.BT_PROFILE
-	$(CHECK) new2.dc42 --min 6 LCORBGLIB.OBJ SYS1LIB.OBJ
-	$(CHECK) new3.dc42 --min 5 SYS2LIB.OBJ TKLIB.OBJ
-	$(CHECK) new4.dc42 --min 27 SYSTEM.DMALERTSPHRASE 'shell.Office System'
-	$(CHECK) new5.dc42 --min 5 FONT.LIB
-	for n in 1 2 3 4 5; do mv new$$n.dc42 $(DD)/LOS$$n.dc42; done
-	rm -f blank1.dc42 b.image
+	cd $(W); \
+	cp $(TEXT) b.image; \
+	for n in 1 2 3 4 5; do python3 $(T)/blankdc42.py new$$n.dc42; done; \
+	python3 $(T)/blankdc42.py blank1.dc42; \
+	$(RUN) -script $(call script,disks.script) -png disks.png | tail -1; \
+	$(CHECK) new1.dc42 --min 20 SYSTEM.OS SYSTEM.SHELL SYSTEM.BT_PROFILE; \
+	$(CHECK) new2.dc42 --min 6 LCORBGLIB.OBJ SYS1LIB.OBJ; \
+	$(CHECK) new3.dc42 --min 5 SYS2LIB.OBJ TKLIB.OBJ; \
+	$(CHECK) new4.dc42 --min 27 SYSTEM.DMALERTSPHRASE 'shell.Office System'; \
+	$(CHECK) new5.dc42 --min 5 FONT.LIB; \
+	for n in 1 2 3 4 5; do mv new$$n.dc42 $(DD)/LOS$$n.dc42; done; \
+	rm -f blank1.dc42 b.image; \
 	touch $@
 
 $(DD)/installed-10MB.image: $(DISKS) $(P)/test.script | $(EMU) $(W)
-	cd $(W)
-	for n in 1 2 3 4 5; do cp $(DD)/LOS$$n.dc42 inst$$n.dc42; done
-	head -c 10350592 /dev/zero > installed.image
-	timeout 2400 $(EMU) -pram "" -profile installed.image -frames 600 \
+	cd $(W); \
+	for n in 1 2 3 4 5; do cp $(DD)/LOS$$n.dc42 inst$$n.dc42; done; \
+	head -c 10350592 /dev/zero > installed.image; \
+	$(EMU) -pram "" -profile installed.image -frames 600 \
 	  -floppyboot -after 9000 -script $(call script,test.script) \
-	  inst1.dc42 inst2.dc42 inst3.dc42 inst4.dc42 inst5.dc42 inst1.dc42 | tail -1
-	rm -f inst?.dc42
-	$(CHECK) installed.image --min 50 system.os 'shell.Office System'
-	cp installed.image before-boot.image
-	timeout 900 $(EMU) -pram "" -profile installed.image -frames 1 \
+	  inst1.dc42 inst2.dc42 inst3.dc42 inst4.dc42 inst5.dc42 inst1.dc42 | tail -1; \
+	rm -f inst?.dc42; \
+	$(CHECK) installed.image --min 50 system.os 'shell.Office System'; \
+	cp installed.image before-boot.image; \
+	$(EMU) -pram "" -profile installed.image -frames 1 \
 	  -script "idle=1800,100000 png=test-desktop.png power idle=1800,100000" \
-	  -png test-off.png | tail -1
-	$(CHECK) installed.image --new before-boot.image 1
-	rm -f before-boot.image
+	  -png test-off.png | tail -1; \
+	$(CHECK) installed.image --new before-boot.image 1; \
+	rm -f before-boot.image; \
 	mv installed.image $@
