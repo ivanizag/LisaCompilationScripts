@@ -1,0 +1,50 @@
+# Lisa Compilation Scripts
+
+This repository builds the Lisa Office System installer diskettes from source, using Alex Anderson's method in the izlisa emulator.
+
+Thanks to alexthecat123 for his research on how to build the Lisa source and for sharing his scripts, see 
+[LisaSourceCompilation](https://github.com/alexthecat123/LisaSourceCompilation). And to the Computer History Museum for making the source code available.
+
+This repo follows alexthecat123's method using the [izlisa](https://github.com/ivanizag/izlisa) emulator in headless mode.
+
+## Use
+
+First download `lisa-source.zip` from
+https://info.computerhistory.org/apple-lisa-code  and accept the licence. That's the only step that has to be done manually.
+
+Then run `make`. The result will be the five Lisa Office System install diskettes in `out/disks/LOS1-5.dc42`, and a test install on a blank 10 MB ProFile image in `out/disks/installed-10MB.image`.
+
+## Build steps
+
+The build needs `make`, `bash`, `git`, `go`, `curl`, `unzip` and `python3`. I may work on a docker based build eventually.
+
+The full build does all these steps:
+- `make fetch`: prepares every external input, before anything is built: checks that
+            lisa-source.zip is there, clones izlisa and alexthecat123's repository
+            and builds izlisa, downloads Apple's diskettes; the targets
+            below all start with it
+- `make workshop`: builds the Workshop 3.0 from its diskettes 1-6 (disk 1 with the
+            large-disk ProFile driver) on a blank 65,488-block ProFile
+- `make setup`: creates the build disk: the patched source with the message
+            files of messages/origin (or MESSAGES) over it, Alex's exec
+            files and ours, and ChangeSeg, ALERT, the small fonts and the
+            bad page message from Apple's diskettes, written on a copy of
+            the Workshop disk
+- `make build`: builds everything the diskettes hold. That's the longer step
+- `make disks`: creates the diskette images with the build results: out/disks/LOS1-5.dc42
+- `make test`: install from the install diskettes on a blank 10 MB ProFile and tests that it
+            runs in the emulator: out/disks/installed-10MB.image
+
+Other targets are:
+- `make help` lists the targets; each step below is one.
+- `make clean` removes `out/`, everything made.
+- `make distclean` also removes what was fetched: `fetched/`.
+
+
+## What is used:
+
+- the Lisa source code from the Computer History Museum, downloaded from https://info.computerhistory.org/apple-lisa-code
+- alexthecat123's [LisaSourceCompilation](https://github.com/alexthecat123/LisaSourceCompilation) on a pinned commit.
+- my emulator [izlisa](https://github.com/ivanizag/izlisa) also on a pinned commit, built headless.
+- Apple's diskettes come from a [Bitsavers](https://bitsavers.org/pdf/apple/lisa/) mirror.
+

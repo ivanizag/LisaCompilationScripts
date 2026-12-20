@@ -1,28 +1,38 @@
 # Makes the five Lisa Office System install diskettes from the CHM source, in
 # the izlisa emulator. `make` runs every step that is out of date:
 #
-#   fetch     every external input, before anything is built: checks that
-#             lisa-source.zip is there, clones izlisa and Alex's repository
-#             and builds izlisa, downloads Apple's diskettes; the targets
-#             below all start with it
-#   workshop  the Workshop 3.0 from its diskettes 1-6 (disk 1 with the
+#   fetch     prepares every external input, before anything is built:
+#             checks that lisa-source.zip is there, clones izlisa and
+#             alexthecat123's repository and builds izlisa, downloads Apple's
+#             diskettes; the targets below all start with it
+#   workshop  builds the Workshop 3.0 from its diskettes 1-6 (disk 1 with the
 #             large-disk ProFile driver) on a blank 65,488-block ProFile
-#   setup     (host) the build disk: the patched source, Alex's exec files and
-#             ours, and ChangeSeg, ALERT, the small fonts and the bad page
-#             message from Apple's diskettes, written on a copy of the
-#             Workshop disk
-#   build     <LOS/BUILD: everything the diskettes hold
-#   disks     <ALEX/PACK/OFFICE, then disks 1 to 5: out/disks/LOS1-5.dc42
-#   test      install from those on a blank 10 MB ProFile and start it
-#             (default; out/disks/installed-10MB.image)
-#   clean     remove out/, everything made here
-#   distclean also what was fetched: fetched/
+#   setup     creates the build disk: the patched source with the message
+#             files of messages/origin (or MESSAGES) over it, Alex's exec
+#             files and ours, and ChangeSeg, ALERT, the small fonts and the
+#             bad page message from Apple's diskettes, written on a copy of
+#             the Workshop disk
+#   build     builds everything the diskettes hold. That's the longer step
+#   disks     creates the diskette images with the build results:
+#             out/disks/LOS1-5.dc42
+#   test      install from the install diskettes on a blank 10 MB ProFile and
+#             tests that it runs in the emulator:
+#             out/disks/installed-10MB.image (default)
+#
+# Other targets:
+#   help      lists the targets
+#   clean     removes out/, everything made
+#   distclean also removes what was fetched: fetched/
 #
 # Each step writes one file (out/disks/.made for the five diskettes), so make
 # sees what is out of date. Each step starts from what the step before left
 # in out/checkpoints and is checked (scripts/host/checkimage.py and
 # checkdisk.py) before its output is kept, so a run that stopped early leaves
 # nothing behind that looks finished.
+#
+# MESSAGES=NAME takes the message files (alerts, menus, button labels) from
+# messages/NAME instead of messages/origin, Apple's own; make clean after
+# changing it.
 
 SHELL := /bin/bash
 .SHELLFLAGS := -eo pipefail -c
@@ -71,6 +81,11 @@ COPIES := $(WS7):ChangeSeg.Obj:ChangeSeg.Obj $(WS9):ALERT:ALERT \
 # some of the last pages past the end of the disk, and under 65,536, the
 # most the boot loader can read
 BUILD_BLOCKS := 65488
+# The message files put over the patched source, paths as in Lisa_Source, in
+# UTF-8 (scripts/host/putmessages.py turns them into the Lisa's characters)
+MESSAGES ?= origin
+MSG := $(R)/messages/$(MESSAGES)
+MSG_FILES := $(shell find $(MSG) -type f 2>/dev/null)
 
 SRC   := $(OUT)/source/.patched
 IZLISA_PIN := $(IZLISA)/.git/pinned-$(IZLISA_COMMIT)
@@ -97,7 +112,7 @@ workshop: fetch $(C)/workshop.image
 fetch: $(R)/lisa-source.zip $(IZLISA_PIN) $(ALEX_PIN) $(EMU) \
   $(WS1) $(WS2_6) $(WS7) $(WS9) $(OS1) $(OS4)
 help:
-	@sed -n '2,25s/^# \{0,1\}//p' $(R)/Makefile
+	@sed -n '1,/^$$/s/^# \{0,1\}//p' $(R)/Makefile
 clean:
 	rm -rf $(OUT)
 distclean: clean
@@ -158,11 +173,14 @@ $(O)/682-%.dc42: $(O)/$(OFFICE_ARCHIVE) | $(UN7Z)
 # the CHM source, unzipped and patched with Alex's patch_files.py
 $(ALEX)/scripts/patch_files.py $(ALEX_FILES): | $(ALEX_PIN) ;
 
-$(SRC): $(R)/lisa-source.zip $(ALEX)/scripts/patch_files.py
+$(SRC): $(R)/lisa-source.zip $(ALEX)/scripts/patch_files.py $(MSG_FILES) \
+  $(T)/putmessages.py
+	[ -d $(MSG) ] || { echo "no message folder $(MSG)"; exit 1; }
 	rm -rf $(OUT)/source
 	mkdir -p $(OUT)/source
 	unzip -q $< -d $(OUT)/source -x '__MACOSX/*'
 	python3 -I $(ALEX)/scripts/patch_files.py $(OUT)/source/Lisa_Source/ | tail -1
+	python3 $(T)/putmessages.py $(MSG) $(OUT)/source/Lisa_Source
 	touch $@
 
 # ---- steps
@@ -225,7 +243,8 @@ $(D)/installed-10MB.image: $(DISKS) $(P)/test.script | $(EMU) $(W)
 	$(CHECK) installed.image --min 50 system.os 'shell.Office System'
 	cp installed.image before-boot.image
 	timeout 900 $(EMU) -pram "" -profile installed.image -frames 1 \
-	  -script "idle=1800,100000" -png test-desktop.png | tail -1
+	  -script "idle=1800,100000 png=test-desktop.png power idle=1800,100000" \
+	  -png test-off.png | tail -1
 	$(CHECK) installed.image --new before-boot.image 1
 	rm -f before-boot.image
 	mv installed.image $@
