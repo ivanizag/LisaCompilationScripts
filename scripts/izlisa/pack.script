@@ -1,0 +1,3 @@
+forget click=148,109 60 click=549,149 6000
+type=R 1200 type=<ALEX/PACK/OFFICE| idle=16000,1000000 png=pack-done.png
+type=R 1200 type=<LOS/OFF| 8000 type=P 8000

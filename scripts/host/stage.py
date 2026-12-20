@@ -8,7 +8,7 @@ diskettes holds, in a folder for mkbuilddisk.py:
   (Workshop diskettes 8 and 9 have those two): in OUT_DIR/Lisa_Source
 - ALEX_DIR, the src folder of Alex Anderson's repository: his build scripts,
   PACKSEG and the library sources he recreated: in OUT_DIR/alex
-- EXEC_DIR, our exec files: in OUT_DIR/exec
+- EXEC_DIR, our exec files, not those of its subfolders: in OUT_DIR/exec
 """
 import os
 import shutil
@@ -33,7 +33,10 @@ def main(out, src, alex, execs):
         shutil.copyfile(path, dst)
         n += 1
     for folder, tag in ((alex, 'alex'), (execs, 'exec')):
-        for dirpath, _d, files in os.walk(folder):
+        for dirpath, dirs, files in os.walk(folder):
+            if tag == 'exec':
+                # only the exec folder itself: exec/text is the text step's
+                dirs.clear()
             for f in files:
                 dst = os.path.join(out, tag,
                                    os.path.relpath(dirpath, folder), f)

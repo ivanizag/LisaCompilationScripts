@@ -1,0 +1,3 @@
+forget click=148,109 60 click=549,149 6000
+type=R 1200 type=<LOS/TEXT| idle=3600,600000 png=text-done.png
+type=P 8000

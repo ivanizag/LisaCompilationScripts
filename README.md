@@ -12,7 +12,7 @@ This repo follows alexthecat123's method using the [izlisa](https://github.com/i
 First download `lisa-source.zip` from
 https://info.computerhistory.org/apple-lisa-code  and accept the licence. That's the only step that has to be done manually.
 
-Then run `make`. The result will be the five Lisa Office System install diskettes in `out/disks/LOS1-5.dc42`, and a test install on a blank 10 MB ProFile image in `out/disks/installed-10MB.image`.
+Then run `make`. The result will be the five Lisa Office System install diskettes in `out/disks/us/LOS1-5.dc42`, and a test install on a blank 10 MB ProFile image in `out/disks/us/installed-10MB.image`.
 
 ## Build steps
 
@@ -25,15 +25,22 @@ The full build does all these steps:
             below all start with it
 - `make workshop`: builds the Workshop 3.0 from its diskettes 1-6 (disk 1 with the
             large-disk ProFile driver) on a blank 65,488-block ProFile
-- `make setup`: creates the build disk: the patched source with the message
-            files of messages/origin (or MESSAGES) over it, Alex's exec
-            files and ours, and ChangeSeg, ALERT, the small fonts and the
-            bad page message from Apple's diskettes, written on a copy of
-            the Workshop disk
+- `make setup`: creates the build disk: the patched source, Alex's exec files
+            and ours, and ChangeSeg, ALERT, the small fonts and the bad
+            page message from Apple's diskettes, written on a copy of the
+            Workshop disk
 - `make build`: builds everything the diskettes hold. That's the longer step
-- `make disks`: creates the diskette images with the build results: out/disks/LOS1-5.dc42
+- `make pack`: packs the code of the programs and libraries (PACKSEG)
+- `make text`: puts the message files of messages/us (or MESSAGES) on
+            the disk and makes the phrase and button files from them: a
+            change of text reruns only this step and those after
+- `make disks`: creates the diskette images with the build results: out/disks/us/LOS1-5.dc42
 - `make test`: install from the install diskettes on a blank 10 MB ProFile and tests that it
-            runs in the emulator: out/disks/installed-10MB.image
+            runs in the emulator: out/disks/us/installed-10MB.image
+
+The same in Spanish, with the message files of messages/es:
+- `make all_es`: runs `text_es`, `disks_es` and `test_es`, into `out/disks/es/`. The steps
+            before `text` are shared with the English build, so only those three run.
 
 Other targets are:
 - `make help` lists the targets; each step below is one.

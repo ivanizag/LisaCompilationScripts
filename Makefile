@@ -7,32 +7,40 @@
 #             diskettes; the targets below all start with it
 #   workshop  builds the Workshop 3.0 from its diskettes 1-6 (disk 1 with the
 #             large-disk ProFile driver) on a blank 65,488-block ProFile
-#   setup     creates the build disk: the patched source with the message
-#             files of messages/origin (or MESSAGES) over it, Alex's exec
-#             files and ours, and ChangeSeg, ALERT, the small fonts and the
-#             bad page message from Apple's diskettes, written on a copy of
-#             the Workshop disk
+#   setup     creates the build disk: the patched source, Alex's exec files
+#             and ours, and ChangeSeg, ALERT, the small fonts and the bad
+#             page message from Apple's diskettes, written on a copy of the
+#             Workshop disk
 #   build     builds everything the diskettes hold. That's the longer step
+#   pack      packs the code of the programs and libraries (PACKSEG)
+#   text      puts the message files of messages/us (or MESSAGES) on
+#             the disk and makes the phrase and button files from them: a
+#             change of text reruns only this step and those after
 #   disks     creates the diskette images with the build results:
-#             out/disks/LOS1-5.dc42
+#             out/disks/us/LOS1-5.dc42
 #   test      install from the install diskettes on a blank 10 MB ProFile and
 #             tests that it runs in the emulator:
-#             out/disks/installed-10MB.image (default)
+#             out/disks/us/installed-10MB.image (default)
+#
+# The same in Spanish, with the message files of messages/es:
+#   all_es    text_es, disks_es and test_es: out/disks/es/
 #
 # Other targets:
 #   help      lists the targets
 #   clean     removes out/, everything made
 #   distclean also removes what was fetched: fetched/
 #
-# Each step writes one file (out/disks/.made for the five diskettes), so make
+# Each step writes one file (out/disks/NAME/.made for the five diskettes), so make
 # sees what is out of date. Each step starts from what the step before left
 # in out/checkpoints and is checked (scripts/host/checkimage.py and
 # checkdisk.py) before its output is kept, so a run that stopped early leaves
 # nothing behind that looks finished.
 #
 # MESSAGES=NAME takes the message files (alerts, menus, button labels) from
-# messages/NAME instead of messages/origin, Apple's own; make clean after
-# changing it.
+# messages/NAME instead of messages/us, Apple's own. The text, disks and
+# test steps of each have their own files (out/checkpoints/text-NAME.image,
+# out/disks/NAME/), so the languages don't replace each other: the _es
+# targets are make MESSAGES=es.
 
 SHELL := /bin/bash
 .SHELLFLAGS := -eo pipefail -c
@@ -81,11 +89,13 @@ COPIES := $(WS7):ChangeSeg.Obj:ChangeSeg.Obj $(WS9):ALERT:ALERT \
 # some of the last pages past the end of the disk, and under 65,536, the
 # most the boot loader can read
 BUILD_BLOCKS := 65488
-# The message files put over the patched source, paths as in Lisa_Source, in
-# UTF-8 (scripts/host/putmessages.py turns them into the Lisa's characters)
-MESSAGES ?= origin
+# The message files the text step puts over the sources of the alerts, menus
+# and button labels, paths as in Lisa_Source, in UTF-8
+# (scripts/host/stagetext.py turns them into the Lisa's characters)
+MESSAGES ?= us
 MSG := $(R)/messages/$(MESSAGES)
 MSG_FILES := $(shell find $(MSG) -type f 2>/dev/null)
+TEXT_EXEC := $(X)/text/LOS-TEXT.TEXT
 
 SRC   := $(OUT)/source/.patched
 IZLISA_PIN := $(IZLISA)/.git/pinned-$(IZLISA_COMMIT)
@@ -93,7 +103,10 @@ ALEX_PIN   := $(ALEX)/.git/pinned-$(ALEX_COMMIT)
 ALEX_FILES := $(shell find $(ALEX)/src -type f 2>/dev/null)
 EXEC_FILES := $(wildcard $(X)/*.TEXT)
 VOLTOOLS   := $(T)/lisavol.py $(T)/dc42vol.py $(T)/checkimage.py
-DISKS := $(D)/.made
+# the text, disks and test results of the messages used
+TEXT  := $(C)/text-$(MESSAGES).image
+DD    := $(D)/$(MESSAGES)
+DISKS := $(DD)/.made
 
 # script FILE: a scripts/izlisa/ emulator script as one -script argument
 script = "$$(tr '\n' ' ' < $(P)/$(1))"
@@ -101,11 +114,17 @@ script = "$$(tr '\n' ' ' < $(P)/$(1))"
 RUN = timeout 3500 $(EMU) -pram "" -ram 2048 -profile b.image -frames 14000
 CHECK = python3 $(T)/checkimage.py
 
-.PHONY: all test fetch disks build setup workshop clean distclean help
+.PHONY: all test fetch disks text pack build setup workshop clean distclean help \
+  all_es test_es disks_es text_es
 # the step names fetch first (in order, as .NOTPARALLEL), so a missing input
 # stops make before any step runs
-all test: fetch $(D)/installed-10MB.image
+all test: fetch $(DD)/installed-10MB.image
 disks: fetch $(DISKS)
+text: fetch $(TEXT)
+# all_es is all with MESSAGES=es, and so on
+all_es test_es disks_es text_es:
+	$(MAKE) --no-print-directory MESSAGES=es $(@:_es=)
+pack: fetch $(C)/pack.image
 build: fetch $(C)/build.image
 setup: fetch $(C)/setup.image
 workshop: fetch $(C)/workshop.image
@@ -118,7 +137,7 @@ clean:
 distclean: clean
 	rm -rf $(R)/fetched
 
-$(W) $(C) $(D) $(O):
+$(W) $(C) $(DD) $(O):
 	mkdir -p $@
 
 # ---- inputs
@@ -173,14 +192,11 @@ $(O)/682-%.dc42: $(O)/$(OFFICE_ARCHIVE) | $(UN7Z)
 # the CHM source, unzipped and patched with Alex's patch_files.py
 $(ALEX)/scripts/patch_files.py $(ALEX_FILES): | $(ALEX_PIN) ;
 
-$(SRC): $(R)/lisa-source.zip $(ALEX)/scripts/patch_files.py $(MSG_FILES) \
-  $(T)/putmessages.py
-	[ -d $(MSG) ] || { echo "no message folder $(MSG)"; exit 1; }
+$(SRC): $(R)/lisa-source.zip $(ALEX)/scripts/patch_files.py
 	rm -rf $(OUT)/source
 	mkdir -p $(OUT)/source
 	unzip -q $< -d $(OUT)/source -x '__MACOSX/*'
 	python3 -I $(ALEX)/scripts/patch_files.py $(OUT)/source/Lisa_Source/ | tail -1
-	python3 $(T)/putmessages.py $(MSG) $(OUT)/source/Lisa_Source
 	touch $@
 
 # ---- steps
@@ -217,9 +233,36 @@ $(C)/build.image: $(C)/setup.image $(P)/build.script | $(EMU) $(W)
 	$(CHECK) b.image --new $(C)/setup.image 400 LCORBGLIB.OBJ
 	mv b.image $(C)/build.image
 
-$(DISKS): $(C)/build.image $(P)/disks.script $(T)/blankdc42.py | $(EMU) $(W) $(D)
+# PACKSEG packs the code of the programs and libraries, as ALEX/PACK/OFFICE
+$(C)/pack.image: $(C)/build.image $(P)/pack.script | $(EMU) $(W)
 	cd $(W)
 	cp $(C)/build.image b.image
+	$(RUN) -script $(call script,pack.script) -png pack.png | tail -1
+	$(CHECK) b.image --new $(C)/build.image 24 APIN/SYSTEM.OS_PACKED \
+	  APIN/LISADESK_PACKED.OBJ APIN/CALC_PACKED.OBJ
+	mv b.image $(C)/pack.image
+
+# the message files of messages/$(MESSAGES) written by the host as MSG/...,
+# and LOS/TEXT run: it copies them over the sources and makes the phrase and
+# button files again. A change of text reruns only this step and those after.
+$(TEXT): $(C)/pack.image $(MSG_FILES) $(TEXT_EXEC) $(P)/text.script \
+  $(T)/stagetext.py $(T)/checktext.py $(T)/sourcelist.py $(T)/mkbuilddisk.py \
+  $(T)/checkdisk.py \
+  $(VOLTOOLS) | $(EMU) $(W)
+	[ -d $(MSG) ] || { echo "no message folder $(MSG)"; exit 1; }
+	python3 $(T)/stagetext.py $(MSG) $(TEXT_EXEC) $(OUT)/text
+	python3 $(T)/mkbuilddisk.py $< $(OUT)/text $(W)/b.image
+	python3 $(T)/checkdisk.py $< $(W)/b.image $(OUT)/text
+	cd $(W)
+	cp b.image before-text.image
+	$(RUN) -script $(call script,text.script) -png text.png | tail -1
+	python3 $(T)/checktext.py before-text.image b.image $(TEXT_EXEC)
+	rm before-text.image
+	mv b.image $@
+
+$(DISKS): $(TEXT) $(P)/disks.script $(T)/blankdc42.py | $(EMU) $(W) $(DD)
+	cd $(W)
+	cp $(TEXT) b.image
 	for n in 1 2 3 4 5; do python3 $(T)/blankdc42.py new$$n.dc42; done
 	python3 $(T)/blankdc42.py blank1.dc42
 	$(RUN) -script $(call script,disks.script) -png disks.png | tail -1
@@ -228,13 +271,13 @@ $(DISKS): $(C)/build.image $(P)/disks.script $(T)/blankdc42.py | $(EMU) $(W) $(D
 	$(CHECK) new3.dc42 --min 5 SYS2LIB.OBJ TKLIB.OBJ
 	$(CHECK) new4.dc42 --min 27 SYSTEM.DMALERTSPHRASE 'shell.Office System'
 	$(CHECK) new5.dc42 --min 5 FONT.LIB
-	for n in 1 2 3 4 5; do mv new$$n.dc42 $(D)/LOS$$n.dc42; done
+	for n in 1 2 3 4 5; do mv new$$n.dc42 $(DD)/LOS$$n.dc42; done
 	rm -f blank1.dc42 b.image
 	touch $@
 
-$(D)/installed-10MB.image: $(DISKS) $(P)/test.script | $(EMU) $(W)
+$(DD)/installed-10MB.image: $(DISKS) $(P)/test.script | $(EMU) $(W)
 	cd $(W)
-	for n in 1 2 3 4 5; do cp $(D)/LOS$$n.dc42 inst$$n.dc42; done
+	for n in 1 2 3 4 5; do cp $(DD)/LOS$$n.dc42 inst$$n.dc42; done
 	head -c 10350592 /dev/zero > installed.image
 	timeout 2400 $(EMU) -pram "" -profile installed.image -frames 600 \
 	  -floppyboot -after 9000 -script $(call script,test.script) \

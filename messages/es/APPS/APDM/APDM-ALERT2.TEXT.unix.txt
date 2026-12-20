@@ -122,7 +122,7 @@ under Damaged Document.
 210 wait alert
 ^1  7/7
 ^L^L
-Office System ^2
+Office System ^2 (Versión española, primera prueba)
 ^L^L
 ^31983, 1984  ^4apple computer, inc.
 ; Booting up.

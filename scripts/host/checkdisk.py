@@ -90,8 +90,21 @@ def main(base, out, srcdir, *copies):
     if not old <= set(recs):
         bad("records of the base volume are missing")
     for r in map(parse_record, old):
-        if r["etype"] == FILEENTRY and \
-                e.read_file(r["sfile"]) != v.read_file(r["sfile"]):
+        if r["etype"] != FILEENTRY:
+            continue
+        try:
+            before = e.read_file(r["sfile"])
+        except AssertionError:
+            # A file whose map the reader can't follow: system.IUDirectory
+            # after the build, 0 bytes in the catalog with the map of its
+            # old pages. Its s-list entry and leader page are as they were.
+            hint = e.slist_entry(r["sfile"])[0]
+            (elab, edata), (vlab, vdata) = e.read_page(hint), v.read_page(hint)
+            if e.slist_entry(r["sfile"]) != v.slist_entry(r["sfile"]) or \
+                    repr(elab) != repr(vlab) or edata != vdata:
+                bad("%s of the base volume changed" % r["name"])
+            continue
+        if before != v.read_file(r["sfile"]):
             bad("%s of the base volume changed" % r["name"])
 
     byname = {parse_record(r)["name"]: parse_record(r) for r in recs}
@@ -144,10 +157,24 @@ def main(base, out, srcdir, *copies):
     if gone:
         bad("pages past the end of the image are allocated: %s" % gone)
     eused, ebits = pages_in_use(e), bitmap_set(e)
-    # Whatever the empty volume had between its labels and its bitmap must
-    # be all there is now, too
-    if (used ^ bits) != (eused ^ ebits):
-        bad("bitmap and labels disagree: %s" % sorted(used ^ bits)[:20])
+    # Pages the base volume had free in its bitmap but still labelled (after
+    # the build, the pages of deleted files keep their labels) may now be
+    # taken; nothing else may disagree that did not before
+    if not (used ^ bits) <= (eused ^ ebits):
+        bad("bitmap and labels disagree: %s"
+            % sorted((used ^ bits) - (eused ^ ebits))[:20])
+    if not ebits <= bits:
+        bad("pages of the base volume were freed: %s" % sorted(ebits - bits)[:20])
+    newids = {r["sfile"] for r in map(parse_record, recs)
+              if r["etype"] == FILEENTRY} - \
+             {r["sfile"] for r in map(parse_record, old) if r["etype"] == FILEENTRY}
+    newids |= {(-i) & 0xFFFF for i in newids}
+    tree = {n["page"] + i for nodes in levels.values() for n in nodes
+            for i in range(NODE_BLKS)}
+    stray = [p for p in sorted(bits - ebits)
+             if p not in tree and v.read_page(p)[0].fileid not in newids]
+    if stray:
+        bad("newly allocated pages not of a new file: %s" % stray[:20])
     m, em = v.mddf, e.mddf
     taken = len(bits) - len(ebits)
     if em["freecount"] - m["freecount"] != taken:
