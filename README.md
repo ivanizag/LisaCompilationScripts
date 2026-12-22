@@ -12,7 +12,7 @@ This repo follows alexthecat123's method using the [izlisa](https://github.com/i
 First download `lisa-source.zip` from
 https://info.computerhistory.org/apple-lisa-code  and accept the licence. That's the only step that has to be done manually.
 
-Then run `make`. The result will be the five Lisa Office System install diskettes in `out/disks/us/LOS1-5.dc42`, and a test install on a blank 10 MB ProFile image in `out/disks/us/installed-10MB.image`.
+Then run `make`. The result will be the five Lisa Office System install diskettes in `out/disks/us/LOS1-5.dc42`, and test installs on blank 10 MB and 5 MB ProFile images in `out/disks/us/installed-10MB.image` and `installed-5MB.image`.
 
 ## Build steps
 
@@ -34,9 +34,11 @@ The full build does all these steps:
 - `make text`: puts the message files of messages/us (or MESSAGES) on
             the disk and makes the phrase and button files from them: a
             change of text reruns only this step and those after
-- `make disks`: creates the diskette images with the build results: out/disks/us/LOS1-5.dc42
+- `make disks`: creates the diskette images with the build results: out/disks/us/LOS1-5.dc42,
+            with the parameter memory settings of scripts/host/mkpram.py
 - `make test`: install from the install diskettes on a blank 10 MB ProFile and tests that it
-            runs in the emulator: out/disks/us/installed-10MB.image
+            runs in the emulator, and the same on a 5 MB one: out/disks/us/installed-10MB.image
+            and installed-5MB.image
 
 The same in Spanish, with the message files of messages/es:
 - `make all_es`: runs `text_es`, `disks_es` and `test_es`, into `out/disks/es/`. The steps
