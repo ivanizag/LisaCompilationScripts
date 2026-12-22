@@ -45,6 +45,25 @@ The same in Spanish, with the message files of messages/es:
             before `text` are shared with the English build, so only those three run.
 - `make all_languages`: runs `all` for every folder of messages/, into `out/disks/NAME/`.
 
+The applications with diskettes of their own (LisaWrite, LisaGraph, LisaCalc, LisaDraw,
+LisaList, LisaProject and LisaTerminal), in English. They build on the build disk, and
+`make apptest` runs all their steps:
+- `make appsource`: adds their sources to a copy of the build disk, with the 7 files they
+            need that the source lacks (LisaCalc's pictures and tables, LisaWrite's
+            search file) and Alex's script that assembles LisaTerminal, from his base disk
+- `make apps`: compiles, links and packs them, makes their phrase files, and builds
+            InstallTool
+- `make appdisks`: a diskette for each, initialized by the Office System and the tool
+            installed on it with InstallTool: out/disks/apps/NAME.dc42
+- `make apptest`: installs the seven from their diskettes on the Office System of the
+            test step, as a user does: out/disks/apps/installed-10MB.image and
+            installed-5MB.image
+
+The applications keep Apple's tool numbers (LisaWrite 1, LisaGraph 2, LisaCalc 3,
+LisaDraw 4, LisaList 5, LisaProject 8, LisaTerminal 10), so they get their icons from
+the Office System: scripts/host/toolnumbers.py undoes the renumbering of Alex's patches.
+LisaWrite has no spelling checker, as Apple didn't release its dictionary.
+
 Other targets are:
 - `make help` lists the targets; each step below is one.
 - `make clean` removes `out/`, everything made.

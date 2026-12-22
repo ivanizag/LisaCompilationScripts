@@ -10,9 +10,9 @@ counts. The files already there are left as they are.
 
 The source files and their Lisa names are those lisa_serial_transfer.py
 sends, and their contents the lines ALEX/RECEIVE would write, see
-sourcelist.py. Each COPY is DISKETTE.dc42:NAME:LISANAME, the file NAME of a
-diskette copied as LISANAME, with its dates, sizes and attributes, as the
-Workshop's File Manager copies it.
+sourcelist.py. Each COPY is DISK:NAME:LISANAME, the file NAME of a diskette
+(DISK.dc42) or a ProFile image copied as LISANAME, with its dates, sizes and
+attributes, as the Workshop's File Manager copies it.
 """
 
 import struct
@@ -349,7 +349,7 @@ def copied_file(spec, cache={}):
     """(LISANAME, content, size, hentry, tail) of a COPY argument."""
     disk, name, lisaname = spec.split(":")
     if disk not in cache:
-        cache[disk] = DC42Volume(disk)
+        cache[disk] = DC42Volume(disk) if disk.endswith(".dc42") else Volume(disk)
     d = cache[disk]
     for node, raw in d.leaf_records():
         r = parse_record(raw)

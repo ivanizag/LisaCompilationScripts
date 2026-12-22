@@ -187,9 +187,13 @@ def main(base, out, srcdir, *copies):
             if s[0] > 0 and v.read_page(s[0])[0].fileid == (-i) & 0xFFFF]
     if len(uids) != len(set(uids)):
         bad("a UID repeats")
-    used_s = [i for i, s in enumerate(slist) if s[0] != 0]
-    if m["empty_file"] != max(used_s) + 1:
-        bad("empty_file %d, last used %d" % (m["empty_file"], max(used_s)))
+    # empty_file is the lowest free s-list entry, as the OS keeps it: after
+    # files are deleted, one below the last used
+    used_s = set(i for i, s in enumerate(slist) if s[0] != 0)
+    lowest_free = min(i for i in range(max(used_s) + 2)
+                      if i not in used_s)
+    if m["empty_file"] != lowest_free:
+        bad("empty_file %d, lowest free %d" % (m["empty_file"], lowest_free))
     print("%d files checked, %d records, depth %d, %d nodes, %d pages taken,"
           " %d errors" % (nfiles, len(recs), m["tree_depth"],
                           sum(len(n) for n in levels.values()), taken,

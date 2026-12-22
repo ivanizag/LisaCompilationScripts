@@ -29,6 +29,18 @@
 #
 #   all_languages  all for every folder of messages/: out/disks/NAME/
 #
+# The applications with diskettes of their own (LisaWrite, LisaGraph,
+# LisaCalc, LisaDraw, LisaList, LisaProject, LisaTerminal), in English:
+#   appsource adds their sources, and the 7 files they need that the source
+#             lacks from Alex's base disk, to a copy of the build disk
+#   apps      compiles, links and packs them, makes their phrase files, and
+#             builds InstallTool
+#   appdisks  a diskette for each, initialized by the Office System and the
+#             tool installed on it with InstallTool: out/disks/apps/NAME.dc42
+#   apptest   installs the seven from their diskettes on the Office System of
+#             the test step, as a user does:
+#             out/disks/apps/installed-10MB.image and installed-5MB.image
+#
 # Other targets:
 #   help      lists the targets
 #   clean     removes out/, everything made
@@ -108,6 +120,25 @@ ALEX_PIN   := $(ALEX)/.git/pinned-$(ALEX_COMMIT)
 ALEX_FILES := $(shell find $(ALEX)/src -type f 2>/dev/null)
 EXEC_FILES := $(wildcard $(X)/*.TEXT)
 VOLTOOLS   := $(T)/lisavol.py $(T)/dc42vol.py $(T)/checkimage.py
+# The applications with diskettes of their own: the files they need that
+# the source doesn't have, from Alex's base disk, DISK:NAME:LISANAME, and
+# his script that assembles LisaTerminal, which his repository lacks
+ALEXBASE := $(W)/alexbase.image
+APP_COPIES := $(foreach f,APLC/CIRCLEBOX APLC/FINDBOX APLC/FUNCHINTS \
+  APLC/PRINTBOX APLC/STATUSBOX APLC/TABLES APLW/SEARCH.LOTUS \
+  ALEX/ASM/APLT.TEXT,$(ALEXBASE):$(f):$(f))
+APP_EXEC_FILES := $(wildcard $(X)/apps/*.TEXT)
+# what the apps step makes: the programs packed, InstallTool and the phrase files
+APP_OUTPUTS := APLW/LISAWRITE_PACKED.OBJ APBG/LISAGRAPH_PACKED.OBJ \
+  APLC/LISACALC_PACKED.OBJ APLD/LISADRAW_PACKED.OBJ APLL/LISALIST_PACKED.OBJ \
+  APLP/LISAPROJECT_PACKED.OBJ APLT/LISATERMINAL_PACKED.OBJ INSTALLTOOL.OBJ '{T1}PHRASE' '{T2}PHRASE' \
+  '{T3}PHRASE' '{T4}PHRASE' '{T5}LMPHRASE' '{T5}DBCPHRASE' '{T8}PHRASE' \
+  '{T10}PHRASE'
+APPDISK_EXEC := $(wildcard $(X)/appdisks/*.TEXT)
+# the app diskettes, by tool number and name
+APP_DISKS := 1:LisaWrite 2:LisaGraph 3:LisaCalc 4:LisaDraw 5:LisaList \
+  8:LisaProject 10:LisaTerminal
+AD := $(D)/apps
 # the text, disks and test results of the messages used
 TEXT  := $(C)/text-$(MESSAGES).image
 DD    := $(D)/$(MESSAGES)
@@ -120,6 +151,7 @@ RUN = $(EMU) -pram "" -ram 2048 -profile b.image -frames 14000
 CHECK = python3 $(T)/checkimage.py
 
 .PHONY: all test fetch disks text pack build setup workshop clean distclean help \
+  apps appsource appdisks apptest \
   all_es test_es disks_es text_es all_languages
 # the step names fetch first (in order, as .NOTPARALLEL), so a missing input
 # stops make before any step runs
@@ -133,6 +165,10 @@ all_languages:
 	for l in $(notdir $(wildcard $(R)/messages/*)); do \
 	  $(MAKE) --no-print-directory MESSAGES=$$l all; \
 	done
+apptest: fetch $(AD)/installed-5MB.image $(AD)/installed-10MB.image
+appdisks: fetch $(AD)/.made
+apps: fetch $(C)/apps.image
+appsource: fetch $(C)/appsource.image
 pack: fetch $(C)/pack.image
 build: fetch $(C)/build.image
 setup: fetch $(C)/setup.image
@@ -201,11 +237,12 @@ $(O)/682-%.dc42: $(O)/$(OFFICE_ARCHIVE) | $(UN7Z)
 # the CHM source, unzipped and patched with Alex's patch_files.py
 $(ALEX)/scripts/patch_files.py $(ALEX_FILES): | $(ALEX_PIN) ;
 
-$(SRC): $(R)/lisa-source.zip $(ALEX)/scripts/patch_files.py
+$(SRC): $(R)/lisa-source.zip $(ALEX)/scripts/patch_files.py $(T)/toolnumbers.py
 	rm -rf $(OUT)/source
 	mkdir -p $(OUT)/source
 	unzip -q $< -d $(OUT)/source -x '__MACOSX/*'
 	python3 -I $(ALEX)/scripts/patch_files.py $(OUT)/source/Lisa_Source/ | tail -1
+	python3 $(T)/toolnumbers.py $(OUT)/source/Lisa_Source/
 	touch $@
 
 # ---- steps
@@ -241,6 +278,78 @@ $(C)/build.image: $(C)/setup.image $(P)/build.script | $(EMU) $(W)
 	$(RUN) -script $(call script,build.script) -png build.png | tail -1; \
 	$(CHECK) b.image --new $(C)/setup.image 400 LCORBGLIB.OBJ; \
 	mv b.image $(C)/build.image
+
+# Alex's base disk, for the few files of the applications the source lacks
+$(ALEXBASE): $(ALEX_PIN) | $(W)
+	unzip -p "$(ALEX)/LOS Compilation Base.image.zip" \
+	  "LOS Compilation Base.image" > $@.part
+	mv $@.part $@
+
+# the sources of the applications and InstallTool, their files from Alex's
+# disk and our exec files, written by the host on a copy of the build disk,
+# with LOS/FREE, which deletes the OS sources and objects to make room
+$(C)/appsource.image: $(C)/build.image $(SRC) $(APP_EXEC_FILES) $(ALEXBASE) \
+  $(T)/stageapps.py $(T)/mkdelete.py $(T)/sourcelist.py $(T)/mkbuilddisk.py \
+  $(T)/checkdisk.py $(VOLTOOLS)
+	python3 $(T)/stageapps.py $(OUT)/appstage $(OUT)/source/Lisa_Source \
+	  $(X)/apps
+	python3 $(T)/mkdelete.py $< $(OUT)/appstage/exec/LOS-FREE.TEXT \
+	  SOURCE/ OBJECT/
+	python3 $(T)/mkbuilddisk.py $< $(OUT)/appstage $@.tmp $(APP_COPIES)
+	python3 $(T)/checkdisk.py $< $@.tmp $(OUT)/appstage $(APP_COPIES)
+	mv $@.tmp $@
+
+# the applications compiled and linked, InstallTool and their phrase files
+$(C)/apps.image: $(C)/appsource.image $(P)/apps.script | $(EMU) $(W)
+	cd $(W); \
+	cp $(C)/appsource.image b.image; \
+	$(RUN) -script $(call script,apps.script) -png apps.png | tail -1; \
+	$(CHECK) b.image --new $(C)/appsource.image 20 $(APP_OUTPUTS); \
+	mv b.image $(C)/apps.image
+
+# a diskette for each application, its tool installed on it with InstallTool:
+# out/disks/apps/NAME.dc42. InstallTool needs the catalog of the Office
+# System on the diskette, so the Office System installed by the test step
+# initializes them first, as it does a blank diskette, naming them AOS 3.0 as
+# Apple's. The host writes the exec files that fill them on a copy of the
+# apps disk
+$(AD)/.made: $(C)/apps.image $(D)/us/installed-10MB.image $(APPDISK_EXEC) \
+  $(P)/appblanks.script $(P)/appdisks.script \
+  $(T)/blankdc42.py $(T)/mkbuilddisk.py $(T)/checkdisk.py $(VOLTOOLS) \
+  | $(EMU) $(W)
+	mkdir -p $(AD)
+	python3 $(T)/mkbuilddisk.py $< $(X)/appdisks $(W)/b.image
+	python3 $(T)/checkdisk.py $< $(W)/b.image $(X)/appdisks
+	cd $(W); \
+	for p in $(APP_DISKS); do python3 $(T)/blankdc42.py app$${p%%:*}.dc42; done; \
+	cp $(D)/us/installed-10MB.image office.image; \
+	$(EMU) -pram "" -profile office.image -frames 1 \
+	  -script $(call script,appblanks.script) | tail -1; \
+	rm -f office.image; \
+	for p in $(APP_DISKS); do $(CHECK) app$${p%%:*}.dc42 "{!CATALOG}"; done; \
+	python3 $(T)/blankdc42.py blank1.dc42; \
+	$(RUN) -script $(call script,appdisks.script) -png appdisks.png | tail -1; \
+	for p in $(APP_DISKS); do n=$${p%%:*}; \
+	  $(CHECK) app$$n.dc42 "{T$$n}OBJ" "{!CATALOG}"; done; \
+	for p in $(APP_DISKS); do mv app$${p%%:*}.dc42 $(AD)/$${p#*:}.dc42; done; \
+	rm -f blank1.dc42 b.image; \
+	touch $@
+
+# the seven tools installed from their diskettes on a copy of the Office
+# System the test step installed, as a user does: each diskette's window
+# opened, its stationery pad and its tool dragged to the Disk, the diskette
+# ejected; then the Disk opened and the Lisa switched off
+$(AD)/installed-%MB.image: $(AD)/.made $(D)/us/installed-%MB.image \
+  $(P)/apptest.script | $(EMU) $(W)
+	cd $(W); \
+	for p in $(APP_DISKS); do cp $(AD)/$${p#*:}.dc42 $${p#*:}.dc42; done; \
+	cp $(D)/us/installed-$*MB.image installed.image; \
+	$(EMU) -pram "" -profile installed.image -frames 1 \
+	  -script $(call script,apptest.script) -png apptest-off.png | tail -1; \
+	for p in $(APP_DISKS); do rm -f $${p#*:}.dc42; done; \
+	$(CHECK) installed.image --new $(D)/us/installed-$*MB.image 14 \
+	  '{T1}OBJ' '{T2}OBJ' '{T3}OBJ' '{T4}OBJ' '{T5}OBJ' '{T8}OBJ' '{T10}OBJ'; \
+	mv installed.image $@
 
 # PACKSEG packs the code of the programs and libraries, as ALEX/PACK/OFFICE
 $(C)/pack.image: $(C)/build.image $(P)/pack.script | $(EMU) $(W)

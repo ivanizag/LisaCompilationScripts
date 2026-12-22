@@ -1,0 +1,8 @@
+idle=1800,100000
+disk=app1.dc42 6000 click=598,290 idle=1800,60000 click=180,340 300 key=Apple+E 3000
+disk=app2.dc42 6000 click=598,290 idle=1800,60000 click=180,340 300 key=Apple+E 3000
+disk=app3.dc42 6000 click=598,290 idle=1800,60000 click=180,340 300 key=Apple+E 3000
+disk=app4.dc42 6000 click=598,290 idle=1800,60000 click=180,340 300 key=Apple+E 3000
+disk=app5.dc42 6000 click=598,290 idle=1800,60000 click=180,340 300 key=Apple+E 3000
+disk=app8.dc42 6000 click=598,290 idle=1800,60000 click=180,340 300 key=Apple+E 3000
+disk=app10.dc42 6000 click=598,290 idle=1800,60000 click=180,340 300 key=Apple+E 3000 png=appblanks.png
