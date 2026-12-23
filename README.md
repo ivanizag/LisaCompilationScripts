@@ -94,6 +94,12 @@ never changed by them. The patches now:
 - `desktop-pad-name.diff`: the Desktop Manager puts the tool's name where entry 751 has a
   `#` (es-ai's extra text is `Hoja de #`) for the pads it makes; without a `#` the word
   follows the name, as before.
+- `clock-2020-2035.diff`: the clock keeps the year in 4 bits, which meant 1980 to 1995;
+  they mean 2020 to 2035 in the clock driver (LIBHW/TIMERS), the OS's checks
+  (OS/clock), and the setting of the date in the shell (OS/nwshell) and the Clock
+  (APCL/CLOCK). An unset clock reads as 2019, so 2020 can be used. The time stamps of
+  files already reach 2036. LisaProject's and LisaCalc's dates, typed with two-digit
+  years, are not changed: they don't come from the clock.
 
 Other targets are:
 - `make help` lists the targets; each step below is one.
