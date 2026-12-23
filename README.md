@@ -75,6 +75,26 @@ LisaDraw 4, LisaList 5, LisaProject 8, LisaTerminal 10), so they get their icons
 the Office System: scripts/host/toolnumbers.py undoes the renumbering of Alex's patches.
 LisaWrite has no spelling checker, as Apple didn't release its dictionary.
 
+### Patches
+
+Any of the targets with `PATCHES=yes` (for example `make PATCHES=yes MESSAGES=es-ai all
+apptest`) changes the code, for text it doesn't translate otherwise:
+- the patches of `patches/source/` are applied to the source after Alex's;
+- the extra texts that the patched code reads, in `patches/messages/NAME/` (or
+  `patches/messages/us/`), are merged into the message files by entry number, an
+  entry replacing the one with its number (`scripts/host/mergeextras.py`).
+
+Everything after the Workshop install goes to `out/patched/` (its checkpoints and its
+diskettes in `out/patched/disks/NAME/`), so the build without patches, in `out/`, is
+never changed by them. The patches now:
+- `installtool-pad-name.diff`: InstallTool asks for the name of the stationery pad, which
+  the diskette scripts give from the Desktop Manager's entry 751
+  (`scripts/host/padnames.py`), so the pads can be "Hoja de LisaWrite" and not
+  "LisaWrite Paper".
+- `desktop-pad-name.diff`: the Desktop Manager puts the tool's name where entry 751 has a
+  `#` (es-ai's extra text is `Hoja de #`) for the pads it makes; without a `#` the word
+  follows the name, as before.
+
 Other targets are:
 - `make help` lists the targets; each step below is one.
 - `make clean` removes `out/`, everything made.

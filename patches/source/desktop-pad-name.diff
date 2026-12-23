@@ -1,0 +1,29 @@
+--- a/APPS/APDM/APDM-CAT.TEXT.unix.txt
++++ b/APPS/APDM/APDM-CAT.TEXT.unix.txt
+@@ -2569,6 +2569,7 @@
+        newToolRec  : BOOLEAN;
+        numStr      : NumberStr;
+        suffix      : FmaxStr;
++       i           : INTEGER;
+ 
+    BEGIN
+    IF trcCatalog THEN WRITELN('AddToolEntry ',aToolId);
+@@ -2623,7 +2624,17 @@
+    IF (err = 0) AND (labelRec.kind = toolKind) AND (NOT labelRec.toolOnly) THEN
+       BEGIN   { add the stationery for this tool }
+       GetString(751,@suffix);                      { paper }
+-      labelRec.name := CONCAT(labelRec.name,' ',suffix);
++      { a # in it is where the tool name goes (e.g. Hoja de #), else the
++        word follows the name }
++      i := POS('#',suffix);
++      IF i > 0 THEN
++         BEGIN
++         DELETE(suffix,i,1);
++         INSERT(labelRec.name,suffix,i);
++         labelRec.name := suffix;
++         END
++      ELSE
++         labelRec.name := CONCAT(labelRec.name,' ',suffix);
+       IF NOT ObjInCat(volHdl,labelRec.name,[docPad],aToolId,pCatRec) THEN WITH labelRec DO
+          BEGIN
+          SetRect(windLoc,2,33,716,314);

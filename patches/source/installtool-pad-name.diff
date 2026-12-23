@@ -1,0 +1,53 @@
+--- a/LISA_OS/TKIN/tkin-source.TEXT.unix.txt
++++ b/LISA_OS/TKIN/tkin-source.TEXT.unix.txt
+@@ -58,6 +58,7 @@
+    catRID   : TcatRID;
+    objName  : FmaxStr;
+    holdName : FmaxStr;
++   padName  : FmaxStr; {the name of the stationery pad}
+    allowSameNumber : BOOLEAN; {If TRUE, don't ask user if we should overwrite a duplicate tool #}
+ 
+ {**********************************************************************************************}
+@@ -146,8 +147,6 @@
+    IF normal THEN
+       BEGIN
+       WRITELN;
+-      IF NOT catRec.props[noDocs] THEN
+-         DELETE(objName,pos(' P',objName),6);{delete "Paper" from name}
+       WRITELN('"',objname,'" has been successfully installed in the Office System');
+       WRITELN('and it will appear in the disk window associated with the device, ',
+                devHdl^^.nameHdl^^,'.');
+@@ -453,6 +452,15 @@
+ 
+    WRITELN;
+ 
++   IF NOT catRec.props[noDocs] THEN
++      BEGIN
++      WRITE('Please enter the name of its stationery. [',objName,' Paper] >> ');
++      READLN(padName);
++      IF LENGTH(padName) = 0 THEN
++         padName := CONCAT(objName,' Paper');
++      WRITELN;
++      END;
++
+ END;
+ 
+ {----------------------------------------------------------------------------------------------}
+@@ -544,15 +552,14 @@
+       tempCatRec.props[noDocs] := catRec.props[noDocs];
+       tempCatRec.props[manyDocs] := catRec.props[manyDocs];
+       tempCatRec.openRect := catRec.openRect;
+-      InsObjName(tempCatRec,CONCAT(objName,' Paper'));
++      InsObjName(tempCatRec,padName);
+       UpdCatRec(err,volHdl,PosCurrent,tempCatRec);
+       ErrorCheck(err,'UpdCatRec');
+       END
+    ELSE IF NOT catRec.props[noDocs]  THEN
+       BEGIN
+       catRec.objKind := docPad;
+-      objName := Concat(objName,' Paper');
+-      InsObjName(catRec,objName);
++      InsObjName(catRec,padName);
+       catRec.objSize := 0;
+       AddRecToCat;
+       END
