@@ -17,10 +17,12 @@
 #             the disk and makes the phrase and button files from them: a
 #             change of text reruns only this step and those after
 #   disks     creates the diskette images with the build results:
-#             out/disks/us/LOS1-5.dc42
+#             out/disks/us/LOS1-5.dc42, with the parameter memory settings
+#             of scripts/host/mkpram.py
 #   test      install from the install diskettes on a blank 10 MB ProFile and
-#             tests that it runs in the emulator:
-#             out/disks/us/installed-10MB.image (default)
+#             tests that it runs in the emulator, and the same on a 5 MB one:
+#             out/disks/us/installed-10MB.image and installed-5MB.image
+#             (default)
 #
 # The same in Spanish, with the message files of messages/es:
 #   all_es    text_es, disks_es and test_es: out/disks/es/
@@ -121,7 +123,7 @@ CHECK = python3 $(T)/checkimage.py
   all_es test_es disks_es text_es all_languages
 # the step names fetch first (in order, as .NOTPARALLEL), so a missing input
 # stops make before any step runs
-all test: fetch $(DD)/installed-10MB.image
+all test: fetch $(DD)/installed-5MB.image $(DD)/installed-10MB.image
 disks: fetch $(DISKS)
 text: fetch $(TEXT)
 # all_es is all with MESSAGES=es, and so on
@@ -267,25 +269,27 @@ $(TEXT): $(C)/pack.image $(MSG_FILES) $(TEXT_EXEC) $(P)/text.script \
 	rm before-text.image; \
 	mv b.image $@
 
-$(DISKS): $(TEXT) $(P)/disks.script $(T)/blankdc42.py | $(EMU) $(W) $(DD)
+$(DISKS): $(TEXT) $(P)/disks.script $(T)/blankdc42.py $(T)/mkpram.py | $(EMU) $(W) $(DD)
 	cd $(W); \
 	cp $(TEXT) b.image; \
 	for n in 1 2 3 4 5; do python3 $(T)/blankdc42.py new$$n.dc42; done; \
 	python3 $(T)/blankdc42.py blank1.dc42; \
-	$(RUN) -script $(call script,disks.script) -png disks.png | tail -1; \
+	python3 $(T)/mkpram.py pram.bin; \
+	$(EMU) -pram pram.bin -ram 2048 -profile b.image -frames 14000 -script $(call script,disks.script) -png disks.png | tail -1; \
 	$(CHECK) new1.dc42 --min 20 SYSTEM.OS SYSTEM.SHELL SYSTEM.BT_PROFILE; \
 	$(CHECK) new2.dc42 --min 6 LCORBGLIB.OBJ SYS1LIB.OBJ; \
 	$(CHECK) new3.dc42 --min 5 SYS2LIB.OBJ TKLIB.OBJ; \
 	$(CHECK) new4.dc42 --min 27 SYSTEM.DMALERTSPHRASE 'shell.Office System'; \
 	$(CHECK) new5.dc42 --min 5 FONT.LIB; \
 	for n in 1 2 3 4 5; do mv new$$n.dc42 $(DD)/LOS$$n.dc42; done; \
-	rm -f blank1.dc42 b.image; \
+	rm -f blank1.dc42 b.image pram.bin; \
 	touch $@
 
-$(DD)/installed-10MB.image: $(DISKS) $(P)/test.script | $(EMU) $(W)
+# a ProFile of 5 MB is 9,728 blocks of 532 bytes, one of 10 MB twice that
+$(DD)/installed-%MB.image: $(DISKS) $(P)/test.script | $(EMU) $(W)
 	cd $(W); \
 	for n in 1 2 3 4 5; do cp $(DD)/LOS$$n.dc42 inst$$n.dc42; done; \
-	head -c 10350592 /dev/zero > installed.image; \
+	head -c $$(($* * 9728 / 5 * 532)) /dev/zero > installed.image; \
 	$(EMU) -pram "" -profile installed.image -frames 600 \
 	  -floppyboot -after 9000 -script $(call script,test.script) \
 	  inst1.dc42 inst2.dc42 inst3.dc42 inst4.dc42 inst5.dc42 inst1.dc42 | tail -1; \
