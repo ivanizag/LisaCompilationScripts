@@ -22,7 +22,7 @@ Then run `make`. The result will be the five Lisa Office System install diskette
 
 ## Build steps
 
-The build needs GNU `make` (3.81, the one macOS has, or later), `bash`, `git`, `go`, `curl`, `unzip`, `shasum` and `python3`. I may work on a docker based build eventually.
+The build needs GNU `make` (3.81, the one macOS has, or later), `bash`, `git`, `go`, `curl`, `unzip`, `patch`, `shasum` and `python3`. I may work on a docker based build eventually.
 
 The full build does all these steps:
 - `make fetch`: prepares every external input, before anything is built: checks that
@@ -54,7 +54,10 @@ The same in Spanish, with the message files of messages/es:
             `PATCHES=yes`.
 
 A language folder doesn't need every file: a message file it lacks is taken from
-messages/us.
+messages/us. The folders now: `us`, Apple's English text; `es`, a Spanish
+translation in progress; and `es-ai`, a complete Spanish (Spain) translation made
+with AI, best with `PATCHES=yes`, whose extras complete it (the pads' names, dates
+with four-digit years).
 
 The applications with diskettes of their own (LisaWrite, LisaGraph, LisaCalc, LisaDraw,
 LisaList, LisaProject and LisaTerminal). They build on the build disk, and
@@ -90,7 +93,9 @@ apptest`) changes the code, for text it doesn't translate otherwise:
 - the patches of `patches/source/` are applied to the source after Alex's;
 - the extra texts that the patched code reads, in `patches/messages/NAME/` (or
   `patches/messages/us/`), are merged into the message files by entry number, an
-  entry replacing the one with its number (`scripts/host/mergeextras.py`).
+  entry replacing the one with its number (`scripts/host/mergeextras.py`); an extras
+  file that starts with `; whole file` replaces the whole message file, for the dialog
+  files, which are not in numbered entries.
 
 Everything after the Workshop install goes to `out/patched/` (its checkpoints and its
 diskettes in `out/patched/disks/NAME/`, named with `-patched`), so the build without
@@ -107,8 +112,14 @@ never changed by them. The patches now:
   they mean 2020 to 2035 in the clock driver (LIBHW/TIMERS), the OS's checks
   (OS/clock), and the setting of the date in the shell (OS/nwshell) and the Clock
   (APCL/CLOCK). As 1980 was, 2020 is the year of an unset clock. The time stamps of
-  files already reach 2036. LisaProject's and LisaCalc's dates, typed with two-digit
-  years, are not changed: they don't come from the clock.
+  files already reach 2036. The extras give the Clock's message for a wrong year the
+  new range, 21 to 35.
+- `lisacalc-2000s.diff`: in LisaCalc and LisaGraph, a date typed with a two-digit year
+  is in 2000 to 2099, not 1900 to 1999, and a date of 2000 to 2099 shows its year in
+  two digits, as one of the 1900s did.
+- `lisaproject-2000s.diff`: LisaProject's dates are in 2000 to 2099, not 1900 to 1999:
+  two-digit years in dates and in the calendar's years (the extras give its dialog
+  "20" for "19"), and a new project's calendar is 2024, not 1984.
 - `year-four-digits.diff`: a `4` after the separator of the date format (entry 11 of
   the Desktop Manager's messages, 110 of the Clock's), as in `dmy0/4`, shows the year
   in four digits in the Desktop Manager and the Clock; the Clock still edits its last

@@ -10,7 +10,10 @@ EXTRAS_DIR (patches/messages/NAME), or of EXTRAS_FALLBACK (patches/messages/us)
 when EXTRAS_DIR lacks it, is merged into the file with the same path: an
 entry of the extras replaces the entry with the same number, and one with a
 new number goes before the menus. The extras files have only entries, with
-comments; a part of them with no number (a comment) is left out.
+comments; a part of them with no number (a comment) is left out. An extras
+file whose first line is "; whole file" replaces the whole message file
+instead, without its comment lines at the start: for the files that are not
+in entries, such as the dialogs.
 
 The parts of a message file are separated by blank lines: the first is the
 header, and those from the lone 0 on are the menus.
@@ -100,8 +103,16 @@ def main(messages, fallback, extras, extras_fallback, out):
             text = f.read()
         with open(path, encoding='utf-8') as f:
             extra = f.read()
+        if extra.startswith('; whole file\n'):
+            lines = extra.split('\n')
+            while lines and lines[0].startswith(';'):
+                lines.pop(0)
+            merged = '\n'.join(lines)
+            print(f'{rel}: replaced whole')
+        else:
+            merged = merge(text, extra, rel)
         with open(target, 'w', encoding='utf-8') as f:
-            f.write(merge(text, extra, rel))
+            f.write(merged)
 
 
 if __name__ == '__main__':

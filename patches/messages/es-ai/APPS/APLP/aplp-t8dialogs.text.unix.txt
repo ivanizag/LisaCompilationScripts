@@ -1,0 +1,144 @@
+; whole file
+; LisaProject's dialogs for the build with patches (make PATCHES=yes): the
+; message file of the same path with "20" in place of "19" before the two
+; digits of the calendar's years (patches/source/lisaproject-2000s.diff).
+; Merged by scripts/host/mergeextras.py
+1
+Archivo/Imprimir
+Apartar todo
+Apartar «Portapapeles»
+-
+Controlar la impresora ...
+
+0
+0   1
+0   1 0 Cancelar
+0   1 0 Aceptar
+
+0
+0   3 0 Calendario: 1 de enero de 20
+20  3 8 xx
+
+1
+6   4 0 al 31 dic. de 20
+20  4 8 xx
+
+2
+0   6 0 Días laborables/semana:
+20  6 8 x
+
+3
+0   8 0 Día actual del proyecto:
+20  8 8 xxxxxxxxxxxxxxxxxxx
+
+4
+0   10 0 Festivos:
+2   11 8 xxxxxxxxxxxxxxxxxxx
+10  11 8 xxxxxxxxxxxxxxxxxxx
+18  11 8 xxxxxxxxxxxxxxxxxxx
+26  11 8 xxxxxxxxxxxxxxxxxxx
+34  11 8 xxxxxxxxxxxxxxxxxxx
+2   12 8 xxxxxxxxxxxxxxxxxxx
+10  12 8 xxxxxxxxxxxxxxxxxxx
+18  12 8 xxxxxxxxxxxxxxxxxxx
+26  12 8 xxxxxxxxxxxxxxxxxxx
+34  12 8 xxxxxxxxxxxxxxxxxxx
+2   13 8 xxxxxxxxxxxxxxxxxxx
+10  13 8 xxxxxxxxxxxxxxxxxxx
+18  13 8 xxxxxxxxxxxxxxxxxxx
+26  13 8 xxxxxxxxxxxxxxxxxxx
+34  13 8 xxxxxxxxxxxxxxxxxxx
+2   14 8 xxxxxxxxxxxxxxxxxxx
+10  14 8 xxxxxxxxxxxxxxxxxxx
+18  14 8 xxxxxxxxxxxxxxxxxxx
+26  14 8 xxxxxxxxxxxxxxxxxxx
+34  14 8 xxxxxxxxxxxxxxxxxxx
+2   15 8 xxxxxxxxxxxxxxxxxxx
+10  15 8 xxxxxxxxxxxxxxxxxxx
+18  15 8 xxxxxxxxxxxxxxxxxxx
+26  15 8 xxxxxxxxxxxxxxxxxxx
+34  15 8 xxxxxxxxxxxxxxxxxxx
+2   16 8 xxxxxxxxxxxxxxxxxxx
+10  16 8 xxxxxxxxxxxxxxxxxxx
+18  16 8 xxxxxxxxxxxxxxxxxxx
+26  16 8 xxxxxxxxxxxxxxxxxxx
+34  16 8 xxxxxxxxxxxxxxxxxxx
+2   17 8 xxxxxxxxxxxxxxxxxxx
+10  17 8 xxxxxxxxxxxxxxxxxxx
+18  17 8 xxxxxxxxxxxxxxxxxxx
+26  17 8 xxxxxxxxxxxxxxxxxxx
+34  17 8 xxxxxxxxxxxxxxxxxxx
+2   18 8 xxxxxxxxxxxxxxxxxxx
+10  18 8 xxxxxxxxxxxxxxxxxxx
+18  18 8 xxxxxxxxxxxxxxxxxxx
+26  18 8 xxxxxxxxxxxxxxxxxxx
+34  18 8 xxxxxxxxxxxxxxxxxxx
+
+0
+0   1
+0   1 0 Cancelar
+0   1 0 Aceptar
+
+0
+5   3 0 Empezar no antes del:
+25  3 8 xxxxxxxxxxxxxxxxxxx
+
+1
+5   5 0 Terminar no después del:
+25  5 8 xxxxxxxxxxxxxxxxxxx
+
+0
+0   1
+0   1 0 Cancelar
+0   1 0 Aceptar
+
+0
+5   4 0 Días que faltan:
+25  4 8 xxx
+
+0
+0   1
+0   1 0 Cancelar
+0   1 0 Aceptar
+
+1
+5   3 0 Escala:
+3   5 0 1 semana
+11  5 0 2 semanas
+19  5 0 4 semanas
+27  5 0 8 semanas
+
+0
+0   1
+0   1 0 Cancelar
+0   1 0 Aceptar
+
+1
+0   3 0 Ini. pronto
+9   3 0 Sí
+13  3 0 No
+
+2
+18  3 0 Fin pronto
+28  3 0 Sí
+32  3 0 No
+
+3
+0   5 0 Ini. tardío
+9   5 0 Sí
+13  5 0 No
+
+4
+18  5 0 Fin tardío
+28  5 0 Sí
+32  5 0 No
+
+0
+0   1
+0   1 0 Cancelar
+0   1 0 Aceptar
+
+1
+0  3 0 ¿Fechas al formato local?
+22 3 0 Sí
+28 3 0 No

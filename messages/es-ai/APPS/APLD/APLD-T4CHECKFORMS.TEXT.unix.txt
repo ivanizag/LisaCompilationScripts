@@ -8,7 +8,7 @@ Az
 C
 
 0
- 4  4  4 Tamaño del dibujo:
+ 4  4  4 Tamaño:
 50  4  4 Cancelar
 40  4  4 Aceptar
 

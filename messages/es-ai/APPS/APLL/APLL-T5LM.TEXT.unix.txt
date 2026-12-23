@@ -108,7 +108,7 @@ y columnas sobre cuadrículas de columnas.
 
 24 caution stop alert
 No puede pegar en el lugar seleccionado porque ahora el Portapapeles no contiene
-columnas de la tabla ¿Qué orden y formato?.
+columnas de la tabla «¿Qué orden y formato?».
 ;{spring} the user is trying to an illegal paste operation
 
 25 caution stop alert
@@ -839,10 +839,10 @@ No
 8
 Comparaciones
 =    (Igual a)
-<    (Hasta)
-<=   (Hasta e incluido)
->    (Después de)
->=   (Después de e incluido)
+<    (Menor que)
+<=   (Menor o igual que)
+>    (Mayor que)
+>=   (Mayor o igual que)
 <>   (Distinto de)
 HASTA (p. ej., 1 HASTA 10)
 

@@ -721,7 +721,7 @@ en
 (dividido)
 
 902
-es
+es el
 ; 'is the' disk attached... (not the startup disk)
 
 903
@@ -749,55 +749,55 @@ es la herramienta Preferencias.
  (herramienta).
 
 911
- (documento).
+.
 
 912
- (bloc de plantillas).
+.
 
 913
-Bloques libres :
+Bloques libres:
 
 914
-Bloques totales :
+Bloques totales:
 
 915
-Versión del sistema de archivos :
+Versión del sistema de archivos:
 
 916
-Copia de seguridad :
+Copia de seguridad:
 
 918
 Sin información
 
 919
-Creado :
+Creado:
 
 920
-Versión :
+Versión:
 
 921
-Modificado :
+Modificado:
 
 922
-Tamaño de la parte :
+Tamaño de la parte:
 
 923
-Tamaño :
+Tamaño:
 
 924
 bloques
 
 925
-Tamaño total :
+Tamaño total:
 
 926
-Número de parte :
+Número de parte:
 
 927
 (última parte)
 
 928
-Versión del software del Office System :
+Versión del software del Office System:
 
 929
 Preliminar
@@ -821,10 +821,10 @@ el documento y luego ponerle
 una contraseña.
 
 936
-está protegido.
+tiene contraseña.
 
 937
-no está protegido.
+no tiene contraseña.
 
 938
 Para cambiarla, escriba la contraseña actual.
@@ -833,11 +833,11 @@ Para cambiarla, escriba la contraseña actual.
 Escriba la contraseña nueva.
 
 940
-es un
+es un documento de
 ; 'is a' xxxxx document
 
 941
-Para protegerlo, escriba la contraseña nueva.
+Escriba la contraseña nueva.
 
 942
 Aceptar
@@ -861,14 +861,14 @@ Hecho
 Escribir contraseña
 
 949
-es de arranque:
+es el disco de arranque:
 ; 'is the startup' disk attatched to ...
 
 950
 (antiguo)
 
 951
-Número de serie del Lisa :
+Número de serie del Lisa:
 
 952
 por estar en un disco de formato
@@ -892,7 +892,7 @@ su protección.
 la carpeta y luego ponerle
 
 959
-es un
+es un bloc de plantillas de
 ; 'is a' xxxxxx stationary pad.
 
 960

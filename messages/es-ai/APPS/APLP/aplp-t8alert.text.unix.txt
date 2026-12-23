@@ -662,7 +662,7 @@ hace un tiempo
 1
 Archivo/Imprimir
 Apartar todo
-Apartar «Título»
+Apartar "Título"
 -
 Guardar y retirar
 Guardar y seguir
@@ -673,7 +673,7 @@ Formato para la impresora ...
 Imprimir ...
 Controlar la impresora ...
 -
-Formatos de dato...
+Formatos de datos...
 
 2
 Edición

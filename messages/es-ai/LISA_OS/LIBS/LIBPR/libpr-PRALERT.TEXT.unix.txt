@@ -42,7 +42,7 @@ Para detener la impresión ahora, mantenga pulsada la tecla Apple mientras escri
 8 ask alert
 La impresora indicada para este documento no está conectada.  Puede cancelar ahora
 o volver a dar formato al documento eligiendo otra impresora.^L^L
-^!Cancelar^?Cambiar impresora…
+^!Cancelar^?Otra impresora…
 
 ;No printer, no choice
 9 stop alert

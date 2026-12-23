@@ -444,7 +444,7 @@ Clásica
 24 puntos
 
 5
-Formato ¶
+Formato
 Alinear a la izquierda/L
 Centrar/K
 Alinear a la derecha/R
@@ -454,12 +454,12 @@ Mostrar regla de márgenes/[
 Ocultar regla de márgenes/]
 -
 Interlineado sencillo ¶
-Interlineado 1 1/2 ¶
+Interlineado 1,5 ¶
 Interlineado doble ¶
 Interlineado triple ¶
 -
 Líneas con interlineado sencillo
-Líneas con interlineado 1 1/2
+Líneas con interlineado 1,5
 Líneas con interlineado doble
 Líneas con interlineado triple
 -
@@ -523,7 +523,7 @@ Relleno de tabulador --
 Relleno de tabulador __
 
 10
-Regla de página
+Regla
 Escala en pulgadas
 Escala métrica
 

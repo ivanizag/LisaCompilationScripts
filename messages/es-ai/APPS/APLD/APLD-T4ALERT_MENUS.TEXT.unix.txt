@@ -362,7 +362,7 @@ Voltear verticalmente
 
 7
 Trama
-Ninguno
+Ninguna
 
 8
 Trazo

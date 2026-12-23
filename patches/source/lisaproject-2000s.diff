@@ -1,0 +1,116 @@
+LisaProject: its dates are in 2000 to 2099, not 1900 to 1999: two-digit
+years typed in dates and in the calendar's years (whose dialog says 20, in
+the extra texts of patches/messages), and a new project's calendar is 2024,
+not 1984, 40 years on as the clock's years (clock-2020-2035.diff).
+--- a/APPS/APLP/aplp-dates.text.unix.txt
++++ b/APPS/APLP/aplp-dates.text.unix.txt
+@@ -322,7 +322,7 @@
+       with NewDate do begin
+          Str( month, MonthString);
+          Str( day,   DayString );
+-         Str( year Mod 1900,  YearString);
++         Str( year Mod 100,  YearString);
+       end; { with }
+ 
+       with dateCode do
+@@ -397,35 +397,35 @@
+                   mdy: begin
+                      month := firstfield;
+                      day   := secondfield;
+-                     year  := thirdfield + 1900;
++                     year  := thirdfield + 2000;
+                   end;
+ 
+                   myd: begin
+                      month := firstfield;
+-                     year  := secondfield + 1900;
++                     year  := secondfield + 2000;
+                      day   := thirdfield;
+                   end;
+ 
+                   dmy: begin
+                      day   := firstfield;
+                      month := secondfield;
+-                     year  := thirdfield + 1900;
++                     year  := thirdfield + 2000;
+                   end;
+ 
+                   dym: begin
+                      day   := firstfield;
+-                     year  := secondfield + 1900;
++                     year  := secondfield + 2000;
+                      month := thirdfield;
+                   end;
+ 
+                   ymd: begin
+-                     year  := firstfield + 1900;
++                     year  := firstfield + 2000;
+                      month := secondfield;
+                      day   := thirdfield;
+                   end;
+ 
+                   ydm: begin
+-                     year  := firstfield + 1900;
++                     year  := firstfield + 2000;
+                      day   := secondfield;
+                      month := thirdfield;
+                   end;
+@@ -434,7 +434,7 @@
+                if Not((month >= 1) and (month <= 12)) then parsedate := false
+                else begin
+ 
+-                  if Not((year >= 1900) and (year <= 1999)) then parsedate := false
++                  if Not((year >= 2000) and (year <= 2099)) then parsedate := false
+                   else begin
+ 
+                      { calc the max day number for this month }
+@@ -668,12 +668,12 @@
+    with CalStartDate do begin
+       month := 1;
+       day   := 1;
+-      year  := 1984;
++      year  := 2024;
+    end;
+    DayOfWeek(CalStartDate);
+ 
+    { default ending year of calendar }
+-   endingYear := 1984;
++   endingYear := 2024;
+ 
+    { and holidays  }
+    for i := 1 to maxholiday do begin
+--- a/APPS/APLP/aplp-menus.text.unix.txt
++++ b/APPS/APLP/aplp-menus.text.unix.txt
+@@ -767,7 +767,7 @@
+       end
+       else begin
+          with CalStartDate do begin
+-            year := newvalue + 1900;
++            year := newvalue + 2000;
+             day := 1;
+             month := 1;
+          end;
+@@ -803,20 +803,20 @@
+          endingYear := CalStartDate.year;
+       end { if }
+       else begin
+-         if (newvalue < (calstartdate.year - 1900))  then begin
++         if (newvalue < (calstartdate.year - 2000))  then begin
+             { not a positive cal range }
+             NoteAlert(pealert, 24 {Bad Calendar Range});
+             endingyear := CalstartDate.year;
+          end
+          else begin
+-            if (newvalue > (calstartdate.year - 1900 + 10)) then begin
++            if (newvalue > (calstartdate.year - 2000 + 10)) then begin
+                { error, not a positive calendar range or range too big }
+                NoteAlert(pealert, 34 {Calendar Range Too Big});
+                endingYear := calstartdate.year + 10;
+             end
+             else begin
+                { got a good value, amazing }
+-               EndingYear := 1900 + newvalue;
++               EndingYear := 2000 + newvalue;
+             end; { else }
+          end; { else }
+       end; { else }

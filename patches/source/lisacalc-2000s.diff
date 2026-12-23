@@ -1,0 +1,35 @@
+LisaCalc (and LisaGraph, which shares its code): a date typed with a
+two-digit year is in 2000 to 2099, not 1900 to 1999, and a date of 2000 to
+2099 shows its year in two digits, as one of 1900 to 1999 did; others show
+four. As the clock's years 2020 to 2035 (clock-2020-2035.diff).
+--- a/APPS/APLC/aplc-mm-PARSE.TEXT.unix.txt
++++ b/APPS/APLC/aplc-mm-PARSE.TEXT.unix.txt
+@@ -39,7 +39,7 @@
+          if (status = intKind) and (VT.intvar > 0) then begin
+             case dataFormat.dateFormat[x div 2 + 1] of
+                'y','Y' : begin
+-                            if (VT.intvar <= 99) then leap := LeapYear(1900 + VT.intvar)
++                            if (VT.intvar <= 99) then leap := LeapYear(2000 + VT.intvar)
+                             else if VT.intvar > 9999 then goto 2
+                             else leap := LeapYear(VT.intvar);
+                             lastdate.year := VT.intvar
+@@ -421,7 +421,7 @@
+ (*$IFC fTraceLC *) LogCall; (*$ENDC *)
+ 
+        VT.date := lastdate;
+-       if VT.date.year <= 99 then VT.date.year := VT.date.year + 1900;
++       if VT.date.year <= 99 then VT.date.year := VT.date.year + 2000;
+        if (operation = PValue) and (evalSize >= 4) then evalsize := evalsize - 5;
+ (*$IFC DEBUGVERSION *)
+        remevalsize := evalsize;
+--- a/APPS/APLC/aplc-mm-UM1.TEXT.unix.txt
++++ b/APPS/APLC/aplc-mm-UM1.TEXT.unix.txt
+@@ -1099,7 +1099,7 @@
+    SfromN(dayStr, date.day, 10, '0');           {convert the day}
+    dayStr := concat(delimiter, dayStr);
+ 
+-   if date.year div 100 = 19 then date.year := date.year mod 100;
++   if date.year div 100 = 20 then date.year := date.year mod 100;
+    delimiter := '';
+    if date.year < 10 then delimiter := '0';
+    SfromN(yearStr, date.year, 10, '0');         {convert the year}
