@@ -97,7 +97,7 @@ never changed by them. The patches now:
 - `clock-2020-2035.diff`: the clock keeps the year in 4 bits, which meant 1980 to 1995;
   they mean 2020 to 2035 in the clock driver (LIBHW/TIMERS), the OS's checks
   (OS/clock), and the setting of the date in the shell (OS/nwshell) and the Clock
-  (APCL/CLOCK). An unset clock reads as 2019, so 2020 can be used. The time stamps of
+  (APCL/CLOCK). As 1980 was, 2020 is the year of an unset clock. The time stamps of
   files already reach 2036. LisaProject's and LisaCalc's dates, typed with two-digit
   years, are not changed: they don't come from the clock.
 
