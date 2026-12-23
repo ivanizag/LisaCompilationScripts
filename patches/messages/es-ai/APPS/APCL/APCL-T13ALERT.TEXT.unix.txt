@@ -1,0 +1,8 @@
+; Extra texts of the Clock for the build with patches
+; (make PATCHES=yes), merged over the message file of the same path by
+; scripts/host/mergeextras.py
+
+110
+; Date format: date order, show zero character, date separator, and a 4 for
+; the year in four digits (patches/source/year-four-digits.diff).
+dmy0/4

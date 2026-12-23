@@ -100,6 +100,10 @@ never changed by them. The patches now:
   (APCL/CLOCK). As 1980 was, 2020 is the year of an unset clock. The time stamps of
   files already reach 2036. LisaProject's and LisaCalc's dates, typed with two-digit
   years, are not changed: they don't come from the clock.
+- `year-four-digits.diff`: a `4` after the separator of the date format (entry 11 of
+  the Desktop Manager's messages, 110 of the Clock's), as in `dmy0/4`, shows the year
+  in four digits in the Desktop Manager and the Clock; the Clock still edits its last
+  two. The extras in `patches/messages` set it for us (`mdy0/4`) and es-ai (`dmy0/4`).
 
 Other targets are:
 - `make help` lists the targets; each step below is one.

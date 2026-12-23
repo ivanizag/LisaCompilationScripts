@@ -1,0 +1,8 @@
+; Extra texts of the Desktop Manager for the build with patches
+; (make PATCHES=yes), merged over the message file of the same path by
+; scripts/host/mergeextras.py
+
+11
+; Date format: date order, show zero character, date separator, and a 4 for
+; the year in four digits (patches/source/year-four-digits.diff).
+mdy0/4
