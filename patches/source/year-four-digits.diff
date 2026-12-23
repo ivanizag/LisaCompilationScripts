@@ -1,0 +1,155 @@
+A 4 after the separator of the date format (entry 11 of the Desktop
+Manager, 110 of the Clock), as in dmy0/4, shows the year in four digits; the
+Clock edits its last two.
+--- a/APPS/APDM/APDM-TIME.TEXT.unix.txt
++++ b/APPS/APDM/APDM-TIME.TEXT.unix.txt
+@@ -40,6 +40,11 @@
+ 
+     TTimeStr     =  STRING[20];
+ 
++VAR
++
++    year4:         BOOLEAN;      { TRUE: the year in four digits }
++    dateCut:       INTEGER;      { characters after the first two fields of dateStr }
++
+ 
+ PROCEDURE InitTime(timeAlert, dateAlert: TTimeStr);        { scans timeAlert and dateAlert,
+                                                              set display offsets }
+@@ -294,7 +299,9 @@
+ 
+      str := dateAlert;         { ==============get date format======== }
+ 
+-     if (length(str) < 3) or (length(str) > 5) then str := defDateStr;
++     if (length(str) < 3) or (length(str) > 6) then str := defDateStr;
++     year4 := FALSE;                   { a 4 after the separator: the year }
++     if length(str) = 6 then year4 := (str[6] = '4');      { in four digits }
+                                                        { default: US date format  }
+      if length(str) = 3 then str := CONCAT(str, '  '); { add lost 'Run Alert' blanks }
+      if length(str) = 4 then str := CONCAT(str, ' ');
+@@ -393,6 +400,15 @@
+ 
+      END; { CASE sequ }
+ 
++     if year4 then                     { two more places for the year }
++       if sequ = 3 then begin yearOffset := yearOffset + 2;
++                              moOffset   := moOffset + 2;
++                              dayOffset  := dayOffset + 2;
++                        end
++                   else yearOffset := yearOffset + 2;
++     dateCut := 3;
++     if year4 and (sequ <> 3) then dateCut := 5;
++
+      {$IFC FTDebug }
+      IF dbgFTime THEN  WRITELN('   dayOffset:', dayOffset);
+      IF dbgFTime THEN  WRITELN('   moOffset:', moOffset);
+@@ -442,6 +458,8 @@
+      THEN timeStr := CONCAT(timeStr, ' ', trailT24Str);
+ 
+ dateStr := CONCAT('  ',sep1DStr, '  ', sep2DStr, '  ');
++IF year4 THEN IF yearOffset = 2 THEN dateStr := CONCAT('  ', dateStr)
++                                ELSE dateStr := CONCAT(dateStr, '  ');
+ 
+ 
+                               { =============  convert OS time =========== }
+@@ -494,8 +512,9 @@
+ InsertStr (dateStr, dayOffset);
+ IF showZero and (dateStr[dayOffset+1] = ' ') THEN dateStr[dayOffset+1] := '0';
+ 
++IF year4 AND (curTime.year < 1900) THEN curTime.year := curTime.year + 1900;
+ IntToStr (curTime.year, strVal);
+-DELETE (strVal, 1, LENGTH(strVal)-2);
++IF NOT year4 THEN DELETE (strVal, 1, LENGTH(strVal)-2);
+ IF dbgFTime THEN WRITELN ('   set year: ',strVal);
+ InsertStr (dateStr, yearOffset);
+ IF showZero and (dateStr[yearOffset+1] = ' ') THEN dateStr[yearOffset+1] := '0';
+--- a/APPS/APCL/APCL-CLOCK.TEXT.unix.txt
++++ b/APPS/APCL/APCL-CLOCK.TEXT.unix.txt
+@@ -65,7 +65,7 @@
+    cursorOnTime  = 60;
+    cursorOffTime = 40;
+ 
+-   editLength    = 17;       { length of date/time string, starting with 0         }
++   editLength    = 19;       { length of date/time string, starting with 0         }
+ 
+    heapSize      = 3000;     { Size of resident heap so we don't need a data seg   }
+ 
+@@ -212,6 +212,8 @@
+ 
+                          ampm24Switch:  BOOLEAN;      { true: 12-hour clock }
+                          showZero:      BOOLEAN;      { true: zeroes are shown }
++                         year4:         BOOLEAN;      { true: the year in four digits }
++                         centOffset:    INTEGER;      { its first two digits }
+ 
+   { ________________________________________END OF NEW VARIABLES_________________________________________ }
+ 
+@@ -831,7 +833,9 @@
+ 
+      str := dateAlert;         { ==============get date format======== }
+ 
+-     if (length(str) < 3) or (length(str) > 5) then str := defDateStr;
++     if (length(str) < 3) or (length(str) > 6) then str := defDateStr;
++     year4 := FALSE;                   { a 4 after the separator: the year }
++     if length(str) = 6 then year4 := (str[6] = '4');      { in four digits }
+                                                        { default: US date format  }
+      if length(str) = 3 then str := CONCAT(str, '  '); { add lost 'Run Alert' blanks }
+      if length(str) = 4 then str := CONCAT(str, ' ');
+@@ -926,6 +930,18 @@
+ 
+      END; { CASE sequ }
+ 
++     if year4 then                     { two more places for the year }
++       begin
++       if sequ = 3 then begin firstDFOffset := firstDFOffset + 2;
++                              moOffset    := moOffset + 2;
++                              dayOffset   := dayOffset + 2;
++                              sep1DOffset := sep1DOffset + 2;
++                              sep2DOffset := sep2DOffset + 2;
++                        end;
++       yearOffset := yearOffset + 2;
++       centOffset := yearOffset - 2;
++       end;
++
+      IF dbgclock THEN  WRITELN('exit GetFormat');
+ 
+      END; { PROCEDURE GetFormat }
+@@ -1033,6 +1049,9 @@
+ IF showZero and (editTime[dayOffset] = ' ') THEN editTime[dayOffset] := '0';
+ 
+ IntToStr (localTime.year, strVal);
++IF year4 AND (LENGTH(strVal) = 4) THEN BEGIN editTime[centOffset]   := strVal[1];
++                                             editTime[centOffset+1] := strVal[2];
++                                       END;
+ DELETE (strVal, 1, LENGTH(strVal)-2);
+ IF dbgClock THEN WRITELN ('   set year: ',strVal);
+ InsertStr (yearOffset);
+@@ -1666,7 +1685,8 @@
+             IF dbgClock THEN WRITELN ('   fcNone');
+             TakeWindow (theEvent.who);
+             myWindow := theEvent.who;
+-            FolderSize (myWindow, 180, 25, FALSE);
++            IF year4 THEN FolderSize (myWindow, 180 + 2*numWidth, 25, FALSE)
++                     ELSE FolderSize (myWindow, 180, 25, FALSE);
+             SetPort (myWindow);
+             ClipRect (myWindow^.portRect);
+             EraseRect (myWindow^.portRect);
+--- a/APPS/APDM/APDM-DESK.TEXT.unix.txt
++++ b/APPS/APDM/APDM-DESK.TEXT.unix.txt
+@@ -6298,6 +6298,7 @@
+ GetAlert(flrAlert,10,@timeFmt);
+ GetAlert(flrAlert,11,@dateFmt);
+ InitTime(timeFmt,dateFmt);
++IF year4 THEN dateWidth := StringWidth(' 9999/99/99');
+ 
+ GetFontInfo(fntInfo);
+ WITH fntInfo DO
+--- a/APPS/APDM/APDM-DESK2.TEXT.unix.txt
++++ b/APPS/APDM/APDM-DESK2.TEXT.unix.txt
+@@ -4484,7 +4484,7 @@
+ IF LENGTH(padName) > 0
+ THEN seperator := ' '
+ ELSE seperator := '';
+-padName := CONCAT(padName,seperator,COPY(dateStr,1,LENGTH(dateStr)-3));
++padName := CONCAT(padName,seperator,COPY(dateStr,1,LENGTH(dateStr)-dateCut));
+ InsObjName(catRec,padName);
+ UpdCatRec(err,srcVol,newCatRID,catRec);
+ 

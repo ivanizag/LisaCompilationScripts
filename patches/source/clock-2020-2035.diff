@@ -1,0 +1,177 @@
+The clock keeps the year in 4 bits: they mean 2020 to 2035, not 1980 to
+1995, in the clock driver, the OS's checks, the shell's and the Clock's
+setting of the date. As 1980 was, 2020 is the year of an unset clock.
+--- a/LISA_OS/LIBS/LIBHW/libhw-TIMERS.TEXT.unix.txt
++++ b/LISA_OS/LIBS/LIBHW/libhw-TIMERS.TEXT.unix.txt
+@@ -326,7 +326,7 @@
+ ;
+ ;
+ ;   Routine:    DateTime *
+-;   Arguments:    D0 (output)  --  year    1980..1995 (integer)
++;   Arguments:    D0 (output)  --  year    2020..2035 (integer)
+ ;                 D1 (output)  --  day         1..366 (integer)
+ ;                 D2 (output)  --  hour         0..23 (integer)
+ ;                 D3 (output)  --  minute       0..60 (integer)
+@@ -341,7 +341,7 @@
+ 
+ ;
+ ;   Routine:    SetDateTime *
+-;   Arguments:    D0 (input)   --  year    1980..1995 (integer)
++;   Arguments:    D0 (input)   --  year    2020..2035 (integer)
+ ;                 D1 (input)   --  day         1..366 (integer)
+ ;                 D2 (input)   --  hour         0..23 (integer)
+ ;                 D3 (input)   --  minute       0..60 (integer)
+@@ -408,7 +408,7 @@
+ 
+ ;
+ ;   Routine:    DateToClock
+-;   Arguments:    D0 (input)   --  year    1980..1995 (integer)
++;   Arguments:    D0 (input)   --  year    2020..2035 (integer)
+ ;                 D1 (input)   --  day         1..366 (integer)
+ ;                 D2 (input)   --  hour         0..23 (integer)
+ ;                 D3 (input)   --  minute       0..60 (integer)
+@@ -422,8 +422,8 @@
+ DateToClock     MOVEM.L D2-D7,-(SP)         ; save registers
+                 MOVE.W  #10,D6              ; D6 <- 10
+                 MOVE.L  #$000F000F,D7       ; D7 <- 000F 000F
+-                SUB.W   #1980,D0            ; year - 1980
+-                AND.L   #$0000000F,D0       ; 0000, (year - 1980) mod 16
++                SUB.W   #2020,D0            ; year - 2020
++                AND.L   #$0000000F,D0       ; 0000, (year - 2020) mod 16
+ 
+                 EXT.L   D1                  ; day (long)
+                 DIVU    D6,D1               ; day mod 10, day div 10
+@@ -486,7 +486,7 @@
+ ;   operate during soft power off, and for brief periods on battery backup
+ ;   if the machine is unplugged.  Setting the time stamp also sets the
+ ;   date and time and the clock/calendar described below.  Since the clock/
+-;   calendar is restricted to 1980-1995, the time stamp is also restricted
++;   calendar is restricted to 2020-2035, the time stamp is also restricted
+ ;   to this range.  Conversions from the time stamp format to the date and
+ ;   time and clock/calendar formats are provided.
+ ;
+@@ -601,7 +601,7 @@
+ ;
+ ;       0000yyyy dddddddd  ddddhhhh hhhhmmmm  mmmmssss sssstttt
+ ;
+-;   where y*4 represents the year (1980=0), d*12 the day, h*8 the hour, m*8
++;   where y*4 represents the year (2020=0), d*12 the day, h*8 the hour, m*8
+ ;   minutes, s*8 seconds, and t*4 tenths of seconds.  The year is in binary
+ ;   format; all other fields are stored in binary coded decimal.
+ ;
+@@ -684,7 +684,7 @@
+ ;   Routine:    ClockToDate
+ ;   Arguments:    D0 (input)   --  high order word of clock (integer)
+ ;                 D1 (input)   --  low order two words of clock (long)
+-;                 D0 (output)  --  year    1980..1995 (integer)
++;                 D0 (output)  --  year    2020..2035 (integer)
+ ;                 D1 (output)  --  day         1..366 (integer)
+ ;                 D2 (output)  --  hour         0..23 (integer)
+ ;                 D3 (output)  --  minute       0..60 (integer)
+@@ -695,7 +695,7 @@
+ ClockToDate     CMP.W   #$0FFF,D0           ; clock initialized ?
+                 BNE.S   @1                  ; branch if initialized
+ 
+-                MOVE.W  #1980,D0            ; year   <- 1980
++                MOVE.W  #2020,D0            ; year   <- 2020
+                 MOVE.W  #1,D1               ; day    <- 1
+                 MOVE.W  #0,D2               ; hour   <- 0
+                 MOVE.W  #0,D3               ; minute <- 0
+@@ -708,9 +708,9 @@
+                 MOVE.W  #10,D6              ; D6 <- 10
+                 MOVE.L  #$0000000F,D7       ; D7 <- 0000 000F
+ 
+-                ROL.W   #8,D0               ; garbage and year since 1980
+-                AND.L   D7,D0               ; year since 1980
+-                ADD.W   #1980,D0            ; year (integer)
++                ROL.W   #8,D0               ; garbage and year since 2020
++                AND.L   D7,D0               ; year since 2020
++                ADD.W   #2020,D0            ; year (integer)
+ 
+                 ROL.B   #4,D5               ; day middle, day high nibbles
+                 MOVE.W  D5,D1               ; garbage and day high nibble
+--- a/LISA_OS/OS/source-clock.text.unix.txt
++++ b/LISA_OS/OS/source-clock.text.unix.txt
+@@ -93,7 +93,7 @@
+        (* Special Conditions of Use:  none                          *)
+        (*                                                           *)
+        (* Error Conditions:  errbase+0 = result under/overflow      *)
+-       (*                    (year must be between 1900 and 2030)   *)
++       (*                    (year must be between 1900 and 2036)   *)
+        (*                                                           *)
+        (*************************************************************)
+ 
+@@ -103,7 +103,7 @@
+     j: longint;
+ 
+   begin
+-    if (time1.year < 1900) or (time1.year > 2030) then
++    if (time1.year < 1900) or (time1.year > 2036) then
+       errnum := errbase + 0  (*overflow/underflow*)
+     else
+     begin
+@@ -194,11 +194,11 @@
+       errnum := 0;
+       DATETIME (date);
+       WITH time1 do     (*#172*)
+-        if (date.year <= 1980) or (date.day > 366) or (date.day <= 0) or
++        if (date.year <= 2020) or (date.day > 366) or (date.day <= 0) or
+         (date.hour > 23) or (date.hour < 0) or (date.minute > 59) or
+         (date.minute < 0) or (date.second > 59) or (date.second < 0) then
+         begin (*Set to default date.  Bug #172 fix*)
+-          year := 1980; (*#172*)
++          year := 2020; (*#172*)
+           day := 1;     (*#172*)
+           hour := 0;    (*#172*)
+           minute := 0;  (*#172*)
+@@ -259,7 +259,7 @@
+     (*$ENDC*)
+ 
+       WITH time do
+-        if (year > 1995) or (year <= 1980) then
++        if (year > 2035) or (year <= 2020) then
+           errnum := errbase + 9
+         else
+         begin
+--- a/LISA_OS/OS/source-nwshell.text.unix.txt
++++ b/LISA_OS/OS/source-nwshell.text.unix.txt
+@@ -2048,7 +2048,7 @@
+           newDT := currentDT;
+           with newDT do
+             begin
+-              year := 1900 + newday.yearNum;
++              year := 2000 + newday.yearNum;
+               DatetoDay (newday, stupid);
+               day := stupid
+             end;
+--- a/APPS/APCL/APCL-CLOCK.TEXT.unix.txt
++++ b/APPS/APCL/APCL-CLOCK.TEXT.unix.txt
+@@ -693,14 +693,14 @@
+ CASE fieldPos OF
+   1: BEGIN
+      IF ValidChar (newChar, advChar)
+-     OR (ValidChar (newChar, numChar) AND (newChar >= '8'))
++     OR (ValidChar (newChar, numChar) AND (newChar >= '2') AND (newChar <= '3'))
+      THEN EditYear := EditFirstChar (yearOffset, newChar);
+      END;
+   2: BEGIN
+      IF ValidChar (newChar, numChar)
+      THEN BEGIN
+-       IF ((editTime[yearOffset+1] = '9') AND (newChar > '5'))
+-       OR ((editTime[yearOffset+1] = '8') AND (newChar = '0')) THEN GOTO 99;
++       IF ((editTime[yearOffset+1] = '3') AND (newChar > '5'))
++       OR ((editTime[yearOffset+1] = '2') AND (newChar = '0')) THEN GOTO 99;
+        IF EditSecondChar (yearOffset, newChar)
+        THEN BEGIN
+          EditYear := TRUE;
+@@ -1800,8 +1800,8 @@
+ newTime.minute := StrToInt (minOffset, 2);
+ IF dbgClock THEN WRITELN ('   minute is ',newTime.minute:1);
+ 
+-newTime.year := 1900 + StrToInt (yearOffset, 2);
+-IF newTime.year = 1980 THEN newTime.year := 1981;
++newTime.year := 2000 + StrToInt (yearOffset, 2);
++IF newTime.year = 2020 THEN newTime.year := 2021;
+ leapYear := ((newTime.year MOD 4) = 0);  {*** CL17 ***}
+ IF dbgClock THEN WRITELN ('   year is ',newTime.year:1,', leapYear is ',leapYear);
+ 

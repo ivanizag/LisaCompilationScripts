@@ -1,0 +1,10 @@
+forget click=148,109 60 click=549,149 6000
+disk=app1.dc42 3000 type=R 1200 type=<LOS/APPDISK1| 600 png=appdisks-1.png
+disk=app2.dc42 3000 type=R 1200 type=<LOS/APPDISK2| 600 png=appdisks-2.png
+disk=app3.dc42 3000 type=R 1200 type=<LOS/APPDISK3| 600 png=appdisks-3.png
+disk=app4.dc42 3000 type=R 1200 type=<LOS/APPDISK4| 600 png=appdisks-4.png
+disk=app5.dc42 3000 type=R 1200 type=<LOS/APPDISK5| 600 png=appdisks-5.png
+disk=app8.dc42 3000 type=R 1200 type=<LOS/APPDISK8| 600 png=appdisks-8.png
+disk=app10.dc42 3000 type=R 1200 type=<LOS/APPDISK10| 600 png=appdisks-10.png
+disk=blank1.dc42 3000 png=appdisks-done.png
+type=Q 3000 type=Y 6000

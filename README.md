@@ -45,6 +45,66 @@ The same in Spanish, with the message files of messages/es:
             before `text` are shared with the English build, so only those three run.
 - `make all_languages`: runs `all` for every folder of messages/, into `out/disks/NAME/`.
 
+A language folder doesn't need every file: a message file it lacks is taken from
+messages/us.
+
+The applications with diskettes of their own (LisaWrite, LisaGraph, LisaCalc, LisaDraw,
+LisaList, LisaProject and LisaTerminal). They build on the build disk, and
+`make apptest` runs all their steps:
+- `make appsource`: adds their sources to a copy of the build disk, with the 7 files they
+            need that the source lacks (LisaCalc's pictures and tables, LisaWrite's
+            search file) and Alex's script that assembles LisaTerminal, from his base disk
+- `make apps`: compiles, links and packs them, makes their phrase files, and builds
+            InstallTool
+- `make apptext`: puts the applications' message files of messages/us (or MESSAGES)
+            on a copy of that disk and makes their phrase files again
+- `make appdisks`: a diskette for each, initialized by the Office System and the tool
+            installed on it with InstallTool: out/disks/us/apps/NAME.dc42
+- `make apptest`: installs the seven from their diskettes on the Office System of the
+            test step, as a user does: out/disks/us/apps/installed-10MB.image and
+            installed-5MB.image
+
+As with the Office System, `make apptest_es` makes them with messages/es, into
+`out/disks/es/apps/`, and `make apptest_languages` with every folder of messages/. Only
+`apptext` and the steps after it run for each language. A few files from Alex's base disk
+stay in English: LisaCalc's pictures (CIRCLEBOX, FINDBOX, FUNCHINTS, PRINTBOX, STATUSBOX)
+and its formula keywords (TABLES), and LisaWrite's SEARCH.LOTUS.
+
+The applications keep Apple's tool numbers (LisaWrite 1, LisaGraph 2, LisaCalc 3,
+LisaDraw 4, LisaList 5, LisaProject 8, LisaTerminal 10), so they get their icons from
+the Office System: scripts/host/toolnumbers.py undoes the renumbering of Alex's patches.
+LisaWrite has no spelling checker, as Apple didn't release its dictionary.
+
+### Patches
+
+Any of the targets with `PATCHES=yes` (for example `make PATCHES=yes MESSAGES=es-ai all
+apptest`) changes the code, for text it doesn't translate otherwise:
+- the patches of `patches/source/` are applied to the source after Alex's;
+- the extra texts that the patched code reads, in `patches/messages/NAME/` (or
+  `patches/messages/us/`), are merged into the message files by entry number, an
+  entry replacing the one with its number (`scripts/host/mergeextras.py`).
+
+Everything after the Workshop install goes to `out/patched/` (its checkpoints and its
+diskettes in `out/patched/disks/NAME/`), so the build without patches, in `out/`, is
+never changed by them. The patches now:
+- `installtool-pad-name.diff`: InstallTool asks for the name of the stationery pad, which
+  the diskette scripts give from the Desktop Manager's entry 751
+  (`scripts/host/padnames.py`), so the pads can be "Hoja de LisaWrite" and not
+  "LisaWrite Paper".
+- `desktop-pad-name.diff`: the Desktop Manager puts the tool's name where entry 751 has a
+  `#` (es-ai's extra text is `Hoja de #`) for the pads it makes; without a `#` the word
+  follows the name, as before.
+- `clock-2020-2035.diff`: the clock keeps the year in 4 bits, which meant 1980 to 1995;
+  they mean 2020 to 2035 in the clock driver (LIBHW/TIMERS), the OS's checks
+  (OS/clock), and the setting of the date in the shell (OS/nwshell) and the Clock
+  (APCL/CLOCK). As 1980 was, 2020 is the year of an unset clock. The time stamps of
+  files already reach 2036. LisaProject's and LisaCalc's dates, typed with two-digit
+  years, are not changed: they don't come from the clock.
+- `year-four-digits.diff`: a `4` after the separator of the date format (entry 11 of
+  the Desktop Manager's messages, 110 of the Clock's), as in `dmy0/4`, shows the year
+  in four digits in the Desktop Manager and the Clock; the Clock still edits its last
+  two. The extras in `patches/messages` set it for us (`mdy0/4`) and es-ai (`dmy0/4`).
+
 Other targets are:
 - `make help` lists the targets; each step below is one.
 - `make clean` removes `out/`, everything made.

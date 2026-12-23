@@ -29,6 +29,22 @@
 #
 #   all_languages  all for every folder of messages/: out/disks/NAME/
 #
+# The applications with diskettes of their own (LisaWrite, LisaGraph,
+# LisaCalc, LisaDraw, LisaList, LisaProject, LisaTerminal):
+#   appsource adds their sources, and the 7 files they need that the source
+#             lacks from Alex's base disk, to a copy of the build disk
+#   apps      compiles, links and packs them, makes their phrase files, and
+#             builds InstallTool
+#   apptext   puts their message files of messages/us (or MESSAGES) on a copy
+#             of that disk and makes their phrase files again
+#   appdisks  a diskette for each, initialized by the Office System and the
+#             tool installed on it with InstallTool: out/disks/us/apps/NAME.dc42
+#   apptest   installs the seven from their diskettes on the Office System of
+#             the test step, as a user does:
+#             out/disks/us/apps/installed-10MB.image and installed-5MB.image
+#   apptest_es  the same with messages/es: out/disks/es/apps/
+#   apptest_languages  apptest for every folder of messages/
+#
 # Other targets:
 #   help      lists the targets
 #   clean     removes out/, everything made
@@ -41,10 +57,16 @@
 # nothing behind that looks finished.
 #
 # MESSAGES=NAME takes the message files (alerts, menus, button labels) from
-# messages/NAME instead of messages/us, Apple's own. The text, disks and
-# test steps of each have their own files (out/checkpoints/text-NAME.image,
-# out/disks/NAME/), so the languages don't replace each other: the _es
-# targets are make MESSAGES=es.
+# messages/NAME instead of messages/us, Apple's own; a file messages/NAME
+# lacks comes from messages/us. The text, disks and test steps of each, and
+# the applications' from apptext on, have their own files
+# (out/checkpoints/text-NAME.image, out/disks/NAME/), so the languages don't
+# replace each other: the _es targets are make MESSAGES=es.
+#
+# PATCHES=yes applies the patches of patches/source after Alex's and merges
+# the extra texts of patches/messages/NAME (or us) into the message files.
+# Everything after the Workshop install then goes to out/patched/
+# (out/patched/disks/NAME/), so the build without patches is never changed.
 
 # Works with GNU make 3.81, the one macOS has: a recipe that needs one shell
 # for several commands (a cd) joins them with ; and \, and -e and pipefail
@@ -56,7 +78,7 @@ SHELL := /bin/bash -eo pipefail
 
 # The emulator and Alex's scripts, from GitHub at the commits used here
 IZLISA_REPO   := https://github.com/ivanizag/izlisa.git
-IZLISA_COMMIT := 26d3d00391fd950c7ca2d13fb093653255241750
+IZLISA_COMMIT := 18d2ca04a70f80d87d779916486e8af2cb90735a
 ALEX_REPO     := https://github.com/alexthecat123/LisaSourceCompilation.git
 ALEX_COMMIT   := e56247a93ba87b6228395266c8c404379c0da6f2
 # Apple's diskettes, downloaded into fetched/originals and checked against
@@ -75,8 +97,15 @@ OUT  := $(R)/out
 EMU  := $(OUT)/bin/izlisa-headless
 UN7Z := $(OUT)/bin/un7z
 W    := $(OUT)/work
-C    := $(OUT)/checkpoints
-D    := $(OUT)/disks
+# PATCHES=yes applies the patches of patches/source to the source and merges
+# the extra texts of patches/messages into the message files: everything
+# after the Workshop install goes to out/patched/ in place of out/
+PATCHES ?=
+PATCHED := $(filter yes,$(PATCHES))
+V    := $(if $(PATCHED),$(OUT)/patched,$(OUT))
+C    := $(V)/checkpoints
+D    := $(V)/disks
+WORKSHOP := $(OUT)/checkpoints/workshop.image
 
 WS1 := $(O)/688-0036_Pascal_Workshop_3.0_1.dc42
 WS2_6 := $(foreach n,2 3 4 5 6,$(O)/688-00$(shell echo $$((35+$(n))))_Pascal_Workshop_3.0_$(n).dc42)
@@ -99,19 +128,59 @@ BUILD_BLOCKS := 65488
 # (scripts/host/stagetext.py turns them into the Lisa's characters)
 MESSAGES ?= us
 MSG := $(R)/messages/$(MESSAGES)
-MSG_FILES := $(shell find $(MSG) -type f 2>/dev/null)
+# A file that messages/$(MESSAGES) doesn't have comes from messages/us. The
+# files of the applications with diskettes of their own are for the apptext
+# step, the others for the text step
+MSG_ALL := $(shell find $(MSG) $(R)/messages/us -type f 2>/dev/null)
+APP_MSG_FILES := $(foreach d,APLW APBG APLC APLD APLL APLP APLT,\
+  $(filter $(MSG)/APPS/$(d)/% $(R)/messages/us/APPS/$(d)/%,$(MSG_ALL)))
+MSG_FILES := $(filter-out $(APP_MSG_FILES),$(MSG_ALL))
 TEXT_EXEC := $(X)/text/LOS-TEXT.TEXT
+APPTEXT_EXEC := $(X)/apptext/LOS-APPTEXT.TEXT
+# With patches, the text steps take the message files from out/patched/messages,
+# where scripts/host/mergeextras.py merges the extra texts into them
+PATCH_FILES := $(if $(PATCHED),$(sort $(wildcard $(R)/patches/source/*.diff)))
+EXTRA_FILES := $(if $(PATCHED),$(shell find $(R)/patches/messages/$(MESSAGES) \
+  $(R)/patches/messages/us -type f 2>/dev/null))
+MERGED := $(V)/messages/$(MESSAGES)
+STAGE_MSG := $(if $(PATCHED),$(MERGED),$(MSG))
+MERGED_MADE := $(if $(PATCHED),$(MERGED)/.made)
 
-SRC   := $(OUT)/source/.patched
+SRC   := $(V)/source/.patched
 IZLISA_PIN := $(IZLISA)/.git/pinned-$(IZLISA_COMMIT)
 ALEX_PIN   := $(ALEX)/.git/pinned-$(ALEX_COMMIT)
 ALEX_FILES := $(shell find $(ALEX)/src -type f 2>/dev/null)
 EXEC_FILES := $(wildcard $(X)/*.TEXT)
 VOLTOOLS   := $(T)/lisavol.py $(T)/dc42vol.py $(T)/checkimage.py
-# the text, disks and test results of the messages used
+# The applications with diskettes of their own: the files they need that
+# the source doesn't have, from Alex's base disk, DISK:NAME:LISANAME, and
+# his script that assembles LisaTerminal, which his repository lacks
+ALEXBASE := $(W)/alexbase.image
+APP_COPIES := $(foreach f,APLC/CIRCLEBOX APLC/FINDBOX APLC/FUNCHINTS \
+  APLC/PRINTBOX APLC/STATUSBOX APLC/TABLES APLW/SEARCH.LOTUS \
+  ALEX/ASM/APLT.TEXT,$(ALEXBASE):$(f):$(f))
+APP_EXEC_FILES := $(wildcard $(X)/apps/*.TEXT)
+# what the apps step makes: the programs packed, InstallTool and the phrase files
+APP_OUTPUTS := APLW/LISAWRITE_PACKED.OBJ APBG/LISAGRAPH_PACKED.OBJ \
+  APLC/LISACALC_PACKED.OBJ APLD/LISADRAW_PACKED.OBJ APLL/LISALIST_PACKED.OBJ \
+  APLP/LISAPROJECT_PACKED.OBJ APLT/LISATERMINAL_PACKED.OBJ INSTALLTOOL.OBJ '{T1}PHRASE' '{T2}PHRASE' \
+  '{T3}PHRASE' '{T4}PHRASE' '{T5}LMPHRASE' '{T5}DBCPHRASE' '{T8}PHRASE' \
+  '{T10}PHRASE'
+APPDISK_EXEC := $(wildcard $(X)/appdisks/*.TEXT)
+# with patches, InstallTool asks for the pad's name: scripts/host/padnames.py
+# adds it to the exec files
+APPDISK_DIR := $(if $(PATCHED),$(V)/appdisks-$(MESSAGES),$(X)/appdisks)
+APPDISK_MADE := $(if $(PATCHED),$(APPDISK_DIR)/.made)
+# the app diskettes, by tool number and name
+APP_DISKS := 1:LisaWrite 2:LisaGraph 3:LisaCalc 4:LisaDraw 5:LisaList \
+  8:LisaProject 10:LisaTerminal
+# the text, disks and test results of the messages used, and those of the
+# applications
 TEXT  := $(C)/text-$(MESSAGES).image
 DD    := $(D)/$(MESSAGES)
 DISKS := $(DD)/.made
+APPTEXT := $(C)/apptext-$(MESSAGES).image
+AD    := $(DD)/apps
 
 # script FILE: a scripts/izlisa/ emulator script as one -script argument
 script = "$$(tr '\n' ' ' < $(P)/$(1))"
@@ -120,23 +189,31 @@ RUN = $(EMU) -pram "" -ram 2048 -profile b.image -frames 14000
 CHECK = python3 $(T)/checkimage.py
 
 .PHONY: all test fetch disks text pack build setup workshop clean distclean help \
-  all_es test_es disks_es text_es all_languages
+  apps appsource apptext appdisks apptest \
+  all_es test_es disks_es text_es apptest_es appdisks_es apptext_es \
+  all_languages apptest_languages
 # the step names fetch first (in order, as .NOTPARALLEL), so a missing input
 # stops make before any step runs
 all test: fetch $(DD)/installed-5MB.image $(DD)/installed-10MB.image
 disks: fetch $(DISKS)
 text: fetch $(TEXT)
 # all_es is all with MESSAGES=es, and so on
-all_es test_es disks_es text_es:
+all_es test_es disks_es text_es apptest_es appdisks_es apptext_es:
 	$(MAKE) --no-print-directory MESSAGES=es $(@:_es=)
-all_languages:
+# all_languages is all for each folder of messages/, apptest_languages apptest
+all_languages apptest_languages:
 	for l in $(notdir $(wildcard $(R)/messages/*)); do \
-	  $(MAKE) --no-print-directory MESSAGES=$$l all; \
+	  $(MAKE) --no-print-directory MESSAGES=$$l $(@:_languages=); \
 	done
+apptest: fetch $(AD)/installed-5MB.image $(AD)/installed-10MB.image
+appdisks: fetch $(AD)/.made
+apptext: fetch $(APPTEXT)
+apps: fetch $(C)/apps.image
+appsource: fetch $(C)/appsource.image
 pack: fetch $(C)/pack.image
 build: fetch $(C)/build.image
 setup: fetch $(C)/setup.image
-workshop: fetch $(C)/workshop.image
+workshop: fetch $(WORKSHOP)
 fetch: $(R)/lisa-source.zip $(IZLISA_PIN) $(ALEX_PIN) $(EMU) \
   $(WS1) $(WS2_6) $(WS7) $(WS9) $(OS1) $(OS4)
 help:
@@ -146,7 +223,7 @@ clean:
 distclean: clean
 	rm -rf $(R)/fetched
 
-$(W) $(C) $(DD) $(O):
+$(sort $(W) $(C) $(OUT)/checkpoints $(DD) $(O)):
 	mkdir -p $@
 
 # ---- inputs
@@ -201,11 +278,14 @@ $(O)/682-%.dc42: $(O)/$(OFFICE_ARCHIVE) | $(UN7Z)
 # the CHM source, unzipped and patched with Alex's patch_files.py
 $(ALEX)/scripts/patch_files.py $(ALEX_FILES): | $(ALEX_PIN) ;
 
-$(SRC): $(R)/lisa-source.zip $(ALEX)/scripts/patch_files.py
-	rm -rf $(OUT)/source
-	mkdir -p $(OUT)/source
-	unzip -q $< -d $(OUT)/source -x '__MACOSX/*'
-	python3 -I $(ALEX)/scripts/patch_files.py $(OUT)/source/Lisa_Source/ | tail -1
+$(SRC): $(R)/lisa-source.zip $(ALEX)/scripts/patch_files.py $(T)/toolnumbers.py \
+  $(PATCH_FILES)
+	rm -rf $(V)/source
+	mkdir -p $(V)/source
+	unzip -q $< -d $(V)/source -x '__MACOSX/*'
+	python3 -I $(ALEX)/scripts/patch_files.py $(V)/source/Lisa_Source/ | tail -1
+	python3 $(T)/toolnumbers.py $(V)/source/Lisa_Source/
+	for p in $(PATCH_FILES); do patch -s -p1 -d $(V)/source/Lisa_Source < $$p; done
 	touch $@
 
 # ---- steps
@@ -213,7 +293,7 @@ $(SRC): $(R)/lisa-source.zip $(ALEX)/scripts/patch_files.py
 $(WS1P): $(WS1) $(T)/patchcdprofile.py $(T)/blankdc42.py $(VOLTOOLS) | $(W)
 	python3 $(T)/patchcdprofile.py $< $@
 
-$(C)/workshop.image: $(WS1P) $(WS2_6) $(P)/workshop.script $(VOLTOOLS) | $(EMU) $(C)
+$(WORKSHOP): $(WS1P) $(WS2_6) $(P)/workshop.script $(VOLTOOLS) | $(EMU) $(OUT)/checkpoints
 	cd $(W); \
 	cp $(WS1P) w1.dc42; \
 	n=2; for f in $(WS2_6); do cp $$f w$$n.dc42; n=$$((n+1)); done; \
@@ -225,14 +305,14 @@ $(C)/workshop.image: $(WS1P) $(WS2_6) $(P)/workshop.script $(VOLTOOLS) | $(EMU) 
 	$(CHECK) b.image --min 50 Code.Obj Assembler.Obj Linker.Obj system.os; \
 	mv b.image $@
 
-$(C)/setup.image: $(C)/workshop.image $(SRC) $(ALEX_FILES) $(EXEC_FILES) \
+$(C)/setup.image: $(WORKSHOP) $(SRC) $(ALEX_FILES) $(EXEC_FILES) \
   $(WS7) $(WS9) $(OS1) $(OS4) $(T)/stage.py $(T)/sourcelist.py \
-  $(T)/mkbuilddisk.py $(T)/checkdisk.py $(VOLTOOLS)
-	rm -rf $(OUT)/stage
-	python3 $(T)/stage.py $(OUT)/stage $(OUT)/source/Lisa_Source \
+  $(T)/mkbuilddisk.py $(T)/checkdisk.py $(VOLTOOLS) | $(C)
+	rm -rf $(V)/stage
+	python3 $(T)/stage.py $(V)/stage $(V)/source/Lisa_Source \
 	  $(ALEX)/src $(X)
-	python3 $(T)/mkbuilddisk.py $< $(OUT)/stage $@.tmp $(COPIES)
-	python3 $(T)/checkdisk.py $< $@.tmp $(OUT)/stage $(COPIES)
+	python3 $(T)/mkbuilddisk.py $< $(V)/stage $@.tmp $(COPIES)
+	python3 $(T)/checkdisk.py $< $@.tmp $(V)/stage $(COPIES)
 	mv $@.tmp $@
 
 $(C)/build.image: $(C)/setup.image $(P)/build.script | $(EMU) $(W)
@@ -241,6 +321,115 @@ $(C)/build.image: $(C)/setup.image $(P)/build.script | $(EMU) $(W)
 	$(RUN) -script $(call script,build.script) -png build.png | tail -1; \
 	$(CHECK) b.image --new $(C)/setup.image 400 LCORBGLIB.OBJ; \
 	mv b.image $(C)/build.image
+
+# Alex's base disk, for the few files of the applications the source lacks
+$(ALEXBASE): $(ALEX_PIN) | $(W)
+	unzip -p "$(ALEX)/LOS Compilation Base.image.zip" \
+	  "LOS Compilation Base.image" > $@.part
+	mv $@.part $@
+
+# the sources of the applications and InstallTool, their files from Alex's
+# disk and our exec files, written by the host on a copy of the build disk,
+# with LOS/FREE, which deletes the OS sources and objects to make room
+$(C)/appsource.image: $(C)/build.image $(SRC) $(APP_EXEC_FILES) $(ALEXBASE) \
+  $(T)/stageapps.py $(T)/mkdelete.py $(T)/sourcelist.py $(T)/mkbuilddisk.py \
+  $(T)/checkdisk.py $(VOLTOOLS)
+	python3 $(T)/stageapps.py $(V)/appstage $(V)/source/Lisa_Source \
+	  $(X)/apps
+	python3 $(T)/mkdelete.py $< $(V)/appstage/exec/LOS-FREE.TEXT \
+	  SOURCE/ OBJECT/
+	python3 $(T)/mkbuilddisk.py $< $(V)/appstage $@.tmp $(APP_COPIES)
+	python3 $(T)/checkdisk.py $< $@.tmp $(V)/appstage $(APP_COPIES)
+	mv $@.tmp $@
+
+# the applications compiled and linked, InstallTool and their phrase files
+$(C)/apps.image: $(C)/appsource.image $(P)/apps.script | $(EMU) $(W)
+	cd $(W); \
+	cp $(C)/appsource.image b.image; \
+	$(RUN) -script $(call script,apps.script) -png apps.png | tail -1; \
+	$(CHECK) b.image --new $(C)/appsource.image 20 $(APP_OUTPUTS); \
+	mv b.image $(C)/apps.image
+
+ifneq ($(PATCHED),)
+# with patches: the message files of messages/$(MESSAGES), those it lacks from
+# messages/us, with the extra texts of patches/messages merged in
+$(MERGED)/.made: $(MSG_ALL) $(EXTRA_FILES) $(T)/mergeextras.py
+	[ -d $(MSG) ] || { echo "no message folder $(MSG)"; exit 1; }
+	python3 $(T)/mergeextras.py $(MSG) $(R)/messages/us \
+	  $(R)/patches/messages/$(MESSAGES) $(R)/patches/messages/us $(MERGED)
+	touch $@
+
+# with patches: the exec files of the diskettes with the pads' names
+$(APPDISK_DIR)/.made: $(MERGED)/.made $(APPDISK_EXEC) $(T)/padnames.py \
+  $(T)/stagetext.py
+	rm -rf $(APPDISK_DIR)
+	python3 $(T)/padnames.py $(MERGED) $(X)/appdisks $(APPDISK_DIR)
+	touch $@
+endif
+
+# the message files of the applications of messages/$(MESSAGES) written by the
+# host as MSG/..., and LOS/APPTEXT run: it copies them over the sources and
+# makes the phrase files again. A change of their text reruns only this step
+# and those after
+$(APPTEXT): $(C)/apps.image $(APP_MSG_FILES) $(MERGED_MADE) $(APPTEXT_EXEC) \
+  $(P)/apptext.script $(T)/stagetext.py $(T)/checktext.py $(T)/sourcelist.py \
+  $(T)/mkbuilddisk.py $(T)/checkdisk.py $(VOLTOOLS) | $(EMU) $(W)
+	[ -d $(MSG) ] || { echo "no message folder $(MSG)"; exit 1; }
+	python3 $(T)/stagetext.py $(STAGE_MSG) $(R)/messages/us $(APPTEXT_EXEC) \
+	  $(V)/apptext
+	python3 $(T)/mkbuilddisk.py $< $(V)/apptext $(W)/b.image
+	python3 $(T)/checkdisk.py $< $(W)/b.image $(V)/apptext
+	cd $(W); \
+	cp b.image before-text.image; \
+	$(RUN) -script $(call script,apptext.script) -png apptext.png | tail -1; \
+	python3 $(T)/checktext.py before-text.image b.image $(APPTEXT_EXEC); \
+	rm before-text.image; \
+	mv b.image $@
+
+# a diskette for each application, its tool installed on it with InstallTool:
+# out/disks/NAME/apps/TOOL.dc42. InstallTool needs the catalog of the Office
+# System on the diskette, so the Office System installed by the test step,
+# in the same language, initializes them first, as it does a blank diskette,
+# naming them AOS 3.0 as Apple's. The host writes the exec files that fill
+# them on a copy of the apptext disk
+$(AD)/.made: $(APPTEXT) $(DD)/installed-10MB.image $(APPDISK_EXEC) $(APPDISK_MADE) \
+  $(P)/appblanks.script $(P)/appdisks.script \
+  $(T)/blankdc42.py $(T)/mkbuilddisk.py $(T)/checkdisk.py $(VOLTOOLS) \
+  | $(EMU) $(W)
+	mkdir -p $(AD)
+	python3 $(T)/mkbuilddisk.py $< $(APPDISK_DIR) $(W)/b.image
+	python3 $(T)/checkdisk.py $< $(W)/b.image $(APPDISK_DIR)
+	cd $(W); \
+	for p in $(APP_DISKS); do python3 $(T)/blankdc42.py app$${p%%:*}.dc42; done; \
+	cp $(DD)/installed-10MB.image office.image; \
+	$(EMU) -pram "" -profile office.image -frames 1 \
+	  -script $(call script,appblanks.script) | tail -1; \
+	rm -f office.image; \
+	for p in $(APP_DISKS); do $(CHECK) app$${p%%:*}.dc42 "{!CATALOG}"; done; \
+	python3 $(T)/blankdc42.py blank1.dc42; \
+	$(RUN) -script $(call script,appdisks.script) -png appdisks.png | tail -1; \
+	for p in $(APP_DISKS); do n=$${p%%:*}; \
+	  $(CHECK) app$$n.dc42 "{T$$n}OBJ" "{!CATALOG}"; done; \
+	for p in $(APP_DISKS); do mv app$${p%%:*}.dc42 $(AD)/$${p#*:}.dc42; done; \
+	rm -f blank1.dc42 b.image; \
+	touch $@
+
+# the seven tools installed from their diskettes on a copy of the Office
+# System the test step installed, in the same language, as a user does:
+# each diskette's window
+# opened, its stationery pad and its tool dragged to the Disk, the diskette
+# ejected; then the Disk opened and the Lisa switched off
+$(AD)/installed-%MB.image: $(AD)/.made $(DD)/installed-%MB.image \
+  $(P)/apptest.script | $(EMU) $(W)
+	cd $(W); \
+	for p in $(APP_DISKS); do cp $(AD)/$${p#*:}.dc42 $${p#*:}.dc42; done; \
+	cp $(DD)/installed-$*MB.image installed.image; \
+	$(EMU) -pram "" -profile installed.image -frames 1 \
+	  -script $(call script,apptest.script) -png apptest-off.png | tail -1; \
+	for p in $(APP_DISKS); do rm -f $${p#*:}.dc42; done; \
+	$(CHECK) installed.image --new $(DD)/installed-$*MB.image 14 \
+	  '{T1}OBJ' '{T2}OBJ' '{T3}OBJ' '{T4}OBJ' '{T5}OBJ' '{T8}OBJ' '{T10}OBJ'; \
+	mv installed.image $@
 
 # PACKSEG packs the code of the programs and libraries, as ALEX/PACK/OFFICE
 $(C)/pack.image: $(C)/build.image $(P)/pack.script | $(EMU) $(W)
@@ -254,14 +443,14 @@ $(C)/pack.image: $(C)/build.image $(P)/pack.script | $(EMU) $(W)
 # the message files of messages/$(MESSAGES) written by the host as MSG/...,
 # and LOS/TEXT run: it copies them over the sources and makes the phrase and
 # button files again. A change of text reruns only this step and those after.
-$(TEXT): $(C)/pack.image $(MSG_FILES) $(TEXT_EXEC) $(P)/text.script \
+$(TEXT): $(C)/pack.image $(MSG_FILES) $(MERGED_MADE) $(TEXT_EXEC) $(P)/text.script \
   $(T)/stagetext.py $(T)/checktext.py $(T)/sourcelist.py $(T)/mkbuilddisk.py \
   $(T)/checkdisk.py \
   $(VOLTOOLS) | $(EMU) $(W)
 	[ -d $(MSG) ] || { echo "no message folder $(MSG)"; exit 1; }
-	python3 $(T)/stagetext.py $(MSG) $(TEXT_EXEC) $(OUT)/text
-	python3 $(T)/mkbuilddisk.py $< $(OUT)/text $(W)/b.image
-	python3 $(T)/checkdisk.py $< $(W)/b.image $(OUT)/text
+	python3 $(T)/stagetext.py $(STAGE_MSG) $(R)/messages/us $(TEXT_EXEC) $(V)/text
+	python3 $(T)/mkbuilddisk.py $< $(V)/text $(W)/b.image
+	python3 $(T)/checkdisk.py $< $(W)/b.image $(V)/text
 	cd $(W); \
 	cp b.image before-text.image; \
 	$(RUN) -script $(call script,text.script) -png text.png | tail -1; \

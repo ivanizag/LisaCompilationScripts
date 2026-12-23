@@ -1,0 +1,544 @@
+2
+5
+2600
+?
+Espere
+Alto
+Nota
+Atención
+Cancelar
+Aceptar
+Ver más
+Pegar propuesta
+Pegar y buscar
+Ocultar
+
+1 note alert
+LisaWrite no ha encontrado el mensaje que debería aparecer aquí.
+Si no puede continuar, póngase en contacto con un técnico de servicio autorizado
+e indique el número ^N.
+La última orden fue ^C.
+
+2 stop alert
+LisaWrite tiene dificultades técnicas para acceder al disco que contiene
+la herramienta LisaWrite.
+^L^L
+Retire los documentos uno a uno o pulse el botón de encendido para guardarlos todos.
+^L^L
+Si el problema se repite, consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Dificultad para acceder al disco».
+;;MC; If possible, the first line should refer to the ‘diskette named “disk
+;;MC; name”’ or the ‘disk named “disk name”’.
+
+3 stop alert=1
+
+4 wait alert=1
+
+5 stop alert
+LisaWrite no puede deshacer ^C.
+
+6 stop alert
+LisaWrite no puede deshacer operaciones hechas antes de la última vez que
+se activó la ventana.
+
+7 note alert
+Este documento tiene el formato de una impresora que no puede imprimir el estilo
+que ha elegido en el menú Estilo.  El estilo quedará asociado al texto
+seleccionado, pero no se mostrará ni se imprimirá hasta que indique otra impresora
+u otra margarita eligiendo Formato para la impresora en el menú Archivo/Imprimir.
+
+8 stop alert
+LisaWrite tiene dificultades técnicas para guardar esta versión de «^1».
+^L^L
+Quizá pueda guardar el documento apartándolo y llevándolo a otro
+disco.
+^L^L
+Si el problema se repite, consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Dificultad para guardar el documento».
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; in response to Save and Continue ;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+9 stop alert
+Por dificultades técnicas, LisaWrite no puede deshacer ahora la última operación.
+
+10 caution cancel alert
+¿Seguro que quiere que «^2» vuelva a la versión guardada ^1?
+^L^L
+Para dejar el documento como está, haga clic en Cancelar.
+^L^L
+Una vez que haga clic en Aceptar, no podrá cambiar de opinión, ni siquiera
+con Deshacer.
+
+11 note alert
+Escriba el texto que quiere buscar eligiendo Buscar qué en el menú Buscar.
+
+12 note alert
+LisaWrite no ha podido hacer todos los cambios que ha pedido porque no
+queda memoria suficiente.
+^L^L
+Para conservar los cambios hechos hasta ahora, elija Guardar y seguir en el
+menú Archivo/Imprimir.  Después quizá pueda hacer los cambios que faltan
+repitiendo la petición.
+^L^L
+Si el problema se repite, consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Memoria insuficiente».
+
+13
+xAx x9x x$x x%x x.9 x.% 9,9 A'A A-A A–A A.A A’A
+;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Up to 80 characters max ;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+14 stop alert
+LisaWrite tiene dificultades técnicas para guardar esta versión de «^1».
+^L^L
+Quizá pueda guardar el documento apartándolo y llevándolo después a
+otro disco.
+^L^L
+Si el problema se repite, consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Dificultad para guardar el documento».
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; in response to Save and Put Away ;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+15 stop alert
+LisaWrite tiene dificultades técnicas para dar formato al documento
+para imprimirlo.  Aun así, puede seguir modificando el documento.
+^L^L
+Si el problema se repite, consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Dificultad para imprimir».
+
+16 stop alert
+LisaWrite tiene dificultades técnicas para imprimir el documento.  Aun así,
+puede seguir modificando el documento.
+^L^L
+Si el problema se repite, consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Dificultad para imprimir».
+
+17 stop alert
+El Lisa Office System tiene dificultades técnicas para
+controlar la impresora.  Aun así, puede seguir modificando este documento.
+^L^L
+Si el problema se repite, consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Fallo de la herramienta».
+
+18 stop alert
+Antes de pegar, corte o copie algo en el Portapapeles.
+
+19 stop alert
+No puede pegar en el lugar seleccionado porque ahora el Portapapeles no
+contiene texto.  Solo puede pegar texto sobre texto.
+
+20 stop alert
+LisaWrite no puede abrir el documento porque lo creó una versión más
+reciente de la herramienta.
+^L^L
+Para obtener ayuda, consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Versión incompatible».
+
+21 stop alert
+LisaWrite tiene dificultades técnicas porque la pantalla se ha vuelto
+demasiado complicada.  Pruebe a usar menos paneles o a tener a la vez
+menos documentos de LisaWrite en el Escritorio.
+
+22 stop alert
+LisaWrite tiene dificultades técnicas, probablemente porque la memoria del Lisa
+está llena.
+
+23 stop alert
+LisaWrite no ha podido pegar el contenido del Portapapeles, probablemente porque
+no queda espacio suficiente en el disco de arranque.
+
+24 draw alert
+LisaWrite tiene dificultades técnicas y no puede dejarle seguir
+modificando sus documentos.  LisaWrite intenta guardar sus cambios en todos
+los documentos de LisaWrite que hay en el Escritorio.
+^L
+^L
+Si alguno de los documentos del Escritorio parece dañado la próxima vez que
+lo abra, elija Volver a la versión anterior en el menú Archivo/Imprimir.
+^L
+^L
+Si el problema se repite, consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Documentos dañados».
+
+25 stop alert
+Elija Guardar y seguir en el menú Archivo/Imprimir si
+quiere seguir modificando este documento.
+
+26 stop alert
+LisaWrite tiene dificultades técnicas porque no queda espacio suficiente
+en el disco de arranque.  Guarde todos los documentos abiertos en otro
+disco, borre del disco de arranque los documentos que no necesite
+y después apague el Lisa y vuelva a encenderlo.
+
+27 stop alert
+LisaWrite tiene dificultades técnicas porque se ha escrito demasiado texto
+desde el teclado o con el Corrector ortográfico.  Guarde todos los documentos abiertos
+y después apague el Lisa y vuelva a encenderlo.
+
+28 caution ok alert
+LisaWrite no puede imprimir partes del documento porque quedan fuera del
+área imprimible del papel.
+Quizá prefiera interrumpir la impresión y cambiar el formato del documento para
+que se pueda imprimir todo el texto.
+^L^L
+Para interrumpir la impresión, haga clic en Cancelar.
+^L^L
+Para seguir imprimiendo el documento tal como está, haga clic en Aceptar.
+
+29 stop alert
+Haga una selección.
+
+30 stop alert
+LisaWrite no puede recuperar la versión anterior del documento.
+^L^L
+Puede seguir modificando el documento tal como está.
+
+40 wait alert
+LisaWrite está guardando el documento.
+
+41 wait alert
+No ha hecho cambios en el documento, así que LisaWrite no cambiará
+la versión guardada.
+
+42 note alert
+No ha hecho cambios en el documento.
+
+57 note alert
+La comprobación ha terminado.
+
+58 note alert
+«^1» es demasiado largo para comprobarlo o corregirlo.
+
+60 note alert
+No hay sugerencias para «^1».
+
+62 note alert
+No hay ninguna palabra en la selección.
+
+63 ask alert
+«^1» parece correcta.  ¿Quiere ver palabras relacionadas?
+^!Cancelar^?Aceptar
+
+65 ask alert
+No hay más sugerencias para esta palabra.  ¿Quiere volver a ver las mismas
+sugerencias? ^!Cancelar^?Aceptar
+
+66 note alert
+No hay más sugerencias para esta palabra.
+
+70 caution cancel alert
+¿Seguro que quiere vaciar todo el Diccionario personal?  (No podrá
+deshacer esta operación.)
+
+71 wait alert
+Preparando el sistema ortográfico^L
+©Copyright 1983, 1981, Houghton Mifflin Company.
+
+72 wait alert
+El diccionario ^1 está listo.
+;;;^1 is “American” or “British” or etc.
+
+73 note alert
+Se ha detenido Buscar error ortográfico.
+
+74 wait alert
+Buscando el siguiente error ortográfico...^L
+(Apple–punto detiene esta orden).
+
+75 note alert
+Se ha detenido Poner en el diccionario.^L
+(Nota: no se ha añadido al diccionario ninguna palabra de la selección).
+
+76 wait alert
+Añadiendo palabras al diccionario...^L
+(Apple–punto detiene esta orden).
+
+77 note alert
+Se ha detenido Escribir el diccionario en el documento.
+
+78 wait alert
+Escribiendo el diccionario en este documento...^L
+(Apple–punto detiene esta orden).
+
+81 note alert
+No hay palabras relacionadas con «^1».
+
+83 note alert
+El Diccionario personal está lleno.  Puede que algunas o todas las palabras
+que acaba de «Poner en el diccionario» no se hayan añadido.
+
+84 note alert
+Se ha detenido Quitar del diccionario.^L
+(Nota: no se ha quitado del diccionario ninguna palabra de la selección).
+
+85 wait alert
+Quitando palabras del diccionario...^L
+(Apple–punto detiene esta orden).
+
+87 note alert
+Las palabras que acaba de quitar del diccionario se han vuelto a poner.
+
+88 note alert
+Las palabras que acaba de poner en el diccionario se han quitado.
+
+89 note alert
+Las palabras que acaba de volver a poner en el diccionario se han vuelto a quitar.
+
+90 note alert
+Las palabras que acaba de quitar del diccionario se han vuelto a poner.
+
+91 ask soft+alert
+El Diccionario principal se ha movido o ya no está disponible.  ¿Debe LisaWrite
+intentar encontrar otra vez un diccionario disponible? ^!Cancelar^?Aceptar
+
+92 stop medium+alert
+LisaWrite no encuentra el Diccionario principal.  Compruebe que tiene una copia
+en buen estado en el mismo disco que la herramienta LisaWrite.
+
+93 caution cancel soft+alert
+Parece que el Diccionario personal está ^1.  ¿Lo borramos para que
+pueda seguir usando el Corrector ortográfico?
+;;; ^1 is “outdated” = 501 or “damaged” = 500.
+
+94 stop medium+alert
+Parece que el diccionario ^1 está ^2.  Compruebe que tiene una copia en buen estado
+del Diccionario principal en el mismo disco que la herramienta LisaWrite.
+;;;^1 is “American” or “British” or etc--taken from file name!!.
+;;;^2 is “outdated” = 501 or “damaged” = 500.
+
+95 stop medium+alert
+Parece que el Diccionario principal está dañado.  Compruebe que tiene una copia
+en buen estado en el mismo disco que la herramienta LisaWrite.
+
+96 stop medium+alert
+Parece que el Diccionario personal está dañado.
+Puede intentar guardarlo.
+Consulte el manual de LisaWrite, capítulo 2, Comprobar la ortografía de un documento.
+^L^L
+Si no puede vaciar el Diccionario personal, sustituya la herramienta LisaWrite.
+Consulte el manual del Lisa Office System, capítulo 6, Preparar el sistema,
+en «Instalar y duplicar herramientas».
+;;;(deleted)
+;;;Try saving it by choosing Writing Dictionary to Document,
+;;;then clearing it by choosing Clear Dictionary.
+
+97 stop alert
+No queda memoria para añadir más palabras.
+
+;;;;; alert number 101 must be a single character, either ‘E’ or ‘M’ ;;;;;
+101
+M
+;;;;; ruler units are in inches and fractions thereof ;;;;;
+
+;;;;; used in alerts 93, 94 ;;;;;
+500
+dañado
+
+501
+anticuado
+
+;leading text of “12 minutes ago”: singular/plural
+901
+hace/hace
+
+902
+segundo/segundos
+
+903
+minuto/minutos
+
+904
+hora/horas
+
+905
+día/días
+
+906
+semana/semanas
+
+907
+año/años
+
+;trailing text of “12 minutes ago”: singular/plural
+908
+/
+
+;entire text if an error encountered
+909
+hace un tiempo
+
+911
+Y
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; spelling menu: must be 'Y' if spelling is to be used ;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+912
+Apartar «
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; first part of 'Set Aside ""'                                      ;
+; (before file name)                                                ;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+913
+»
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; second part of 'Set Aside ""'                                      ;
+; (after file name)                                                ;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+0
+
+1
+Archivo/Imprimir
+Apartar todo
+Apartar «Portapapeles»
+
+2
+Archivo/Imprimir
+Apartar todo
+S
+;;; see 912, 913 ;;;
+-
+Guardar y retirar
+Guardar y seguir
+Volver a la versión anterior
+-
+Imprimir tal cual
+Formato para la impresora...
+Imprimir...
+Controlar la impresora...
+
+3
+Edición
+Deshacer el último cambio
+-
+Cortar/X
+Copiar/C
+Pegar/V
+-
+Seleccionar todo el documento/A
+
+4
+Estilo
+Texto normal/P
+Subrayado/U
+Negrita/B
+Cursiva/I
+Superíndice
+Subíndice
+-
+Moderna
+Clásica
+-
+8 puntos, 20 cpp
+8 puntos, 15 cpp
+10 puntos, 12 cpp
+12 puntos, 10 cpp
+12 puntos
+14 puntos
+18 puntos
+24 puntos
+
+5
+Formato ¶
+Alinear a la izquierda/L
+Centrar/K
+Alinear a la derecha/R
+Justificar/J
+-
+Mostrar regla de márgenes/[
+Ocultar regla de márgenes/]
+-
+Interlineado sencillo ¶
+Interlineado 1 1/2 ¶
+Interlineado doble ¶
+Interlineado triple ¶
+-
+Líneas con interlineado sencillo
+Líneas con interlineado 1 1/2
+Líneas con interlineado doble
+Líneas con interlineado triple
+-
+Igual que en el Portapapeles/S
+
+6
+Página
+Ver las páginas
+No ver las páginas/O
+-
+Mostrar regla de página
+Ocultar regla de página
+-
+Insertar número de página
+Insertar salto de página
+-
+Mantener en la misma página/Q
+Permitir cruzar páginas
+
+7
+Buscar
+Buscar qué.../W
+Buscar la siguiente/F
+Cambiar esta
+Cambiar y buscar la siguiente/N
+Buscar y cambiar todas
+-
+Distinguir mayúsculas
+No distinguir mayúsculas
+-
+Insertar comodín (...)
+-
+Ocultar el cuadro de diálogo/H
+
+8
+Ortografía
+Buscar error ortográfico/M
+Sugerir correcciones/T
+Pegar propuesta/G
+-
+Poner en el diccionario/D
+Quitar del diccionario
+Escribir el diccionario en el documento
+Vaciar el diccionario
+
+9
+Regla
+Escala en pulgadas
+Escala métrica
+-
+Quitar tabulador/-
+Tabulador normal/{
+Tabulador centrado/|
+Tabulador a la derecha/}
+Tabulador decimal «.»/:
+Tabulador decimal «,»/;
+-
+Sin relleno de tabulador
+Relleno de tabulador ..
+Relleno de tabulador --
+Relleno de tabulador __
+
+10
+Regla de página
+Escala en pulgadas
+Escala métrica
+
+11
+Buzzwords
+Interrumpido
+No encontrado
+escritura
+
+12
+Invisible Menu
+
+0
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; translators: remember to change these files:         ;
+;   system.BadPageMsg.lotus                            ;
+;   {t1}search.lotus                                   ;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

@@ -1,0 +1,474 @@
+36
+3
+2900
+?
+Espere
+Alto
+Nota
+Atención
+Cancelar
+Aceptar
+
+1 note alert
+LisaDraw no ha encontrado el
+mensaje que debería aparecer aquí.  Si
+no puede continuar, póngase en contacto con un
+técnico de servicio autorizado
+e indique el número ^N.
+
+2 stop alert
+LisaDraw tiene dificultades técnicas para acceder al disco
+que contiene la herramienta LisaDraw.^L^L
+Retire los documentos
+uno a uno o pulse el botón de encendido para guardarlos todos.^L^L
+Si el problema se repite,
+consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System,
+en «Dificultad para acceder al disco».
+
+; FE String defines a word ******************************
+10
+xAx x9x x$x x%x x.9 x.% 9,9 A'A A–A A-A A’A A.A
+
+; Default Stationary Configuration **********************
+; valid kinds are <INCH,CM>, be sure to match case!
+11
+CM
+
+; GE Messages   10-99   *********************************
+
+; GE Note Alerts 100-199 ********************************
+
+120 note alert
+^1 no es un dibujo de LisaDraw.
+
+121 note alert
+LisaDraw no puede abrir el documento porque
+lo creó una versión
+anterior de LisaDraw.^L^L
+Consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System,
+en «Dificultad para abrir el documento».
+
+122 note alert
+LisaDraw no puede abrir el documento porque
+lo creó una versión
+posterior de LisaDraw.^L^L
+Consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System,
+en «Versión incompatible».
+
+123 note alert
+LisaDraw tiene dificultades técnicas
+para leer este documento.^L^L
+Si el problema se repite,
+consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System,
+en «Dificultad para abrir el documento».
+
+125 note alert
+LisaDraw tiene dificultades técnicas
+para guardar esta versión del documento.^L^L
+Quizá pueda guardar el documento
+apartándolo y llevándolo a otro disco.^L^L
+Guarde pronto los demás documentos,
+sobre todo los que están en el mismo disco.^L^L
+Si el problema se repite,
+consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System,
+en «Dificultad para guardar el documento».
+
+; GE Wait Alerts 200-299 ********************************
+
+200 wait alert
+LisaDraw está guardando la última versión del documento.
+
+201 wait alert
+LisaDraw está abriendo el documento.
+
+; GE Stop Alerts 300-399 ********************************
+
+300 stop silent;soft;medium+alert
+La selección está bloqueada.  Para cambiarla,
+elija primero Desbloquear objetos en el menú Orden.
+
+301 stop silent;alert
+LisaDraw no puede deshacer la última operación.
+
+302 stop silent;soft;medium+alert
+Antes de ^C, haga una selección.
+
+303 stop silent;soft;medium+alert
+Antes de pegar,
+corte o copie algo en el Portapapeles.
+
+304 stop silent;soft;medium+alert
+No puede pegar en el lugar seleccionado
+porque ahora el Portapapeles no contiene
+dibujos ni texto.
+
+305 stop alert
+El contenido del Portapapeles es mayor que el dibujo.  Antes de pegar,
+elija Tamaño del dibujo en el menú Página
+y agrande el dibujo.
+
+306 stop silent;soft;medium+alert
+No puede sacar objetos fuera del dibujo.  Elija
+Tamaño del dibujo en el menú Página
+si quiere agrandar el dibujo.
+
+307 stop silent;soft;medium+alert
+No puede hacer el dibujo más pequeño
+que el tamaño necesario para mostrar lo que ya está dibujado.
+Antes de intentar reducirlo,
+acerque los objetos entre sí
+o quite los objetos que sobresalen demasiado.
+
+308 stop alert
+No puede insertar más de 255 caracteres en un mismo lugar.
+
+309 stop alert
+No puede introducir ni pegar texto que quedaría fuera del papel.  Aleje
+el texto del borde antes de terminar de escribirlo
+o aleje el punto de inserción del borde antes de pegar.
+También puede copiar y pegar mucho texto en partes
+más pequeñas.
+
+310 stop alert
+No puede ^C ahora
+porque hay demasiados objetos seleccionados.  Seleccione
+menos objetos y vuelva a ^C.
+
+311 stop alert
+No puede Volver a la versión anterior ahora
+porque no hay ninguna versión anterior del documento.
+
+312 stop silent;soft;medium+alert
+No puede Desagrupar objetos ahora
+porque la selección no contiene objetos agrupados.
+
+313 stop alert
+No puede Desagrupar objetos ahora
+porque la selección contiene objetos bloqueados.
+Desbloquee los objetos agrupados y después Desagrupe los objetos.
+
+314 stop silent;soft;medium+alert
+No puede cambiar el estilo de línea ahora
+porque la selección ya tiene el estilo de línea indicado.
+
+315 stop silent;soft;medium+alert
+No puede cambiar el sombreado ahora
+porque la selección ya tiene el sombreado indicado.
+
+316 stop alert
+No puede girar ahora porque la selección quedaría mayor que
+el dibujo más grande permitido.  Para continuar, seleccione menos objetos o divida
+el dibujo en dibujos más pequeños.
+
+317 stop alert
+No puede cambiar mayúsculas y minúsculas ahora porque no hay texto seleccionado.
+Seleccione texto para continuar.
+
+318 stop alert
+No puede poner el trazo general del lápiz en Ninguno.
+Dibuje primero el objeto con otro trazo y después cambie
+su trazo a Ninguno.
+
+319 stop alert
+No puede invertir las flechas ahora porque la selección no
+contiene segmentos de línea desbloqueados.
+
+320 stop alert
+No puede duplicar tantos puntos de control porque el total
+de puntos de control de este objeto sería demasiado grande.
+
+321 stop alert
+No puede borrar tantos puntos de control porque debe dejar
+al menos tres puntos de control en este tipo de objeto.
+
+350 stop alert
+No puede ^C ahora
+porque el dibujo es tan grande que ocupa casi toda la memoria
+disponible del Lisa.^L^L
+Para continuar, seleccione menos objetos, corte o borre parte de este dibujo
+o divida el dibujo en dibujos más pequeños.
+
+351 stop alert
+No puede ^C ahora
+porque no queda espacio suficiente en el disco.  Deje
+más espacio en el disco y vuelva a ^C.
+
+352 stop alert
+No puede escribir texto ahora porque el dibujo se muestra
+reducido.  Elija primero Ver a tamaño real en el menú Página y después
+escriba el texto.
+
+; GE Caution Alerts 400-499 *****************************
+
+400 caution ok alert
+Este documento tiene el formato de una impresora
+que no puede imprimir el estilo que ha elegido en el menú Estilo.^L^L
+El estilo quedará asociado al texto seleccionado, pero
+no se mostrará ni se imprimirá
+hasta que indique otra impresora u otra margarita
+eligiendo Formato para la impresora
+en el menú Archivo/Imprimir.
+
+401 caution cancel alert
+¿Seguro que quiere que «^1» vuelva a la versión guardada ^2? ^L^L
+Para dejar el documento como está, haga clic en Cancelar.^L^L
+Una vez que haga clic en Aceptar,
+no podrá cambiar de opinión,
+ni siquiera con Deshacer.
+
+; GE DT Alerts 900-909 *****************************
+; text of "12 minutes ago": singular/plural
+
+901
+hace/hace
+; leading text of "12 minutes ago": singular/plural
+
+902
+segundo/segundos
+
+903
+minuto/minutos
+
+904
+hora/horas
+
+905
+día/días
+
+906
+semana/semanas
+
+907
+año/años
+
+908
+/
+
+909
+hace un tiempo
+
+
+0
+
+2
+Archivo/Imprimir
+Apartar todo
+Apartar
+-
+Guardar y retirar
+Guardar y seguir
+Volver a la versión anterior
+-
+Imprimir tal cual
+Formato para la impresora...
+Imprimir...
+Controlar la impresora...
+
+3
+Edición
+Deshacer el último cambio
+-
+Cortar/X
+Copiar/C
+Pegar/V
+-
+Borrar
+Duplicar/D
+Seleccionar todo/A
+-
+Pasar a minúsculas
+Pasar a mayúsculas
+Iniciales en mayúscula
+-
+Cambiar la forma
+Suavizar
+Quitar el suavizado
+-
+Esquinas redondeadas...
+
+4
+Estilo
+Texto normal/P
+Subrayado/U
+Negrita/B
+Cursiva/I
+Hueca
+Sombreada
+-
+Moderna
+Clásica
+-
+ 8 puntos, 20 cpp
+ 8 puntos, 15 cpp
+10 puntos, 12 cpp
+12 puntos, 10 cpp
+12 puntos
+14 puntos
+18 puntos
+24 puntos
+
+5
+Página
+Mostrar reglas normales
+Mostrar reglas a medida
+Ocultar las reglas
+-
+Mostrar el tamaño
+Ocultar el tamaño
+-
+Papel liso
+Papel cuadriculado
+Papel con cuadrícula automática
+-
+Ver a tamaño real
+Reducir para que quepa
+Reducir al 70%
+-
+Ver las páginas
+No ver las páginas
+-
+Escala de la regla...
+Tamaño del dibujo...
+
+6
+Orden
+Traer al frente
+Enviar al fondo
+Pegar delante
+Pegar detrás
+-
+Agrupar objetos
+Desagrupar objetos
+Bloquear objetos
+Desbloquear objetos
+-
+Alinear lados izquierdos
+Alinear centros
+Alinear lados derechos
+Alinear partes superiores
+Alinear partes centrales
+Alinear partes inferiores
+Alinear a la cuadrícula
+-
+Girar a la izquierda
+Girar a la derecha
+Voltear horizontalmente
+Voltear verticalmente
+
+7
+Trama
+Ninguno
+
+8
+Trazo
+.
+.
+.
+.
+-
+Sin flechas
+.
+.
+Invertir flechas
+
+9
+Lápiz
+Ninguno
+
+10
+Color
+Color de fondo
+Color de línea y trama
+-
+Blanco   (B)
+Negro    (N)
+Amarillo (A)
+Verde    (V)
+Rojo     (R)
+Magenta  (M)
+Azul     (Az)
+Cian     (C)
+-
+Mostrar tramas de relleno
+Mostrar colores de fondo
+
+11
+DeBug
+Pixel Dist
+Trace Off
+Evt Trace
+Cmd Trace
+Trk Trace
+Fld Trace
+Fio Trace
+Heap Scramble
+Uop Trace
+Heap Trace
+Dump DB Info
+Dump DB
+Dump Sel
+Dump Fld
+Dump CLst
+Dump LastOp
+Dump GEBox
+Dump DocLst
+Start Record
+Start Play
+Stop Journal
+
+12
+Extra
+Texto
+Cambiar la forma
+Cambiar la forma del arco
+Cambiar la forma a mano alzada
+Cambiar la forma del polígono
+Cambiar la forma de la curva
+Apartar
+Borrar punto de control
+Duplicar punto de control
+Borrar
+Duplicar/D
+
+13
+Extra
+Ninguna orden
+Cortar
+Copiar
+Borrar
+Duplicar
+Traer al frente
+Enviar al fondo
+Agrupar objetos
+Desagrupar objetos
+Alinear objetos
+Bloquear objetos
+Desbloquear objetos
+Cambiar sombreado o estilo de línea
+Dibujar un objeto
+Cambiar el radio de las esquinas
+Mover
+Estirar
+Cambiar la forma
+Pegar
+Dar formato
+Escribir texto
+Girar
+Cambiar mayúsculas y minúsculas
+Invertir flechas
+Duplicar punto de control
+Borrar punto de control
+
+14
+Archivo/Imprimir
+Apartar todo
+Apartar
+-
+Controlar la impresora...
+
+0

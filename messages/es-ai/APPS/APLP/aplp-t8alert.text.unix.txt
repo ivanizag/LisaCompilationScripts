@@ -1,0 +1,777 @@
+1
+3
+3300
+?
+Espere
+Alto
+Nota
+Atención
+Cancelar
+Aceptar
+
+1 stop alert
+LisaProject no ha encontrado el mensaje que debería aparecer aquí.  Si no puede
+continuar, póngase en contacto con un técnico de servicio autorizado e indique el
+número ^N.
+;;;;;;;
+
+2 stop alert
+LisaProject tiene dificultades técnicas para acceder al disco que contiene
+la herramienta LisaProject. ^L^L
+Retire los documentos uno a
+uno o pulse el botón de encendido del Lisa para guardarlos todos.^L^L
+Si el problema se repite, consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Dificultad para acceder al disco».
+;;;;;;;
+
+6
+xAx x9x x$x x%x x.9 x.% 9,9 A.A A'A A-A A’A A–A
+;;;;;;;
+; used by pemain unit in peinit file on init of field editor.
+;;;;;;;
+
+7 stop alert
+LisaProject no puede deshacer la última operación.
+;;;;;;;
+; called by pemenus unit when undo is not valid, you have deselected
+; text field already or you try to undo any operation except text edit.
+; undo item is not disabled.
+;;;;;;;
+
+8 stop alert
+Antes de convertir una tarea en hito, seleccione la tarea.
+;;;;;;;
+; Called in pemenus when user says "change task to milestone"
+; but no task is currently selected.
+;;;;;;;
+
+9 stop alert
+La combinación con la tecla Apple que acaba de pulsar no corresponde ahora
+a ningún elemento de menú disponible.
+;;;;;;;
+; used in pemain when a command key combination is not recognizable
+; by the window manager.
+;;;;;;;
+
+10 stop alert
+Dibuje las flechas de izquierda a derecha.
+;;;;;;;
+; Called in pepert when user enters an arrow that goes from
+; right to left.
+;;;;;;;
+
+11 stop alert
+No puede elegir un elemento de menú mientras se muestra el cuadro de diálogo.
+;;;;;;;
+; used in pemain when user tries to select a new menu item when a
+; dialog box is showing.
+;;;;;;;
+
+12 stop alert
+LisaProject solo acepta como duración un número entero de días
+laborables entre 0 y 999.  Escriba un
+número de ese intervalo.
+;;;;;;;
+; Called in pepert when user enters a duration value in a task
+; box that is not legit (legit = an integer with three or less digits).
+;;;;;;;
+
+13 stop alert
+No puede cortar ^1 del diagrama.  Solo puede cortar texto, tareas
+o flechas del diagrama.
+;;;;;;;
+; Called in pemenus unit when user requests cut and something other
+; than task, arrow, text, or chart title is selected. Cut item is not
+; disabled.
+;;;;;;;
+
+14 stop alert
+No puede copiar flechas; dibújelas.
+;;;;;;;
+; Called in pemenus unit when user says copy and an arrow is currently
+; selected.
+;;;;;;;
+
+16 stop alert
+LisaProject solo puede convertir en hitos tareas sueltas,
+no todo el documento.  Seleccione una
+tarea y conviértala en hito.
+;;;;;;;
+; Called in pemenus when user says "change task to milestone"
+; but entire document is selected.
+;;;;;;;
+
+17 stop alert
+No puede pegar en el lugar seleccionado porque no se puede pegar sobre ^1
+seleccionado.  Solo puede pegar texto sobre texto
+o una tarea sobre una tarea.
+;;;;;;;
+; Called in pemenus unit when paste requested and something other than
+; task, text, chart title or air is selected. Paste item is not disabled.
+;;;;;;;
+
+18 stop alert
+LisaProject tiene dificultades técnicas para trabajar
+con este documento.^L^L
+Retire los documentos
+uno a uno o pulse el botón de encendido del Lisa para guardarlos todos.^L^L
+Si el problema se repite, consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Documento dañado».
+;;;;;;;
+; This is the internal error general message.
+; called in pemenus on a 'cant get there from here' internal error.
+; specifically when I count the number of tasks to be saved and put this
+; number in the header of the file and then upon saving each task I cant find
+; enough tasks in my list to get up to this number.  Also called when menu
+; file does not have 20 holidays in calendar dialog box data.  Called in a
+; number of other places when user is out of luck.
+;;;;;;;
+
+19 Wait alert
+LisaProject está guardando la última versión del documento.
+;;;;;;;
+; Called in pemenus when user selects the menu item
+; "save & continue" or "save, close, & put back".
+;;;;;;;
+
+20 stop alert
+LisaProject tiene dificultades técnicas para guardar
+esta versión del documento.^L^L
+Quizá pueda guardar el documento apartándolo y llevándolo después
+a otro disco.^L^L
+Guarde pronto los demás
+documentos, sobre todo los que están en el mismo disco. ^L^L
+Si el problema se repite, consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Dificultad para guardar el documento».
+;;;;;;;
+; Called in pemenus and pemain when you get file I/O problems other
+; than disk full on a write operation.
+;;;;;;;
+
+21 Caution cancel alert
+¿Seguro que quiere que el documento activo vuelva a la versión
+guardada ^1? ^L ^L
+Para dejar el documento como está, haga clic en Cancelar.^L^L
+Una vez que haga clic en Aceptar, no podrá cambiar de opinión, ni siquiera con Deshacer.
+;;;;;;;
+; Called in pemenus when user selects the menu item
+; "restore to previous version" to check if this is the
+; version they really want.
+;;;;;;;
+
+22 stop alert
+LisaProject puede cambiar el estilo de todo el
+documento o de campos del título y el subtítulo.^L^L
+Para cambiar el estilo de todo el documento, elija primero Seleccionar todo
+el documento y después el estilo que quiera.^L^L
+Para cambiar el estilo del título o del subtítulo, seleccione
+el texto que quiere cambiar y después el estilo que quiera.
+;;;;;;;
+; User chooses type style with neither the document or the title
+; selected.
+;;;;;;;
+
+24 note alert
+La fecha final es anterior a la fecha inicial.  El año final se
+ajustará al año inicial.
+;;;;;;;
+; When user enters bad calendar data, specifically when enters a calendar
+; range where starting year is later than ending year. Called in pemenus.
+;;;;;;;
+
+25 Stop alert
+No puede pegar en el lugar seleccionado porque ahora el Portapapeles no
+contiene ^1.  Solo puede pegar texto sobre texto y una tarea
+sobre una tarea.
+;;;;;;;
+; Clipboard incompatible types.
+; Called in pescrap when the user says paste and the
+; contents means that he wants to paste a task but the
+; scrap is either not Schedule data or not a task box.
+;;;;;;;
+
+26 note alert
+Ha pedido que el calendario llegue al 31 de diciembre
+de un año desconocido.  Se le pondrá un calendario de un año.
+;;;;;;;
+; Called when the ending year for the calendar range is not >=0 and
+; <=99,  not a non-negative 2 digit integer.  Called in pemenus.
+; Program will default value to current starting year value.
+;;;;;;;
+
+27 stop alert
+El diagrama de planificación no puede tener más de 96 pulgadas de ancho ni 48 de largo.
+;;;;;;;
+; Called in pemenus unit when drawing size is at maximum and
+; user requests more pages on right or bottom.  Occurs only for
+; Schedule drawing.
+;;;;;;;
+
+28 stop alert
+LisaProject no puede reducir más el tamaño del dibujo.
+;;;;;;;
+; Called in pemenus unit when user has already scaled the document so
+; that the drawing is in scale to fit mode and then further reduction requested.
+;;;;;;;
+
+29 stop alert
+Ha fallado la herramienta que cortó o copió algo en el Portapapeles por
+última vez.  Se ha perdido lo que había en el Portapapeles.^L^L
+Si el material original aún existe, puede intentar copiarlo otra vez.^L^L
+Si el problema se repite, consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Fallo de la herramienta».
+;;;;;;;
+; Called by pescrap unit when we get an error accessing
+; the scrap data on inherit scrap or get scrap data.
+;;;;;;;
+
+30 stop alert
+Antes de fijar las fechas planificadas, seleccione una tarea.
+;;;;;;;
+; Called in pemenus unit when user tries to set a scheduled date
+; for a task but no task is currently selected.
+;;;;;;;
+
+31 Stop alert
+LisaProject solo acepta ^1 dentro del calendario del
+proyecto.  Escriba ^1 de ese intervalo.
+;;;;;;;
+; Called when user resets scheduled start and finish dates and sets them
+; to be outside the current calendar range.
+;;;;;;;
+
+32 Caution cancel alert
+¿Seguro que quiere quitar la fecha planificada de todas las tareas
+y todos los hitos?^L^L
+Para conservar las fechas planificadas, haga clic en Cancelar.^L^L
+Una vez que haga clic en Aceptar, no podrá cambiar de opinión,
+ni siquiera con Deshacer.
+;;;;;;;
+; Called when user wants to remove all scheduled dates in a document,
+; and we just want to be sure that this is what he wants to do.
+;;;;;;;
+
+33 stop alert
+LisaProject solo admite estilos de paso fijo para todo el
+documento.  Elija uno de los estilos de 20, 15, 12 o 10 cpp.
+;;;;;;;
+; Called in pemenus when entire document selected and user chooses
+; a proportionally spaced type style.
+;;;;;;;
+
+34 note alert
+LisaProject acepta un calendario de hasta 10 años.  Se le pondrá
+ese intervalo.
+;;;;;;;
+; Called when user enters a calendar range that is larger than 10 years.
+; Will default to a 10 year range, called from pemenus.
+;;;;;;;
+
+35 stop alert
+Para indicar los días que faltan, seleccione primero la barra de una tarea.
+;;;;;;;
+; Called in pemenus unit when user tried to update Resource chart, days
+; remaining, and no bar is currently selected.
+;;;;;;;
+
+36 stop alert
+LisaProject solo acepta como días que faltan un número entero de días
+laborables menor o igual que la duración de la tarea.
+Escriba un número de ese intervalo.
+;;;;;;;
+; Called by pemenus unit when user enters a days remaining value
+; in Resource chart that is not an integer and not >0 and <duration.
+;;;;;;;
+
+37 stop alert
+No puede escribir en modo reducido.
+;;;;;;;
+; User tries to edit text in zoomed mode.
+;;;;;;;
+
+38 note alert
+El calendario empieza el 1 de enero de un año
+desconocido.  Se le pondrá el año inicial.
+;;;;;;;
+; Called when the start year for the calendar range is not >=0 and
+; <=99,  not a non-negative 2 digit integer.  called in pemenus.
+; will default value to the old value in the field.
+;;;;;;;
+
+39 note alert
+LisaProject solo acepta un número entre 1 y 7 como
+días laborables por semana.  Escriba un número de ese intervalo.
+;;;;;;;
+; User entered <= 0 or > 7 working days per week in the calendar dialog.
+; Called in pemenus.  Old value will be used.
+;;;;;;;
+
+40 note alert
+LisaProject solo acepta un día actual dentro del calendario del
+proyecto.  Escriba un día de ese intervalo.
+;;;;;;;
+; User entered a today date that is not in the current calendar range.  The
+; value is defaulted to mm/dd/yy.  Called in pemenus.
+;;;;;;;
+
+41 note alert
+LisaProject solo acepta un festivo dentro del calendario del
+proyecto.  Escriba un día de ese intervalo.
+;;;;;;;
+; User entered a holiday date that is not in the current calendar range.  The
+; value is defaulted to mm/dd/yy.  Called in pements.
+;;;;;;;
+
+43 stop alert
+LisaProject no puede mostrar todo el documento con el estilo
+más grande.  Elija uno de los estilos más pequeños para todo el documento.
+;;;;;;;
+; Called in pemenus when user tries to use a ps type style for the entire chart.
+;;;;;;;
+
+44 stop alert
+LisaProject no puede mostrar el documento con todos los caracteres subrayados.  Solo
+se pueden subrayar las fechas planificadas de inicio o de fin y los títulos.
+;;;;;;;
+; Called in pemenus when user changes typestyle of entire document to
+; underline characters.
+;;;;;;;
+
+45 stop alert
+Antes de ^1, haga una selección.
+;;;;;;;
+; Called in pemenus unit when user has nothing selected and requests a copy.
+; Copy item is not disabled.
+;;;;;;;
+
+46 stop alert
+No puede copiar una barra del diagrama al Portapapeles.
+;;;;;;;
+; User tries to copy a bar from Resource or Task chart, pemenus.
+;;;;;;;
+
+47 stop alert
+No puede mover ese objeto porque crearía una dependencia
+de derecha a izquierda en el diagrama.  Si el dibujo fuera más grande, se podrían
+mover las demás tareas para compensarlo.  Para agrandar el dibujo, elija Añadir
+página a la derecha en el menú Página.
+;;;;;;;
+; Called when I try to do automatic backarrow elimination but
+; drawing is too small, pemenus.
+;;;;;;;
+
+48 Caution cancel alert
+¿Seguro que quiere que el documento activo vuelva a ser una hoja
+en blanco? ^L ^L
+Si quiere dejar el documento como
+está, haga clic en Cancelar.^L^L
+Una vez que haga clic en Aceptar, no podrá
+cambiar de opinión, ni siquiera con Deshacer.
+;;;;;;;
+; Called in pemenus when user selects the menu item
+; "restore to previous version" and the document has never
+; been saved.
+;;;;;;;
+
+49 stop alert
+No puede añadir una flecha donde ya hay una.
+;;;;;;;
+; Called in pegeneral when addarrow determines that the user tried to add
+; an arrow on top of an existing one.
+;;;;;;;
+
+50 stop alert
+LisaProject no puede ^C porque no queda memoria
+suficiente.^L^L
+Quizá pueda dejar más sitio.  Consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Memoria insuficiente».
+;;;;;;;
+; The out of memory alert.
+; called throughout when hallocate returns a nil pointer.
+; Also called in pescrap when new record allocations return
+; nil pointers.  That means that a grow of the data seg was
+; unsuccessful.  Called whenever out of memory and can't proceed.
+;;;;;;;
+
+51 stop alert
+No puede escribir más de 50 caracteres en ese lugar.
+;;;;;;;
+; In pemenus on a paste, in pepert on an insert char.
+;;;;;;;
+
+52 stop alert
+No se puede calcular la planificación porque este diagrama tiene más de 100 tareas
+que se pueden planificar a la vez.
+;;;;;;;
+; Called in pepdata when more than 100 start nodes, more than 100 end nodes, or more
+; than 100 tasks are eligible to be scheduled on one day.
+;;;;;;;
+
+53 stop alert
+LisaProject no puede mostrar el documento con el estilo más grande porque
+el diagrama de planificación tendría entonces más
+de 96 pulgadas de ancho o 48 de largo.
+;;;;;;;
+; Called in pemenus when going to a larger type style will cause the drawing to be larger
+; than 96 X 48 inches.
+;;;;;;;
+
+54 Stop alert
+LisaProject no puede guardar el documento porque no queda
+espacio suficiente en el disco.^L^L
+Quizá pueda dejar más sitio.  Consulte
+el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Espacio insuficiente en el disco».
+;;;;;;;
+; The disk full message on a file write operation.
+; Called in pemenus and pemain when saveTheDoc or CloseTheDoc return
+; the disk full error.
+;;;;;;;
+
+55 stop alert
+Antes de pegar, corte o copie algo en el Portapapeles.
+;;;;;;;
+; Nothing in the scrap to paste.  Called in pescrap when
+; user says paste and nothing there.
+;;;;;;;
+
+56 stop alert
+LisaProject no puede deshacer operaciones hechas antes de la última vez que
+se activó la ventana.
+;;;;;;;
+; No undoable commands since activation, pemenus.
+;;;;;;;
+
+58 stop alert
+Antes de ^1, seleccione al menos un carácter.
+;;;;;;;
+; A non-null text selection is required.  user has an insertion point
+; and says copy or cut,  need a non-null field selected. called in pemenus.
+;;;;;;;
+
+59 stop alert
+No puede imprimir un documento en blanco.
+;;;;;;;
+; Nothing to print.
+;;;;;;;
+
+60 stop alert
+Este documento tiene el formato de una impresora que no puede imprimir el estilo
+que ha elegido en el menú Estilo.  El estilo quedará asociado al
+texto seleccionado, pero no se mostrará ni se imprimirá hasta que
+indique otra impresora u otra margarita eligiendo Formato para
+la impresora en el menú Archivo/Imprimir.
+;;;;;;;
+; used when in typewriter mode and user selects a new type style.
+;;;;;;;
+
+63 note alert
+LisaProject tiene dificultades técnicas para dar formato al diagrama para
+imprimirlo.  Aun así, puede seguir modificando el diagrama.^L^L
+Si el problema se repite, consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Dificultad para imprimir».
+;;;;;;;
+; Format for printer dialog returned non-zero error value.
+;;;;;;;
+
+64 note alert
+LisaProject tiene dificultades técnicas para imprimir el diagrama.
+Aun así, puede seguir modificando el diagrama.  Si el
+problema se repite, consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Dificultad para imprimir».
+;;;;;;;
+; Print dialog returned non-zero error value.
+;;;;;;;
+
+65 note alert
+El software del Lisa Office System tiene dificultades técnicas para
+controlar la impresora.  Aun así, puede seguir modificando el
+diagrama.  Si el problema se repite, consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Fallo de la herramienta».
+;;;;;;;
+; Monitor the printer dialog returned non-zero error value.
+;;;;;;;
+
+66 stop alert
+LisaProject no puede abrir el documento porque lo creó una versión
+más reciente de la herramienta.  Consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Versión incompatible».
+;;;;;;;
+; wrong file password, or version number
+; not used yet.
+;;;;;;;
+
+67 stop alert
+LisaProject tiene dificultades técnicas para recuperar el
+documento.  Retire este documento. ^L^L
+Consulte el manual del Lisa Office System, Apéndice A, Mensajes
+de error del Office System, en «Fallo de la herramienta».
+;;;;;;;
+; problems with restore, not currently used.
+;;;;;;;
+
+68 note alert
+LisaProject quitará todas las fechas planificadas que queden fuera del
+nuevo calendario.
+;;;;;;;
+; When the calendar is changed, dates outside the new calendar are
+; removed.
+;;;;;;;
+
+69 stop alert
+Antes de fijar las fechas planificadas, seleccione una tarea del diagrama de planificación.
+;;;;;;;
+; called in pemenus unit when user tries to set a scheduled date
+; for a task he is not in the schedule chart.
+;;;;;;;
+
+70 stop alert
+LisaProject no puede copiar el diagrama al Portapapeles porque el diagrama
+es demasiado grande.
+;;;;;;;
+; called in pescrap when picture file has more than 32K of data, can't
+; copy this to the scrap without screwing up the heap.
+;;;;;;;
+
+71 caution note alert
+Este documento tiene ahora el formato de una impresora con una
+margarita de espaciado proporcional.  LisaProject solo puede mostrar e imprimir
+con paso fijo.^L^L
+LisaProject mostrará el documento con el estilo de paso fijo
+que ha elegido en el menú Estilo.^L^L
+Al imprimir el documento, LisaProject no espaciará los caracteres
+de forma proporcional.
+;;;;;;;
+; called in pegeneral on format for printer command.  User selects
+; letter quality, PS fonts only print wheel.  No type style substitution is
+; done in this case.
+;;;;;;;
+
+72 caution note alert
+Este documento tiene ahora el formato de una impresora con una margarita de
+paso fijo distinta de la que ha elegido en el menú
+Estilo. ^L^L
+LisaProject mostrará e imprimirá el documento con el estilo de la margarita
+más parecido al que ha elegido en el menú Estilo.
+;;;;;;;
+; called in pegeneral on format for printer command.  User selects
+; letter quality, with some fixed pitch fonts on the print wheel, but not
+; the one we wanted.  A swap is done to closest type style on print wheel.
+;;;;;;;
+
+73 caution cancel alert
+Este documento tiene el formato de una impresora con una
+margarita de espaciado proporcional.  LisaProject solo puede mostrar e imprimir
+con paso fijo.^L^L
+Al imprimir el documento, LisaProject no espaciará los caracteres de forma proporcional.
+Para imprimirlo de todos modos, haga clic en Aceptar. ^L^L
+Para imprimir el documento con un estilo de paso fijo,
+haga clic en Cancelar; después indique otra impresora u otra margarita
+eligiendo Formato para la impresora en el menú Archivo/Imprimir.
+;;;;;;;
+; called in pegeneral on print command.  User said print to a letter quality
+; with PS only wheel.  He is given the chance to rescind the order and instructions
+; on how to get to fixed pitch state.
+;;;;;;;
+
+74 caution cancel alert
+Este documento tiene el formato de una impresora con una margarita de
+paso fijo distinta del estilo que ha elegido en el menú Estilo.^L^L
+Para imprimirlo de todos modos, haga clic en Aceptar.^L^L
+Para imprimir el documento con un estilo de paso fijo, haga clic en Cancelar;
+después indique otra impresora u otra margarita eligiendo Formato para la impresora
+en el menú Archivo/Imprimir.
+;;;;;;;
+; called in pegeneral on print command.  User said print to a letter quality
+; without desired fixed pitch wheel.  He is given the chance to rescind the order and
+; instructions on how to get to correct fixed pitch state.
+;;;;;;;
+
+75 caution note alert
+LisaProject mostrará el documento con el estilo de paso fijo que ha
+elegido en el menú Estilo. ^L^L
+Pero este documento tiene el formato de una impresora con una
+margarita de espaciado proporcional.  LisaProject solo puede mostrar e imprimir
+con paso fijo. ^L^L
+Al imprimir el documento, LisaProject no espaciará los caracteres
+de forma proporcional.
+;;;;;;;
+; called in pemain on typestyle command.  User said change entire document to a
+; legal fixed pitch type style.  But problem is that document formatted for a printer
+; with PSonly wheel.  Just giving the user a warning of what is to come.
+;;;;;;;
+
+76 caution note alert
+El estilo que ha elegido quedará asociado al documento, pero no
+se mostrará ni se imprimirá hasta que indique otra impresora u otra margarita
+eligiendo Formato para la impresora en el menú Archivo/Imprimir.
+;;;;;;;
+; called in pemain on typestyle command.  User said change entire document to a
+; legal fixed pitch type style.  But problem is that document formatted for a printer
+; with a different fixed pitch type style.  Just giving the user a warning of what is to come.
+;;;;;;;
+
+77 stop alert
+No puede escribir más de 10 caracteres en ese lugar.
+;;;;;;;
+; In pemenus on a paste into a Resource Cost or Fixed Cost field
+;;;;;;;
+
+
+99 Note alert
+Los diagramas de recursos y de tareas superan el tamaño máximo permitido.  Se
+cambiará la escala de tiempo de estos diagramas para poder verlos.
+;;;;;;;
+; handles quickdraw overflow, that is a gantt chart that is bigger than 32K pixels
+; in H or V.  changes the time scale down to 2, 4 or 8 weeks per grid tick, which
+; ever is the smallest allowable that doesn't overflow.
+;;;;;;;
+
+;leading text of "12 minutes ago": singular/plural
+901
+hace/hace
+
+902
+segundo/segundos
+
+903
+minuto/minutos
+
+904
+hora/horas
+
+905
+día/días
+
+906
+semana/semanas
+
+907
+año/años
+
+;trailing text of "12 minutes ago": singular/plural
+908
+/
+
+;entire text if an error encountered
+909
+hace un tiempo
+
+0
+
+1
+Archivo/Imprimir
+Apartar todo
+Apartar «Título»
+-
+Guardar y retirar
+Guardar y seguir
+Volver a la versión anterior
+-
+Imprimir tal cual
+Formato para la impresora ...
+Imprimir ...
+Controlar la impresora ...
+-
+Formatos de dato...
+
+2
+Edición
+Deshacer el último cambio
+-
+Cortar   /X
+Copiar   /C
+Pegar    /V
+-
+Seleccionar todo el documento  /A
+
+3
+Estilo
+Texto normal  /P
+Subrayado     /U
+Negrita       /B
+Cursiva       /I
+-
+Moderna
+Clásica
+-
+ 8 puntos, 20 cpp
+ 8 puntos, 15 cpp
+10 puntos, 12 cpp
+12 puntos, 10 cpp
+12 puntos
+14 puntos
+18 puntos
+24 puntos
+
+4
+Página
+No ver las páginas
+Ver las páginas
+-
+Ver a tamaño real
+Reducir al 70%
+Reducir para que quepa
+-
+Añadir página a la derecha
+Añadir página abajo
+
+5
+Personalizar
+Calendario ...
+Fijar fechas planificadas ...
+Quitar las fechas planificadas
+Mostrar fechas ...
+-
+Escala de tiempo ...
+Días que faltan ...
+-
+Convertir la tarea en hito
+-
+Planificación en paralelo
+Planificación por recursos
+
+6
+Diagrama
+Planificación
+Recursos
+Tareas
+-
+Costes de recursos
+Costes de tareas
+Tabla de flujo de caja
+Tabla de tareas
+
+7
+Buzzwords
+ASAP
+dd/mm/aa
+Título
+Subtítulo
+inicio
+fin
+dmy/
+Nombre del recurso
+Coste unitario
+Nombre de la tarea
+Coste fijo
+Inicio
+Incremental
+Fin
+Acumulado
+Nombre de la tarea
+Días
+IP
+FP
+IT
+FT
+Coste fijo
+Coste recur.
+Coste total
+Recurso 1
+Recurso 2
+Recurso 3
+Recurso 4
+Recurso 5
+
+0

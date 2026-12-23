@@ -1,0 +1,105 @@
+B
+N
+A
+V
+R
+M
+Az
+C
+
+0
+ 4  4  4 Tamaño del dibujo:
+50  4  4 Cancelar
+40  4  4 Aceptar
+
+0
+ 4  1  4 Esquinas redondeadas:
+40  1  4 Cancelar
+30  1  4 Aceptar
+
+1
+ 0  0  4
+ 8  3  4 0"
+14  3  4 1/16"
+20  3  4 1/8"
+26  3  4 3/16"
+32  3  4 1/4"
+38  3  4 3/8"
+
+1
+ 0  0  4
+ 8  3  4 0 mm
+14  3  4 2 mm
+20  3  4 5 mm
+26  3  4 6 mm
+32  3  4 8 mm
+38  3  4 10 mm
+
+2
+ 0  0  4
+14  5  4 Redondear todos los rectángulos.
+
+0
+ 4  1  4 Escala de la regla:
+40  1  4 Cancelar
+30  1  4 Aceptar
+
+1
+ 8  3  4 Regla:
+20  3  4 Sí
+26  3  4 No
+14  4  4 Pulgada
+26  4  4 Centímetro
+
+2
+ 0  0  4
+14  5  4 Normal
+26  5  4 A medida
+
+3
+ 8  6  4 Origen de la regla:
+14  7  4 Fijo
+26  7  4 Libre
+
+4
+ 8  8  4 Divisiones mayores cada:
+14  9  4 1/2"
+20  9  4 1"
+26  9  4 1 1/2"
+32  9  4 2"
+
+5
+ 8 10  4 Divisiones menores:
+14 11  4 1
+20 11  4 2
+26 11  4 3
+32 11  4 4
+38 11  4 5
+14 12  4 6
+20 12  4 8
+26 12  4 10
+32 12  4 12
+38 12  4 16
+
+6
+ 8 13  4 Incremento de la numeración:
+14 14  4 1
+20 14  4 2
+26 14  4 3
+32 14  4 4
+38 14  4 5
+14 15  4 6
+20 15  4 8
+26 15  4 10
+32 15  4 12
+38 15  4 25
+
+4
+ 8  8  4 Divisiones mayores cada:
+14  9  4 1 cm
+20  9  4 2 cm
+26  9  4 3 cm
+32  9  4 4 cm
+
+
+

@@ -1,0 +1,581 @@
+1
+?
+Espere
+Alto
+Nota
+Atención
+Cancelar
+Aceptar
+
+1 note alert
+LisaList no ha encontrado el mensaje que debería aparecer aquí.  Si no puede
+continuar, póngase en contacto con un técnico de servicio autorizado e indique
+el número ^N.^L^L
+;Alert ^N has no matching entry in the phrase file.^L
+
+2 stop alert
+LisaList tiene dificultades técnicas para acceder al disco que contiene
+la herramienta LisaList.^L^L
+Retire los documentos uno a
+uno o pulse el botón de encendido del Lisa para guardarlos todos.^L^L
+Si el problema se repite,
+consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Dificultad para acceder al disco».
+;;MC; If possible, the first line should refer to the 'diskette named "disk
+;;MC; name"' or the 'disk named "disk name"'.
+
+;; 8/5/83:      I have marked phrases that do not seem to appear in the program.  You can
+;;              find all these places by searching for the string '???' (three question marks).
+;;              I did not comment them out in case the error actually does appear in the program.
+;;              You can try to comment them out; if LisaList tries to use a missing phrase, only
+;;              the phrase number will appear in the error area.
+7
+Espacio inesperado
+;LisaList did not expect to come across a <space> in the input
+;(e.g. input '9 99' into a MONEY field where the separator & decimal characters <> <space>)
+
+8
+Número de cifras incorrecto
+;The number of digits entered does not correspond with the number of digits in the format
+;(e.g. input some number of digits <> 7 or 10 in a TELEPHONE field)
+
+9
+Signo no permitido o mal colocado
+;The sign in a NUMBER or MONEY format is in the wrong place or there the format is confused
+;(e.g. data format for number '(-99)') ??? may not be used any more (replaced by #10 and #29)
+
+10
+Signo no permitido
+;A sign is entered as input when the data format has none
+;(e.g. NUMBER data format has no sign; enter a minus sign in input string)
+
+13
+Carácter desconocido
+;A character was input which LisaList did not expect or understand in that context
+;this is a catch-all error and probably never occurs
+
+14
+Signo de puntuación no válido
+;A punctuation character was input where it did not make sense to LisaList
+;(e.g. input '11/22' in a NUMBER field)
+
+15
+Hace falta un formato de dato
+;You must enter a data format for all data types except TEXT
+;(e.g. clear a data format for a data type other than TEXT and <enter> the field
+
+16
+Caracteres de más al final
+;There are extra characters at the end of input which are not needed
+;This may not appear any more
+
+17
+Ha escrito la letra L en lugar del número 1
+;The user entered the letter 'L' in a place where letters were not expected
+;(e.g. input 'FFR 999l' in a NUMBER field; or an L into a PHONE or SS# field)
+
+18
+Ha escrito la letra O en lugar del número 0
+;The user entered the letter 'O' in a place where letters were not expected
+;(e.g. input 'FFR 999o' in a NUMBER field; or an L into a PHONE or SS# field)
+
+19
+Letra no permitida
+;The user entered a letter in a field which requires digits
+;(e.g. input a letter in a MONEY, PHONE, SS#, etc. field)
+
+22
+Símbolo de moneda mal colocado
+;Input into a MONEY field has the dollar sign in the wrong place
+;(e.g. input '9$99' into a MONEY field) ??? may not be used anymore (replaced by #202)
+
+23
+Falta el símbolo de moneda en el dinero
+;The dollar sign is missing in a MONEY format
+;??? may not be used any more (replaced by #204)
+
+24
+Símbolo de moneda no permitido
+;You cannot have a dollar sign in a NUMBER data format
+;(e.g. enter a NUMBER data format '$99') ??? may not be used any more (replaced by #203)
+
+25
+Coma no válida
+;A comma was input in a position which didn't make sense;
+;       comma after decimal point, command separator before all digits, etc.
+;(e.g. enter a NUMBER format ',999')
+
+28
+Demasiados signos
+;There are too many signs in the input string
+;(e.g. enter a NUMBER format '-99+')
+
+29
+Signo mal colocado
+;The sign entered is in an illegal position; it must be before or after all digit positions
+;(e.g. enter a number format '9-9')
+
+31
+Haber/debe no válido
+;The signs for credit/debit were entered in illegal positions; same rules as in 29
+;(e.g. enter a MONEY format '-cr99')
+
+32
+Haber/debe no permitido en un número
+;You cannot use the credit/debit symbols in a NUMBER format
+;(e.g. enter '99cr' as a NUMBER data format
+
+34
+No se ha escrito ninguna cifra
+;No digits were input into a field which accepts digits only
+;(e.g. input '+' into a NUMBER field
+
+35
+Asterisco no permitido después de una cifra
+;You cannot have an asterisk after a digit
+;e.g. enter in MONEY field: '999**'
+
+36
+Asterisco inesperado
+;An asterisk was entered into a field which was not expected
+;e.g. input '2*' into a NUMBER field ??? may not be used any more (see #35 and #47)
+
+37
+Demasiadas comas decimales
+;You can only have one 'decimal point' character in a NUMBER/MONEY format
+;(e.g. enter '9.999.999' as a NUMBER data format)
+
+38
+Coma decimal mal colocada
+;Decimal point not in correct position in NUMBER or MONEY input/format
+;??? may not be used any more (replaced by #205 and #210)
+
+39
+Coma decimal no permitida
+;Decimal point in input string when there is none in format?
+;used  in tickets which should be invisible to user
+
+40
+Demasiadas cifras a la izquierda de la coma decimal
+;The number of digits to the left of the decimal point in the input is more than data format
+;(e.g. for a NUMBER data format '99.99', input '999.99' into the list)
+
+41
+Demasiadas cifras a la derecha de la coma decimal
+;The number of digits to the right of the decimal point in the input is more than data format
+;(e.g. for a NUMBER data format '99.99', input '99.999' into the list)
+
+42
+Demasiadas cifras
+;Number of digits in input > number of digits in format, or number of digits in format > 18
+;(e.g. enter more than 18 digits in a NUMBER format)
+
+43
+Paréntesis sin pareja
+;Only the right or left parenthesis was entered
+;(e.g. input '(99' in a MONEY field
+
+44
+<> sin pareja
+;Only the right or left angle bracket was entered
+;(e.g. input '<99' in a MONEY field
+
+45
+Se esperaba haber o debe
+;LisaList expected input of 'cr' or 'dr'
+;(e.g. enter a MONEY format '99 cc') ??? may not be used anymore
+
+46
+No se permite un contador vacío
+;In the case a ticket field must be entered, this message will force input
+;The user should never see this message...
+
+47
+Protección de cheque (*) no permitida en un número
+;You cannot use check protection in a NUMBER field
+;(e.g. enter a NUMBER data format '***99')
+
+52
+Carácter no válido en el código postal
+;Unknown character input in ZIP CODE format/field
+;enter '9999z' in ZIP CODE format
+
+53
+Carácter no válido en el número de la Seguridad Social
+;Unknown character input in SOCIAL SECURITY format/field
+;enter '999-9z-9999' in SOCIAL SECURITY format
+
+61
+Componentes del formato de dato repetidos
+;A format was entered which had components duplicated
+;(e.g. enter a TIME data format 'hh:0h' or DATE format 'dd/0d')
+
+62
+AM/PM mal colocado
+;A TIME format was entered with 'am' or 'pm' in the wrong place
+;(e.g. enter a TIME data format 'hh mm am ss')
+
+63
+Hace falta puntuación entre los componentes
+;For DATES, punctuation is required between data format components
+;(e.g. enter a DATE format 'mmddyy' or 'Janquary dd, yyyy)
+;NOTE: it may be that the user mis-typed something, for example with 'Janquary dd, yyyy'
+; 'Jan' is recognized as a legal month abbreviation but then there are no punctuation
+; characters before the (assumed) next component 'quary'
+; Because of this, you may want to make this message read like # 75
+
+64
+Los componentes deben ser HH, 0H, MM, 0M, SS, 0S, AM o PM
+;A TIME data format entered had a component which was not recognized
+;(e.g. enter a DATE format 'hh:0a')
+
+65
+Horas fuera de intervalo
+;The input for a TIME hours component was not between 0 and 23
+;(e.g. input '24 00 00' into a TIME field)
+
+66
+Minutos fuera de intervalo
+;The input for a TIME minutes component was not between 0 and 59
+;(e.g. input '12 60 00' into a TIME field)
+
+67
+Segundos fuera de intervalo
+;The input for a TIME seconds component was not between 0 and 59
+;(e.g. input '12 00 60' into a TIME field)
+
+68
+Número de componentes de hora incorrecto
+;Too few or too many time components
+;??? may not be used any more (only too many time components is invalid, seee #71)
+
+69
+Componente de hora desconocido
+;Input into a TIME field was not understood
+;(e.g. input '12:34 qq' into a TIME field)
+
+71
+Demasiados componentes de hora
+;There were too many components entered into a TIME field
+;(e.g. input '01 02 03 04' into a TIME field)
+
+72
+Falta un componente de la fecha
+;Not all time components are in format
+;??? may not be used any more
+
+73
+AM/PM solo se permite con una hora entre 0 y 23
+;Can only use AM/PM in format when hours component present
+;e.g. with a format of 'hh:mm:ss' enter a value ':23:34 am'
+
+75
+Componente de fecha desconocido
+;A DATE format or value had an unknown component or too many components
+;(e.g. input 'qwerty, dd, yyyy' or 'mm/dd/yy/mm' into a DATE format
+
+76
+Día fuera de intervalo
+;The day component of input to a DATE field was not in a valid range
+;(e.g. input '01 32 83' into a DATE field with format 'mm/dd/yy')
+
+77
+Mes fuera de intervalo
+;The month component of input to a DATE field was not in a valid range
+;(e.g. input '13 01 83' into a DATE field with format 'mm/dd/yy')
+
+78
+Nombre de mes no reconocido
+;A month name was entered for a DATE value which was not recognized
+;(e.g. enter a DATE value 'Jab 12 1983')
+
+79
+Año fuera de intervalo
+;Year component of DATE input is out of range
+;year > 9999
+
+80
+Se esperaba una cifra
+;LisaList expected a digit in input
+;e.g. in a NUMBER field enter 999/999
+
+81
+Demasiadas cifras en el año
+;A DATE format has a year component with more than four digits
+;(e.g. enter a DATE format 'mm dd yyyyy')
+
+91
+Carácter no permitido
+;Input contains character which TEXT data format does not allow
+;(e.g. input '`' in TEXT field with data format 'a'
+
+93
+Número no permitido
+;Input contains number which TEXT data format does not allow
+;(e.g. input '1' in TEXT field with data format 'a'
+
+94
+Signo de puntuación no permitido
+;Input contains punctuation which TEXT data format does not allow
+;(e.g. input '.' in TEXT field with data format 'a'
+
+95
+Formato de dato de texto demasiado largo
+;The data format for TEXT data type is more than four characters
+;(e.g. enter a TEXT format 'aaaaa')
+
+101 caution stop alert
+El nuevo formato de dato que ha indicado tiene demasiadas posiciones de cifra.  Escriba
+uno con menos cifras o elija Recuperar la entrada anterior en el menú
+Edición.
+;The number of digits entered for a format is out of the range LisaList is able to store for that
+;  field; this was determined by the digit count in the initial data format for the field.  For
+;  example, if you enter a NUMBER data format with <=2 digits, you can never have more than 2 digits
+;  in that field.  The same thing occurs for <=4 digits, <= 9 digits and <= 18 digits.
+
+102 caution cancel alert
+LisaList no puede cambiar el número de decimales de los números
+que ya hay en esta columna.  Si de verdad quiere cambiar el formato de dato,
+haga clic en Aceptar.  Pero si lo hace, LisaList desplazará la
+coma decimal de los números y cambiará así su magnitud.^L^L
+Si quiere dejar el formato de dato como estaba, haga clic en Cancelar.
+;The decimal point position has changed in a NUMBER/MONEY data format and the data already entered
+;  into the list cannot be adjusted to reflect this change.
+
+200
+Más de un símbolo de unidad
+;{A6.3} String has $ or ¥ or £, and units string
+;(e.g. enter MONEY data format '$99.99 FFR')
+
+201
+Más de una coma decimal
+;{A6.3} You cannot have more than one decimal point character (in this case, a comma)
+;(e.g. enter a NUMBER format '99,999,99' when ',' is the decimal and '.' is a separator)
+
+202
+Símbolo de moneda mal colocado
+;{A6.3} dollar sign, yen symbol, pound Sterling symbol appears after a
+;               0-9, #, * in the format, or appears after the decimal place
+;(e.g. enter a MONEY format '99¥ 999' or '999.0£' assuming . is the decimal point)
+
+203
+Símbolo de moneda no permitido
+;{A6.3} You cannot enter currency symbols in a NUMBER field
+;(e.g. enter '$99' as a NUMBER data format)
+
+204
+Faltan las unidades
+;{A6.3} The format required a unit string bu the user did not enter one
+;appears in the program, but may not be possible to get this error
+
+205
+Punto después de la coma decimal
+;{A6.3} You cannot have a period separator after a decimal character
+;(e.g. enter NUMBER format '99.999.999,00.'  (last period is incorrect))
+
+206
+Demasiadas cifras a la izquierda de la coma decimal
+;{A6.3} You cannot input data which has more digits to the left of the decimal comma than the format
+;(e.g. input '9.999,99' in a NUMBER field with data format '999,99')
+
+207
+Demasiadas cifras a la derecha de la coma decimal
+;{A6.3} You cannot input data which has more digits to the right of the decimal comma than the format
+;(e.g. input '9.999,999' in a NUMBER field with data format '9.999,99')
+
+209
+Coma después del punto decimal
+;{A6.3} You cannot have a comma separator after a decimal character
+;(e.g. enter NUMBER format '99,999,999.00,'  (last comma is incorrect))
+
+210
+Punto no válido
+;{A6.3} When a '.' is being used as a separator, you cannot have it in certain places
+;(e.g. input '.999' into a NUMBER field which has data format '9.999,99'
+
+211
+Faltan unas comillas
+;{A6.3} Occurs only when using Text Patterns (may not be available in A6.5)
+;(e.g. '"aa/99' in TEXT format without closing double quotes)
+
+212
+Demasiado pocos caracteres
+;{A6.3} Occurs only when using Text Patterns (may not be available in A6.5)
+;Pattern requires more characters than user input
+
+213
+No hay caracteres en el patrón
+;{A6.3} Occurs only when using Text Patterns (may not be available in A6.5)
+;(e.g. enter TEXT data format '""')
+
+214
+«Cadena de hora» repetida
+;{A6.5} More than one time string appears in format
+;note : "time string" should be replaced by the actual string (e.g. 'UHR' in Germany)
+;(e.g. in Germany this might read: Duplicate "UHR" )
+
+215
+Los símbolos de unidad no coinciden
+;{A6.5} Units in input doesn't match units in format
+;(e.g. input '1 1 1 pSt' for a TIME field with format 'hh:mm:ss PPP')
+
+217
+Unidades mal colocadas
+;{A6.5} Occurs if unit string is not first/last thing in format
+; e.g. enter in MONEY format: '999 FFR CR'
+
+218
+Carácter no válido en el número de teléfono
+;{A6.5} Occurs if there is an alpabetic in a PHONE number
+; e.g. enter in PHONE format '999-999a'
+
+1001
+enero/ene
+;{A6.5} month string for january/abbreviation
+
+1002
+febrero/feb
+;{A6.5} month string for february/abbreviation
+
+1003
+marzo/mar
+;{A6.5} month string for march/abbreviation
+
+1004
+abril/abr
+;{A6.5} month string for april/abbreviation
+
+1005
+mayo
+;{A6.5} month string for may/abbreviation
+
+1006
+junio/jun
+;{A6.5} month string for june/abbreviation
+
+1007
+julio/jul
+;{A6.5} month string for july/abbreviation
+
+1008
+agosto/ago
+;{A6.5} month string for august/abbreviation
+
+1009
+septiembre/sep
+;{A6.5} month string for september/abbreviation
+
+1010
+octubre/oct
+;{A6.5} month string for october/abbreviation
+
+1011
+noviembre/nov
+;{A6.5} month string for november/abbreviation
+
+1012
+diciembre/dic
+;{A6.5} month string for december/abbreviation
+
+1013
+actual/a/fecha/hora
+;{A6.5} the words used for "current"/"c"/"date"/"time" in order to fill in the current
+; date or time in a DATE or TIME field
+
+1014
+ha/de
+;{A6.5} the words for credit/debit "cr"/"dr"
+
+1015
+;{A6.5} the words for "mm"/"0m" (date month component/date zero filled month component)
+mm/0m
+
+1016
+;{A6.5} the words for "dd"/"0d" (date day component/date zero filled day component)
+dd/0d
+
+1017
+;{A6.5} the letter for "y" (date year component)
+y
+
+1018
+;{A6.5} the words for "hh"/"0h"/hours trailer (time hour component/zero filled hour/hour trailer)
+hh/0h
+
+1019
+;{A6.5} the words for "mm"/"0m"/minutes trailer (time minute component/zero filled minute/minute trailer)
+mm/0m
+
+1020
+;{A6.5} the words for "ss"/"0s"/seconds trailer (time second component/zero filled second/second trailer)
+ss/0s
+
+1021
+;{A6.5} the words for "am"/"pm"/time leader or trailer
+am/pm
+
+1022
+?,,
+;{A6.5} Customization for number/money decimal and separator punctuation
+;       1st char : <space>/./,/?  choose one of these to use as a digit separator
+;                                   if you choose ?, you will be able to use any of the others as separators
+;       2nd char : ./,/?          choose one of these to use as a decimal
+;                                   if you choose ?, you will be able to use either of the others as decimal
+;       3rd char : ./,            if the data format entered is ambiguous, this specifies which is the
+;                                   preferred decimal
+;                                   note: the 3rd char is usually the same as the 2nd char
+;               In the U.S. the characters probably will be ,..
+;                       (use comma for separator and period for decimal)
+;               In Europe the chracters probably will be ?,,
+;                       (use comma for decimal and allow space or period for separator)
+; 3 chars: <digit separator><decimal char><preferred decimal>
+
+; 1031-1040 define the default edit checks
+; IT IS VERY IMPORTANT THAT THE DEFAULT EDIT CHECKS ARE VALID, GIVEN THE CUSTOMIZATION ABOVE
+;
+1031
+;{A6.5} default edit check for social security  (must have 9 digits)
+999-99-9999
+
+1032
+;{A6.5} default edit check for chk (translators : don't change this!)
+/
+
+1033
+;{A6.5} default edit check for zip code  (must have either 5 or 9 digits)
+99999
+
+1034
+;{A6.5} default edit check for phone number  (must have either 7 or 10 digits)
+(999) 999-9999
+
+1035
+-99.999,00 Pts
+;{A6.5} default edit check for money  (should agree with the decimal/separator customization in alert 1022)
+
+1036
+-999.999
+;{A6.5} default edit check for number (should agree with the decimal/separator customization in alert 1022)
+
+1037
+;{A6.5} default edit check for time
+hh:0m:0s
+
+1038
+dd/0m/0y
+;{A6.5} default edit check for date
+
+1039
+;{A6.5} default edit check for text - to indicate a null default, we use the string "/"
+/
+
+1040
+;{A6.5} ticket   (translators : don't change this!)
+99999999999999
+
+1050
+;{A6.5} DBCALERT market code (MCodeUS)
+1
+
+0
+

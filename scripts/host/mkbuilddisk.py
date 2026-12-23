@@ -10,9 +10,9 @@ counts. The files already there are left as they are.
 
 The source files and their Lisa names are those lisa_serial_transfer.py
 sends, and their contents the lines ALEX/RECEIVE would write, see
-sourcelist.py. Each COPY is DISKETTE.dc42:NAME:LISANAME, the file NAME of a
-diskette copied as LISANAME, with its dates, sizes and attributes, as the
-Workshop's File Manager copies it.
+sourcelist.py. Each COPY is DISK:NAME:LISANAME, the file NAME of a diskette
+(DISK.dc42) or a ProFile image copied as LISANAME, with its dates, sizes and
+attributes, as the Workshop's File Manager copies it.
 """
 
 import struct
@@ -337,7 +337,12 @@ class Writer:
         v = self.vol
         m = v.mddf
         v.set_mddf("filecount", m["filecount"] + self.files)
-        v.set_mddf("empty_file", self.next_snum)
+        # the lowest free entry, as the OS keeps it: past the ones taken
+        # after the gaps that deleted files left, which the new files fill
+        s = self.next_snum
+        while s <= m["maxfiles"] and self.slist_get(s)[0] != 0:
+            s += 1
+        v.set_mddf("empty_file", s)
         v.set_mddf("freecount", m["freecount"] - self.new_pages)
         v.set_mddf("fs_overhead", m["fs_overhead"] + self.new_overhead)
         v.set_mddf("root_page", root)
@@ -349,7 +354,7 @@ def copied_file(spec, cache={}):
     """(LISANAME, content, size, hentry, tail) of a COPY argument."""
     disk, name, lisaname = spec.split(":")
     if disk not in cache:
-        cache[disk] = DC42Volume(disk)
+        cache[disk] = DC42Volume(disk) if disk.endswith(".dc42") else Volume(disk)
     d = cache[disk]
     for node, raw in d.leaf_records():
         r = parse_record(raw)
