@@ -78,7 +78,7 @@ SHELL := /bin/bash -eo pipefail
 
 # The emulator and Alex's scripts, from GitHub at the commits used here
 IZLISA_REPO   := https://github.com/ivanizag/izlisa.git
-IZLISA_COMMIT := 26d3d00391fd950c7ca2d13fb093653255241750
+IZLISA_COMMIT := 18d2ca04a70f80d87d779916486e8af2cb90735a
 ALEX_REPO     := https://github.com/alexthecat123/LisaSourceCompilation.git
 ALEX_COMMIT   := e56247a93ba87b6228395266c8c404379c0da6f2
 # Apple's diskettes, downloaded into fetched/originals and checked against
