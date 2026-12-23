@@ -337,7 +337,12 @@ class Writer:
         v = self.vol
         m = v.mddf
         v.set_mddf("filecount", m["filecount"] + self.files)
-        v.set_mddf("empty_file", self.next_snum)
+        # the lowest free entry, as the OS keeps it: past the ones taken
+        # after the gaps that deleted files left, which the new files fill
+        s = self.next_snum
+        while s <= m["maxfiles"] and self.slist_get(s)[0] != 0:
+            s += 1
+        v.set_mddf("empty_file", s)
         v.set_mddf("freecount", m["freecount"] - self.new_pages)
         v.set_mddf("fs_overhead", m["fs_overhead"] + self.new_overhead)
         v.set_mddf("root_page", root)

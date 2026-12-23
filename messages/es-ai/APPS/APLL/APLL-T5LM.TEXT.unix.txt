@@ -1,0 +1,904 @@
+1
+3
+6300
+?
+Espere
+Alto
+Nota
+Atención
+Cancelar
+Aceptar
+
+1 note alert
+LisaList no ha encontrado el mensaje que debería aparecer aquí.  Si no puede
+continuar, póngase en contacto con un técnico de servicio autorizado e indique
+el número ^N.^L^L
+;Alert ^N has no matching entry in the phrase file.^L
+
+2 stop alert
+LisaList tiene dificultades técnicas para acceder al disco que contiene
+la herramienta LisaList.^L^L
+Retire los documentos uno a
+uno o pulse el botón de encendido del Lisa para guardarlos todos.^L^L
+Si el problema se repite,
+consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Dificultad para acceder al disco».
+;;MC; If possible, the first line should refer to the 'diskette named "disk
+;;MC; name"' or the 'disk named "disk name"'.
+
+10 caution stop alert
+LisaList tiene dificultades técnicas.^L^L
+Retire este documento.^L^L
+Si el problema se repite, consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Fallo de la herramienta».
+
+11 caution stop alert
+Antes de mostrar la lista, rellene los títulos y los tipos de dato de las columnas.
+;appears if the user tries to Show New List before specifying columns in list
+
+12
+La especificación de búsqueda no se reconoce.
+;a search specification was entered which LisaList didn't understand
+
+13 caution note alert
+LisaList no puede pegar otra fila entre estas dos filas.  Antes de pegar,
+seleccione otro tirador de la cuadrícula, por ejemplo el del final de
+la lista.
+;LisaList could not accomodate more rows in this position.
+
+14 caution note alert
+LisaList no ha podido pegar todas las filas del Portapapeles entre esas dos
+filas.  Antes de pegar, seleccione otro tirador de la cuadrícula, por ejemplo el
+del final de la lista, y después borre las filas duplicadas.
+;LisaList could not accomodate more rows in this position.
+
+15
+Este tipo de dato no está disponible.
+;a string was entered in a data type field which is not a known data type
+
+16
+La especificación de orden no se reconoce.
+;LisaList didn't understand the sort specification entered
+
+17
+La visibilidad de la columna debe ser Sí o No.
+;must enter 'yes' or 'no' in  column visible field
+
+18 caution note alert
+LisaList no puede ^1 porque no queda memoria suficiente.^L^L
+Quizá pueda dejar sitio para hacer más cambios.^L^L
+Consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Memoria insuficiente».
+;alerts 33 thru 39 can be substituted for ^1
+
+19 caution note alert
+LisaList no puede ^1 porque no queda espacio suficiente en
+el disco que contiene el documento.^L^L
+Quizá pueda dejar sitio para hacer más cambios.^L^L
+Consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Espacio insuficiente en el disco».
+;alerts 33 thru 39 can be substituted for ^1
+
+20 caution note alert
+LisaList no puede ^1 porque tiene dificultades técnicas para
+leer la lista.^L^L
+Retire este documento.^L^L
+Consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Dificultad para acceder al disco».
+;alerts 33 thru 39 can be substituted for ^1
+
+21 caution note alert
+LisaList no puede ^1 porque tiene dificultades técnicas para
+acceder a la lista.^L^L
+Retire este documento.^L^L
+Consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Dificultad para acceder al disco».
+;alerts 33 thru 39 can be substituted for ^1
+
+22 caution stop alert
+No puede cortar ni copiar cuando ya hay una columna en el Portapapeles.  Vuelva a pegar
+la columna en la lista antes de continuar.
+;you cannot do edit operations when there is a column in the scrap
+
+23 caution stop alert
+No puede pegar en el lugar seleccionado porque ahora el Portapapeles no contiene
+filas.  Solo puede pegar texto sobre texto, filas sobre cuadrículas de filas
+y columnas sobre cuadrículas de columnas.
+;the user is trying to an illegl paste operation
+
+24 caution stop alert
+No puede pegar en el lugar seleccionado porque ahora el Portapapeles no contiene
+columnas de la tabla ¿Qué orden y formato?.
+;{spring} the user is trying to an illegal paste operation
+
+25 caution stop alert
+Antes de elegir un elemento del menú Lista, vuelva a pegar la columna
+en la lista.
+;there is a column in the scrap which must be pasted back into the list before going on
+
+26
+Descripción de las columnas
+;What Order and Format table title
+
+27
+Escriba títulos y tipos de dato; luego elija Ver la lista nueva.
+;message in status panel at list creation time
+;;mc; 57 characters.
+
+28
+Un formato de dato no puede tener más de 40 caracteres.
+;user entered a data format with more than 40 characters
+;;mc; 60 characters.
+
+30
+No queda espacio suficiente en el disco para modificar el campo.
+;disk space is limited
+
+31
+Especificaciones de búsqueda
+;Find What? table title
+
+32
+No queda memoria suficiente para modificar el campo.
+;memory limited
+
+33
+modificar el campo
+;this string concatenated with alerts above
+
+34
+copiar otra fila
+;this string concatenated with alerts above
+
+35
+pegar otra fila
+;this string concatenated with alerts above
+
+36
+cortar otra fila
+;this string concatenated with alerts above
+
+37
+modificar otra fila
+;this string concatenated with alerts above
+
+38
+mostrar toda la lista
+;this string concatenated with alerts above
+
+39
+añadir una fila en blanco a la lista
+;this string concatenated with alerts above
+
+44 ask alert
+Si no ha hecho una copia de seguridad, hágala antes de intentar reparar
+la lista dañada.  ¿Está preparado para reparar la lista ahora?^!No^?Sí
+;request backup before recovery
+
+45 caution stop alert
+LisaList no ha podido reparar los daños.  Sustituya este documento por
+su copia de seguridad.^L^L
+Consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Documento dañado».
+;recovery failed
+
+46 ask alert
+Esta lista está dañada.  ¿Quiere que LisaList intente recuperarla?^L^L
+Consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Documento dañado».^!No^?Sí
+;request recovery
+
+47 wait alert
+LisaList está intentando reparar los daños.
+;wait alert for recovery
+
+48 caution note alert
+LisaList no puede guardar todos los cambios de la lista porque no queda
+espacio suficiente en el disco o disquete que contiene el documento.^L^L
+Quizá pueda dejar sitio para hacer más cambios.^L^L
+Consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Espacio insuficiente en el disco».
+;disk space limited
+
+49 caution note alert
+LisaList tiene dificultades técnicas para acceder al disco o disquete mientras
+guarda los cambios
+de la lista.  Puede que se hayan perdido algunos cambios.^L^L
+Retire este documento.^L^L
+Si el problema se repite, consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Dificultad para acceder al disco».
+
+50 caution note alert
+LisaList tiene dificultades técnicas para guardar los cambios
+de la lista.  Puede que se hayan perdido algunos cambios.^L^L
+Retire este documento.^L^L
+Si el problema se repite, consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Dificultad para guardar el documento».
+
+52 caution stop alert
+LisaList tiene dificultades técnicas para trabajar con este documento.
+^L^L
+Retire los documentos uno a
+uno o pulse el botón de encendido del Lisa para guardarlos todos.^L^L
+Si el problema se repite, consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Fallo de la herramienta».
+
+53 caution stop alert
+LisaList no puede mostrar la lista porque no queda espacio suficiente en
+el disco que contiene el documento.^L^L
+Quizá pueda dejar más espacio en el disco.  Consulte
+el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System,
+en «Espacio insuficiente en el disco».
+
+54
+Este formato de dato no es válido.
+;??? may not be used any more
+
+55 caution stop alert
+LisaList no puede mostrar la lista porque no queda memoria suficiente
+o espacio suficiente en el disco.^L^L
+Quizá pueda dejar más sitio.  Consulte
+el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System,
+en «Memoria insuficiente» y «Espacio insuficiente en el disco».
+
+56 caution stop alert
+LisaList no puede añadir otra columna porque no queda memoria suficiente
+o espacio suficiente en el disco.^L^L
+Quizá pueda dejar más sitio.  Consulte el manual del Lisa Office System,
+Apéndice A, Mensajes de error del Office System,
+en «Memoria insuficiente» y «Espacio insuficiente en el disco».
+
+57 caution note alert
+Una lista no puede tener más de 100 columnas.
+;max of 100 columns per list
+
+58 caution stop alert
+LisaList no puede crear la lista nueva porque no queda espacio suficiente en
+el disco o disquete que contiene el documento.^L^L
+Quizá pueda dejar más espacio en el disco.  Consulte
+el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System,
+en «Espacio insuficiente en el disco».
+
+59 caution stop alert
+LisaList no puede cambiar el estilo porque no queda memoria suficiente
+o espacio suficiente en el disco.^L^L
+Quizá pueda dejar más sitio.  Consulte el manual del Lisa Office System,
+Apéndice A, Mensajes de error del Office System,
+en «Memoria insuficiente» y «Espacio insuficiente en el disco».
+
+61
+Página
+;used in printing
+
+62 caution stop alert
+Antes de escribir, haga una selección.
+;user typed before selecting
+
+63 caution stop soft
+;beep only
+
+64 caution stop alert
+LisaList no puede abrir el documento porque lo creó una versión
+más reciente de la herramienta.^L^L
+Para obtener ayuda, consulte el manual del Lisa Office System, Apéndice A, Mensajes
+de error del Office System, en «Versión incompatible».
+;document created by newer tool than this tool
+
+65
+Las especificaciones de búsqueda son demasiado largas.
+;search spec too long
+
+66 caution stop alert
+LisaList tiene dificultades técnicas para acceder al disco que
+contiene el documento.^L^L
+Retire los documentos uno a
+uno o pulse el botón de encendido del Lisa para guardarlos todos.^L^L
+Si el problema se repite, consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Dificultad para acceder al disco».
+
+69 wait alert
+LisaList está guardando la última versión del documento.
+;Save & Continue wait message
+
+70 caution cancel alert
+Este documento tiene el formato de una impresora con una
+margarita de espaciado proporcional.  LisaList solo puede mostrar e imprimir
+con paso fijo.^L^L
+Al imprimir el documento, LisaList no espaciará los caracteres
+de forma proporcional.^L^L
+Para imprimirlo de todos modos, haga clic en Aceptar.^L^L
+Para dar al documento formato de un estilo de paso fijo,
+haga clic en Cancelar; después indique otra impresora u otra margarita
+eligiendo Formato para la impresora en el menú Archivo/Imprimir.
+
+71 caution cancel alert
+Este documento tiene el formato de una impresora con una margarita de
+paso fijo que tiene un estilo distinto del que ha elegido en el
+menú Estilo.^L^L
+Para imprimirlo de todos modos, haga clic en Aceptar.^L^L
+Para parar y resolver la diferencia,
+haga clic en Cancelar.  Después indique otra impresora u otra margarita
+eligiendo Formato para la impresora en el menú Archivo/Imprimir, o elija otro
+estilo en el menú Estilo.
+
+72 caution note alert
+Este documento tiene el formato de una impresora con una margarita de
+paso fijo que tiene un estilo distinto del que ha elegido en el
+menú Estilo.^L^L
+LisaList mostrará el documento con el estilo que ha elegido en el menú
+Estilo.^L^L
+Al imprimir el documento, LisaList usará el estilo de la margarita
+más parecido al que ha elegido en el menú Estilo.
+
+73 caution note alert
+LisaList mostrará el documento con el estilo de paso fijo que ha
+elegido en el menú Estilo.^L^L
+Pero este documento tiene el formato de una impresora con una margarita
+de paso fijo que no puede imprimir el estilo que ha elegido.^L^L
+Al imprimir el documento, LisaList usará el estilo de la margarita
+más parecido al que ha elegido en el menú Estilo.
+
+74 draw alert
+Para ver este documento de LisaList, active la ventana haciendo clic una vez en ella.
+
+75 caution stop alert
+LisaList tiene dificultades técnicas para dar formato a la lista para
+imprimirla.  Aun así,
+puede seguir modificando la lista. ^L^L
+Si el problema se repite, consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Dificultad para imprimir».
+
+76 caution stop alert
+LisaList tiene dificultades técnicas para imprimir la lista.  Aun así,
+puede seguir modificando la lista.^L^L
+Si el problema se repite, consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Dificultad para imprimir».
+
+77 caution stop alert
+El Lisa Office System tiene dificultades técnicas para controlar
+la impresora.  Aun así,
+puede seguir modificando la lista. ^L^L
+Si el problema se repite, consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Fallo de la herramienta».
+
+78
+No caben más caracteres en este campo.
+;field and row are at maximum capacity
+
+79
+No puede modificar este campo.
+;cannot modify certain fields like data type
+
+80
+Seleccione al menos un carácter.
+;must select a character before operations like cutting
+
+81
+El Portapapeles no contiene texto.
+;nothing to paste
+
+82
+LisaList no puede deshacer la última operación.
+;some operations cannot be undone like cutting a row
+
+83
+LisaList no puede hacer este cambio.
+;???
+
+84
+La información de este campo es demasiado larga.
+;exceeded field/row data capacity
+
+85
+Hay demasiada información en esta fila.
+;exceeded row data capacity
+
+86 caution cancel alert
+Para hacer los cambios que ha pedido,
+hay que reorganizar la lista.  Puede tardar un poco, sobre todo en
+listas grandes.  ^L^L Para hacer los cambios y reorganizar la lista,
+haga clic en Aceptar.^L^L
+Para dejar la lista como está, haga clic en Cancelar.^L^L
+Una vez que haga clic en Aceptar, no podrá cambiar de opinión, ni siquiera con Deshacer.
+
+87 wait alert
+LisaList está creando la lista.
+;create list wait message
+
+;The following alert must occupy at least as much area as #86, since it
+; immediately follows #86 without any chance to repaint covered areas.
+88 wait alert
+^L^L^L^L^L^L
+LisaList está reorganizando la lista.
+^L^L^L^L^L^L
+
+89 caution stop alert
+LisaList no puede reorganizar la lista porque no queda espacio
+suficiente en el disco que contiene el documento.^L^L
+Quizá pueda dejar sitio para hacer más cambios.  Consulte
+el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Espacio insuficiente en el disco».
+
+90 caution stop alert
+LisaList no puede reorganizar la lista porque no queda memoria
+suficiente.^L^L
+Quizá pueda dejar sitio para hacer más cambios.  Consulte
+el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Memoria insuficiente».
+
+91 ask alert
+LisaList ha encontrado una fila demasiado larga para la lista
+reorganizada.  ¿Quiere borrar esta fila?^L^L
+Para dejar la fila como está, cancele la
+reorganización.^!Cancelar^?Borrar
+
+92
+Añada o quite títulos y tipos de dato; luego elija Ver la lista modificada.
+;message for add/remove table
+;;mc; 69 characters.
+
+93 Caution Cancel alert
+¿Seguro que quiere que «^2» vuelva a la versión
+guardada ^1?^L^L
+Para dejar el documento como está, haga clic en Cancelar.^L^L
+Una vez que haga clic en Aceptar, no podrá cambiar de opinión, ni siquiera con
+Deshacer.
+
+94 ask alert
+Si no ha hecho una copia de seguridad, hágala antes de modificar la
+lista.  ¿Está preparado para modificar la lista ahora?^!No^?Sí
+;warning for add/remove table
+
+95 ask alert
+Ha movido la columna que era la primera cuando se creó la lista.  LisaList
+cambiará el orden por omisión a la nueva primera columna.  ¿Es lo que
+quiere?^!No^?Sí
+
+96
+Un título de columna no puede tener más de 120 caracteres.
+
+97 caution note alert
+Este documento tiene ahora el formato de una impresora con una
+margarita de espaciado proporcional.  LisaList solo puede mostrar e imprimir
+con paso fijo.^L^L
+LisaList mostrará el documento con el estilo de paso fijo
+que ha elegido en el menú Estilo.^L^L
+Al imprimir el documento, LisaList no espaciará los caracteres
+de forma proporcional.
+
+98 caution note alert
+Este documento tiene ahora el formato de una impresora con una margarita de
+paso fijo que no puede imprimir el estilo que ha elegido en el
+menú Estilo.^L^L
+LisaList mostrará e imprimirá la tabla con el estilo de la margarita
+más parecido al que ha elegido en el menú Estilo.
+
+99 caution stop alert=76
+
+100
+Filas seleccionadas y ordenadas
+;Find & Show in Order table title
+
+101
+Filas seleccionadas
+;Find & Show table title
+
+102
+Filas ordenadas
+;Show List in Order table title
+
+103
+de
+;used with alerts above as in Selected Rows from <name of list>
+
+104
+LisaList no puede cortar al Portapapeles.
+
+105
+LisaList no puede copiar al Portapapeles.
+
+106 caution stop alert
+LisaList tiene dificultades técnicas para trabajar con el
+Portapapeles.  Puede deberse a falta de espacio en el disco de arranque.
+Quizá pueda dejar sitio para los datos del Portapapeles.^L^L
+Si el problema se repite, consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Fallo de la herramienta».
+;{changed for Spring}
+
+107 wait alert
+LisaList está reordenando las filas.
+
+108 caution note alert
+LisaList mostrará el documento con el estilo de paso fijo que ha
+elegido en el menú Estilo.^L^L
+Pero este documento tiene el formato de una impresora con una
+margarita de espaciado proporcional.  LisaList solo puede mostrar e
+imprimir con paso fijo.^L^L
+Al imprimir el documento, LisaList no espaciará los caracteres
+de forma proporcional.
+
+109 caution note alert
+Este documento tiene el formato de una impresora que no puede imprimir el estilo que ha elegido
+en el menú Estilo.  El estilo quedará asociado al
+documento, pero no se
+mostrará mientras esté activo Ver a tamaño real.  Para mostrar e
+imprimir con el estilo que ha elegido,
+indique otra impresora u otra margarita eligiendo Formato para la impresora en
+el menú Archivo/Imprimir.
+
+110 caution stop alert
+LisaList no puede deshacer la última operación.
+
+111
+xAx x9x x$x x%x x.9 x.% 9,9 A'A A-A A–A A’A A.A
+
+112
+LisaList no puede terminar la última operación.
+
+113
+LisaList no puede deshacer la última operación.
+
+114
+Tipo de dato
+;{A6.5} Data type row header string in the column specs table (max 40 characters)
+
+115
+Formato de dato
+;{A6.5} Data format row header string in the column specs table (max 40 characters)
+
+116
+Orden
+;{A6.5} Sort Order row header string in the column specs table (max 40 characters)
+
+117
+Visible
+;{A6.5} Column visibility row header string in the column specs table (max 40 characters)
+
+118
+hasta
+;{A6.5} THRU operator in search specs table (max 38 characters)
+
+119
+Ascendente
+;{A6.5} Sort Order Ascending string in column specs table (max 20 characters)
+
+120
+Descendente
+;{A6.5} Sort Order Descending string in column specs table (max 20 characters)
+
+121
+Sí
+;{A6.5} Column Visibility On string in column specs table (max 20 characters)
+
+122
+No
+;{A6.5} Column Visibility Off string in column specs table (max 20 characters)
+
+123
+Texto
+;{A6.5} String for 'text' data type (max 20 characters)
+
+124
+Número
+;{A6.5} String for 'number' data type (max 20 characters)
+
+125
+Fecha
+;{A6.5} String for 'date' data type (max 20 characters)
+
+126
+Seguridad Social
+;{A6.5} String for 'social security' data type (max 20 characters)
+
+127
+Teléfono
+;{A6.5} String for 'telephone' data type (max 20 characters)
+
+128
+Hora
+;{A6.5} String for 'time' data type (max 20 characters)
+
+129
+Código postal
+;{A6.5} String for 'zip code' data type (max 20 characters)
+
+130
+Dinero
+;{A6.5} String for 'money' data type (max 20 characters)
+
+131
+Contador
+;{A6.5} String for 'ticket' data type (max 20 characters) {translators...don't change}
+
+132
+.  El formato es:
+;{A6.5} String for edit check warning (max 40 characters)
+
+133 ask alert
+Este documento se creó con una versión anterior de LisaList.  ¿Quiere
+convertirlo para usarlo con este LisaList?  Puede perder los datos que
+no se guardaron al cerrar el documento.^L^L
+Si no quiere perder esos datos, abra el documento con
+la versión anterior de LisaList y guarde todos los cambios; después abra el documento
+con esta versión de LisaList y conviértalo.^!Cancelar^?Convertir
+;{A6.5} alert for conversion of file with incompatible versions or mkt codes
+
+134 ask alert
+Este documento se creó con una versión de LisaList en otro
+idioma.  ¿Quiere convertirlo para usarlo con
+esta herramienta?^!Cancelar^?Convertir
+;{A6.5} alert for conversion from one market code to another
+
+135
+;{A6.5} LMALERT market code
+1
+
+136 caution stop alert
+LisaList no puede abrir el documento porque se creó
+con una versión de LisaList en otro idioma; hay que convertirlo para poder abrirlo
+con este LisaList.^L^L
+Para obtener ayuda, consulte el manual del Lisa Office System, Apéndice A, Mensajes
+de error del Office System, en «Códigos de mercado incompatibles».
+;{A6.5} This alert is put up when the user some how refuses list conversion
+
+137 wait alert
+LisaList está convirtiendo el documento.
+;{A6.5} wait alert for list conversion to international coalating sequence
+
+138 ask alert
+Si no ha hecho una copia de seguridad, hágala antes de intentar convertir
+la lista.  ¿Está preparado para convertir la lista ahora?^!No^?Sí
+;{A6.5} Ask user if he has a backup before doing conversion
+
+139 caution stop alert
+LisaList no ha podido convertir la lista.  Sustituya este documento por
+su copia de seguridad.^L^L
+Consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Convertir documentos».
+;{A6.5} Error message if conversion failed
+
+140 wait alert
+LisaList está convirtiendo el documento.
+;{A6.5} wait message during cvtedchk call
+
+141 caution stop alert
+LisaList no puede abrir el documento porque lo creó una versión
+anterior de la herramienta.^L^L
+Para obtener ayuda, consulte el manual del Lisa Office System, Apéndice A, Mensajes
+de error del Office System, en «Versión incompatible».
+;{A6.5} Earlier version alert similar to alert #64
+
+142 caution stop alert
+LisaList no ha podido terminar la operación por un problema de
+espacio en memoria.
+;{SPRING} Heap problem
+
+143 ask alert
+Los datos que se pegan en este documento no se ajustan al formato de dato
+de un campo de destino.  Esos datos no se pegarán en el campo;
+el campo se dejará en blanco.^L^L
+Cualquier otro problema de ajuste al formato también hará que se dejen
+en blanco campos del grupo pegado.  ¿Quiere continuar o anular la
+operación de pegar?^!Anular^?Continuar
+;{spring} edit check error occurred during paste
+
+144 caution stop alert
+Se ha anulado la operación de pegar.
+;{SPRING} paste problem
+
+145 caution stop alert
+No se ha podido terminar la operación de pegar porque la selección de la tabla
+no es un múltiplo exacto de los datos del Portapapeles.
+;{SPRING} scrap range doesn't match table range
+
+146 ask alert
+No se pueden pegar más datos en esta fila porque contiene demasiada
+información.  Los datos del Portapapeles no se pegarán en esta fila;
+el campo correspondiente se dejará en blanco.^L^L
+Si se encuentran más filas que no admiten los datos
+del Portapapeles, sus campos correspondientes también se dejarán en
+blanco.  ¿Quiere continuar o anular la operación de pegar?^!Anular^?Continuar
+;{SPRING} can't paste anymore cuz record full
+
+147
+terminar esta operación de pegar
+;this string concatenated with alerts above
+
+148 caution stop alert
+LisaList no puede ^C al Portapapeles porque no queda espacio suficiente en
+el disco o disquete que contiene el documento.^L^L
+Quizá pueda dejar sitio para hacer más cambios.^L^L
+Consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Espacio insuficiente en el disco».
+;not enough room to generate scrap image
+
+149 caution stop alert
+LisaList no ha podido generar la imagen del Portapapeles por su complejidad.
+Aun así, los datos del Portapapeles se pueden usar para pegar.
+;picture greater than 32K and can't be drawn
+
+901
+hace/hace
+;{A6.5} Alert Manager : leading text of "12 minutes ago": singular/plural
+
+902
+segundo/segundos
+;{A6.5} Alert Manager
+
+903
+minuto/minutos
+;{A6.5} Alert Manager
+
+904
+hora/horas
+;{A6.5} Alert Manager
+
+905
+día/días
+;{A6.5} Alert Manager
+
+906
+semana/semanas
+;{A6.5} Alert Manager
+
+907
+año/años
+;{A6.5} Alert Manager
+
+908
+/
+;{A6.5} Alert Manager : trailing text of "12 minutes ago": singular/plural
+
+909
+hace un tiempo
+;{A6.5} Alert Manager : entire text if an error encountered
+
+0
+
+1
+Archivo/Imprimir
+Apartar todo
+Apartar xxx
+-
+Guardar y retirar
+Guardar y seguir
+Volver a la versión anterior
+-
+Imprimir tal cual
+Formato para la impresora ...
+Imprimir ...
+Controlar la impresora ...
+-
+Reparar el documento dañado
+
+2
+Edición
+Deshacer el último cambio
+Recuperar la entrada anterior
+-
+Cortar/X
+Copiar/C
+Pegar/V
+-
+Borrar las entradas
+-
+Seleccionar todo el documento/A
+
+3
+Estilo
+Moderna
+Clásica
+-
+8 puntos, 20 cpp
+8 puntos, 15 cpp
+10 puntos, 12 cpp
+12 puntos, 10 cpp
+-
+Ver a tamaño real
+Ver letra pequeña
+Ver letra mediana
+Ver letra grande
+
+4
+Lista
+Ver toda la lista
+-
+¿Qué orden y formato?
+Ver la lista ordenada
+-
+¿Buscar qué?
+Buscar y mostrar
+Buscar y mostrar en orden
+-
+Añadir o quitar columnas
+
+5
+Tipo de dato de la columna
+Texto
+Número
+Dinero
+Fecha
+Hora
+Teléfono
+Código postal
+Seguridad Social
+
+6
+Orden de las filas
+Orden ascendente  (A..Z)
+Orden descendente (Z..A)
+
+7
+Columna visible
+Sí
+No
+
+8
+Comparaciones
+=    (Igual a)
+<    (Hasta)
+<=   (Hasta e incluido)
+>    (Después de)
+>=   (Después de e incluido)
+<>   (Distinto de)
+HASTA (p. ej., 1 HASTA 10)
+
+9
+Buzzwords
+type
+scroll
+grow
+button down
+button up
+activate
+deactivate
+update
+open
+Set Aside
+copy
+terminate
+shred
+put
+none
+suspend
+
+10
+Trace
+Mmgr
+Smgr
+Tmgr
+Xtmgr
+Fmgr
+Fedits
+Fexec
+LMdebug
+MMTrap1
+MMTrap2
+dbconvert
+lmprint
+mmgr2
+printfprocs
+storage
+
+11
+Archivo/Imprimir
+Apartar todo
+Apartar xxx
+-
+Controlar la impresora ...
+
+12
+Substitutions
+Ver toda la lista
+Ver la lista nueva
+Ver la lista modificada
+Apartar
+
+13
+Spring 11.0
+January 4, 1983
+
+0

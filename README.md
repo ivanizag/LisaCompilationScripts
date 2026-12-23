@@ -45,19 +45,30 @@ The same in Spanish, with the message files of messages/es:
             before `text` are shared with the English build, so only those three run.
 - `make all_languages`: runs `all` for every folder of messages/, into `out/disks/NAME/`.
 
+A language folder doesn't need every file: a message file it lacks is taken from
+messages/us.
+
 The applications with diskettes of their own (LisaWrite, LisaGraph, LisaCalc, LisaDraw,
-LisaList, LisaProject and LisaTerminal), in English. They build on the build disk, and
+LisaList, LisaProject and LisaTerminal). They build on the build disk, and
 `make apptest` runs all their steps:
 - `make appsource`: adds their sources to a copy of the build disk, with the 7 files they
             need that the source lacks (LisaCalc's pictures and tables, LisaWrite's
             search file) and Alex's script that assembles LisaTerminal, from his base disk
 - `make apps`: compiles, links and packs them, makes their phrase files, and builds
             InstallTool
+- `make apptext`: puts the applications' message files of messages/us (or MESSAGES)
+            on a copy of that disk and makes their phrase files again
 - `make appdisks`: a diskette for each, initialized by the Office System and the tool
-            installed on it with InstallTool: out/disks/apps/NAME.dc42
+            installed on it with InstallTool: out/disks/us/apps/NAME.dc42
 - `make apptest`: installs the seven from their diskettes on the Office System of the
-            test step, as a user does: out/disks/apps/installed-10MB.image and
+            test step, as a user does: out/disks/us/apps/installed-10MB.image and
             installed-5MB.image
+
+As with the Office System, `make apptest_es` makes them with messages/es, into
+`out/disks/es/apps/`, and `make apptest_languages` with every folder of messages/. Only
+`apptext` and the steps after it run for each language. A few files from Alex's base disk
+stay in English: LisaCalc's pictures (CIRCLEBOX, FINDBOX, FUNCHINTS, PRINTBOX, STATUSBOX)
+and its formula keywords (TABLES), and LisaWrite's SEARCH.LOTUS.
 
 The applications keep Apple's tool numbers (LisaWrite 1, LisaGraph 2, LisaCalc 3,
 LisaDraw 4, LisaList 5, LisaProject 8, LisaTerminal 10), so they get their icons from

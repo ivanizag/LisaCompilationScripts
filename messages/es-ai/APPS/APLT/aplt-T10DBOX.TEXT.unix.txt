@@ -1,0 +1,179 @@
+0
+ 0  0 0
+
+1
+ 1 12 0 Terminal:
+15 12 0 VT100
+25 12 0 VT52
+35 12 0 TTY
+
+2
+ 1  1 0 Conector:
+15  1 0 Serie A
+25  1 0 Serie B
+
+3
+ 2  4 0 Velocidad:
+15  4 0 50
+25  4 0 75
+35  4 0 110
+15  5 0 134.5
+25  5 0 150
+35  5 0 200
+15  6 0 300
+25  6 0 600
+35  6 0 1200
+15  7 0 1800
+25  7 0 2000
+35  7 0 2400
+15  8 0 3600
+25  8 0 4800
+35  8 0 9600
+45  8 0 19200
+
+4
+ 2  2 0 Paridad:
+15  2 0 Ninguno
+25  2 0 Par
+35  2 0 Impar
+
+5
+ 2  3 0 Ctrl. de flujo:
+15  3 0 Ninguno
+25  3 0 XOn/XOff
+
+6
+ 2 13 0 Dúplex:
+15 13 0 Completo
+25 13 0 Medio
+
+7
+ 2 15 0 Comunicación:
+15 15 0 En línea
+25 15 0 Local
+
+8
+ 2 14 0 LF automático:
+15 14 0 Sí
+25 14 0 No
+
+9
+ 2  9 0 Módem:
+15  9 0 Apple 1200
+25  9 0 Apple 300
+35  9 0 Otro
+
+10
+ 2 10 0 Marcar:
+15 10 0 Al abrir el documento
+35 10 0 Con el menú Teléfono
+
+0
+ 0  0 0
+
+1
+ 1  7 0 Repetición:
+15  7 0 Sí
+25  7 0 No
+
+2
+ 1  8 0 Timbre margen:
+15  8 0 Sí
+25  8 0 No
+
+3
+ 1  4 0 Columnas/línea:
+15  4 0 80
+25  4 0 132
+
+4
+ 1  5 0 Ajuste de línea:
+15  5 0 Sí
+25  5 0 No
+
+5
+ 1  6 0 Ajuste de palabra
+15  6 0 Sí
+25  6 0 No
+
+6
+ 1  2 0 Fondo:
+15  2 0 Blanco
+25  2 0 Negro
+
+7
+ 1  9 0 Cursor:
+15  9 0 Bloque
+25  9 0 Barra
+
+8
+ 1  3 0 Indicadores:
+15  3 0 Ver
+25  3 0 Ocultar
+
+9
+ 1  1 0 Líneas ocultas:
+15  1 0 Recordar
+25  1 0 Olvidar
+
+0
+ 0  0 0
+
+1
+ 1  1 0 Bit-3:
+10  1 0 1
+15  1 0 0
+
+2
+ 1  2 0 Bit-2:
+10  2 0 1
+15  2 0 0
+
+3
+ 1  3 0 Bit-1:
+10  3 0 1
+15  3 0 0
+
+4
+ 1  4 0 Bit-0:
+10  4 0 1
+15  4 0 0
+
+0
+ 0  0 0
+
+1
+ 1  1 0 Juego de caracteres activo:
+24  1 0 G0
+31  1 0 G1
+
+2
+ 1  3 0 Juego G0:
+ 4  5 0 Gráficos
+ 4  6 0 USAscii
+ 4  7 0 UKAscii
+ 4  8 0 Sueco/finés E47
+ 4  9 0 Sueco/finés D47
+ 4 10 0 Noruego
+ 4 11 0 Danés
+ 4 12 0 Alemán
+ 4 13 0 Francés
+ 4 14 0 Francés canadiense
+ 4 15 0 Español
+ 4 16 0 Italiano
+
+3
+27  3 0 Juego G1:
+30  5 0 Gráficos
+30  6 0 USAscii
+30  7 0 UKAscii
+30  8 0 Sueco/finés E47
+30  9 0 Sueco/finés D47
+30 10 0 Noruego
+30 11 0 Danés
+30 12 0 Alemán
+30 13 0 Francés
+30 14 0 Francés canadiense
+30 15 0 Español
+30 16 0 Italiano
+

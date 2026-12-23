@@ -1,13 +1,16 @@
-"""Stages the message files of a messages/ folder for the text step, in the
-Lisa's character set, with LOS/TEXT, the exec file that uses them:
+"""Stages the message files of a messages/ folder for a text step, in the
+Lisa's character set, with the exec file that uses them (LOS/TEXT for the
+Office System, LOS/APPTEXT for the applications):
 
-    python3 stagetext.py MESSAGES_DIR EXEC_FILE OUT_DIR
+    python3 stagetext.py MESSAGES_DIR FALLBACK_DIR EXEC_FILE OUT_DIR
 
 Each file of MESSAGES_DIR has the path of the source file it replaces under
-Lisa_Source, in UTF-8. It goes to OUT_DIR with MSG- before its name, so that
-mkbuilddisk.py puts it on the disk as MSG/ and its Lisa name: LOS/TEXT
-copies it over the source file there. LOS/TEXT must copy each of them, and
-nothing else from MSG/.
+Lisa_Source, in UTF-8. Each file the exec file copies from MSG/ is staged:
+from MESSAGES_DIR, or from FALLBACK_DIR (messages/us) when MESSAGES_DIR
+doesn't have it, so a language can leave a program in English. It goes to
+OUT_DIR with MSG- before its name, so that mkbuilddisk.py puts it on the
+disk as MSG/ and its Lisa name, where the exec file copies it over the
+source file. The other files of MESSAGES_DIR are for the other text step.
 
 The Lisa's characters above 127 are the Macintosh's (Mac Roman): the
 Spanish keyboard layout of LIBHW/LEGENDS gives $96 for n with tilde, $84
@@ -52,23 +55,36 @@ def convert(path):
     return b'\n'.join(out), errors
 
 
-def main(messages, exec_file, out):
+def message_files(folder):
+    """The message files of a folder, by their Lisa name."""
+    out = {}
+    for dirpath, _dirs, names in os.walk(folder):
+        for name in names:
+            out[lisa_name(name)] = os.path.join(dirpath, name)
+    return out
+
+
+def main(messages, fallback, exec_file, out):
     with open(exec_file, 'rb') as f:
-        copied = set(re.findall(r'C\{opy\}MSG/([^\r{]+)', f.read().decode('ascii')))
+        copied = sorted(set(re.findall(r'C\{opy\}MSG/([^\r{]+)',
+                                       f.read().decode('ascii'))))
+    own, other = message_files(messages), message_files(fallback)
     errors = []
     files = []
-    for dirpath, _dirs, names in os.walk(messages):
-        for name in sorted(names):
-            path = os.path.join(dirpath, name)
-            lisa = lisa_name(name)
-            if lisa not in copied:
-                errors.append(f'{path}: {os.path.basename(exec_file)} does not copy MSG/{lisa}')
-            copied.discard(lisa)
-            assert lisa_name('MSG-' + name) == 'MSG/' + lisa, name
-            raw, errs = convert(path)
-            errors += errs
-            files.append(('MSG-' + name, raw))
-    errors += [f'{exec_file}: no message file for MSG/{n}' for n in sorted(copied)]
+    fallen = 0
+    for lisa in copied:
+        path = own.get(lisa)
+        if path is None:
+            path = other.get(lisa)
+            fallen += 1
+        if path is None:
+            errors.append(f'{exec_file}: no message file for MSG/{lisa}')
+            continue
+        name = os.path.basename(path)
+        assert lisa_name('MSG-' + name) == 'MSG/' + lisa, name
+        raw, errs = convert(path)
+        errors += errs
+        files.append(('MSG-' + name, raw))
     if errors:
         sys.exit('\n'.join(errors))
     if os.path.exists(out):
@@ -78,10 +94,11 @@ def main(messages, exec_file, out):
         with open(os.path.join(out, name), 'wb') as f:
             f.write(raw)
     shutil.copyfile(exec_file, os.path.join(out, os.path.basename(exec_file)))
-    print(len(files), 'message files from', os.path.basename(messages.rstrip('/')))
+    print(len(files), 'message files from', os.path.basename(messages.rstrip('/')),
+          f'({fallen} from {os.path.basename(fallback.rstrip("/"))})' if fallen else '')
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 4:
+    if len(sys.argv) != 5:
         sys.exit(__doc__)
     main(*sys.argv[1:])

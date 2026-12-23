@@ -1,0 +1,552 @@
+1
+3
+3300
+?
+Espere
+Alto
+Nota
+Atención
+Cancelar
+Aceptar
+
+; ALDefd1=1;
+1 note alert
+LisaTerminal no ha encontrado el mensaje que debería aparecer aquí.  Si
+no puede continuar, póngase en contacto con un técnico de servicio autorizado
+e indique el número ^N.
+
+; ALDefd2=2;
+2 stop alert
+El Lisa tiene dificultades técnicas para acceder al disco que
+contiene la herramienta LisaTerminal.^L^L
+Retire los documentos uno a uno o pulse el botón de encendido del Lisa para
+guardarlos todos.^L^L
+Si el problema se repite, consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Dificultad para acceder al disco».
+
+; ALNilCopy=7;
+7 stop alert
+Antes de copiar, haga una selección.
+; Copy when there is no selection.
+
+; ALDocRead=8;
+8 stop alert
+LisaTerminal tiene dificultades para abrir «^1».  LisaTerminal no puede leer
+documentos creados con una versión anterior del software.
+Si este documento se creó con una versión anterior, apártelo
+(NO LO GUARDE) y vuelva a arrancar con la versión anterior para examinar
+el documento.  (Puede copiarlo a LisaWrite para convertirlo.)  Consulte el manual
+del Lisa Office System, Apéndice A, Mensajes de error del Office System, en
+«Dificultad para abrir el documento».
+; Disk IO error.
+; ^1 -- document name.
+
+; ALDocWrite=9;
+9 stop alert
+LisaTerminal tiene dificultades para guardar esta versión de «^1».  Quizá
+pueda guardarla en otro disco apartándola y llevando después
+el icono a otro lugar de almacenamiento.
+; Disk IO error.
+; ^1 -- document name.
+
+; ALUart=10;
+10 note alert
+Algo ha fallado al acceder al Serie ^1.
+LisaTerminal cambia la característica de compatibilidad Comunicación
+de «^2» a Local.
+; eCode <> 0 from open or device control for serial port.
+; ^1 -- "A" or "B."
+; ^2 -- document name.
+
+; ALBigCache=11;
+11 note alert
+Hay más de 1500 líneas ocultas en «^1».  Esta información
+ocupa mucha memoria del Lisa, lo que puede hacerlo más
+lento.  En cuanto ya no necesite conservar un registro de todas
+las transacciones, quite las líneas ocultas eligiendo Borrar líneas
+ocultas en el menú Edición.
+; Cache is getting large (over 1500 lines).  Alert to keep
+; performance respectable.
+; ^1 -- document name.
+
+; ALDisconnect=12;
+12 stop alert
+La comunicación entre «^1» y el ordenador remoto
+se ha cortado por algún motivo.  Compruebe que el módem está bien
+conectado.  Vuelva a marcar si quiere reanudar
+la comunicación con el ordenador remoto.
+; The modem lost its carrier signal.
+; ^1 -- document name.
+
+; ALBadDev=13;
+13 note alert
+LisaTerminal no puede comunicarse con el dispositivo conectado al
+Serie ^1.  Compruebe que ha indicado en las Preferencias del sistema
+que piensa usar este puerto.  Compruebe también que el puerto
+no lo está usando otro documento.
+LisaTerminal cambia la característica de compatibilidad Comunicación
+de «^2» a Local.
+; Configuration for specified serial port isn't a remote computer.
+; ^1 -- "A" or "B."
+; ^2 -- document name.
+
+; ALNilPaste=14;
+14 stop alert
+No puede pegar porque ahora el Portapapeles no contiene
+texto.
+; Scrap type is not universal text.
+
+; ALCantDial=15;
+15 note alert
+«^1» debe estar conectado a un Apple 1200 o a un Apple 300 y tener
+su característica de compatibilidad Comunicación en En línea
+para poder marcar al abrir el documento.  LisaTerminal
+cambia la característica de compatibilidad Marcar de «^1» a
+Con el menú Teléfono.
+; [Dial: As the Document is Opened] for a [Modem: Other]
+; or [Communication: Off (Local)]
+; in the [Setup: Compatibility] dialog.
+; ^1 -- document name.
+
+; ALDialing=16;
+16 wait alert
+LisaTerminal está marcando el ^2 para «^1».
+; while dialing a phone number on the Apple.
+; ^1 -- document name.
+; ^2 -- phone number being dialed.
+
+; AL300=17;
+17 note alert
+El ordenador remoto se comunica con «^1» a una velocidad de 300 baudios
+o menos.  LisaTerminal cambia la característica de compatibilidad
+Velocidad de «^1» a 300.  Si la comunicación no se
+establece bien, cambie la velocidad según lo que necesite
+el ordenador remoto.
+; Apple connects at 300 or less baud after a dial.
+; ^1 -- document name.
+
+; AL1200=18;
+18 note alert
+El ordenador remoto se comunica con «^1» a una velocidad de 1200 baudios.
+LisaTerminal cambia la característica de compatibilidad Velocidad
+de «^1» a 1200.
+; Apple connects at 1200 baud after a dial.
+; ^1 -- document name.
+
+; ALCantConnect=19;
+19 stop alert
+LisaTerminal no ha podido establecer la comunicación entre «^1» y
+el ordenador remoto.
+Puede que el número de teléfono esté ocupado.  Si no, compruebe que el número
+de teléfono es correcto y que la línea telefónica está bien conectada.
+; Apple couldn't connect after a dial.
+; ^1 -- document name.
+
+; ALBaudModem=20;
+20 note alert
+El módem conectado a «^1» no puede comunicarse a la velocidad
+indicada.  LisaTerminal cambia la característica de compatibilidad
+Comunicación de «^1» a Local.  Cambie la velocidad
+a un valor aceptable.
+; Above 300 for Apple 300 or above 1200 (or 600) for Apple 1200.
+; ^1 -- document name.
+
+; ALBaudPort=21;
+21 note alert
+El Serie A no puede comunicarse a la velocidad indicada.
+LisaTerminal cambia la característica de compatibilidad
+Comunicación de «^1» a Local.  Cambie la
+velocidad a un valor aceptable o use el Serie B para comunicarse
+a 3600 o 19200 baudios.
+; Serial A at 3600 or 19200 baud.
+; ^1 -- document name.
+
+; ALForceModem=22;
+22 stop alert
+LisaTerminal tiene dificultades para manejar el módem que usa «^1».
+Compruebe que el módem es un ^2 y que está bien conectado
+a ^3.  Cuando lo haya hecho, apague el módem y vuelva a
+encenderlo.
+; Couldn't force the modem to command mode.
+; ^1 -- document name.
+; ^2 -- phrase from dialog box for the current modem (i.e. Apple 1200).
+; ^3 -- phrase from dialog box for the current port  (i.e. Serial A).
+
+; ALHangUp=23;
+23 wait alert
+LisaTerminal está colgando «^1».
+; while hanging up the modem.
+; ^1 -- document name.
+
+; ALXOff=24;
+24 note alert
+LisaTerminal tiene dificultades para recibir información del Serie ^1.
+Para continuar, apague el Lisa y vuelva a encenderlo.  El problema puede
+deberse a ruido en la línea o a un ajuste incorrecto de Compatibilidad
+con el ordenador.  LisaTerminal cambia la característica de compatibilidad
+Comunicación de «^2» a Local.  Si este mensaje se repite,
+pruebe a poner el Control de flujo en Ninguno.
+; XOff received without corresponding XOn.
+; eCode = 647 on write.
+; ^1 -- "A" or "B."
+; ^2 -- document name.
+
+; ALInUse=25;
+25 note alert
+«^2» no puede usar el conector serie indicado porque otro documento
+ya está usando el Serie ^1.  LisaTerminal cambia la característica
+de compatibilidad Comunicación de «^2» a Local.
+; Couldn't open the serial port for exclusive access.
+; ^1 -- "A" or "B."
+; ^2 -- document name.
+
+; ALHeapFull=26;
+26 caution cancel alert
+LisaTerminal se ha quedado sin espacio en ^2.  Para continuar,
+debería borrar las líneas ocultas de «^1» haciendo clic en Aceptar.  Atención:
+así se descartará información que no se podrá
+recuperar ni volver a mostrar.^L^L
+Si hace clic en Cancelar, debería guardar y retirar este documento y
+después dejar más espacio en el disco.  Al hacer clic en Cancelar, la
+característica de comodidad Líneas ocultas de «^1» pasará a Olvidar.^L^L
+Atención:  si no resuelve esta situación enseguida,
+LisaTerminal puede borrar las líneas ocultas.
+; Heap can no longer be expanded, most likely out of disk space.
+; ^1 -- document name.
+; ^2 -- phrase (from Messages menu) for the disk holding the heap dataseg.
+
+; ALCopyStop=27;
+27 stop alert
+LisaTerminal no tiene espacio suficiente en ^1 para copiar toda
+la selección.  El contenido del Portapapeles no ha cambiado.^L^L
+Para dejar más espacio en el disco, tire algunos documentos viejos
+o lleve algunos documentos a otro disco.  Consulte el
+manual del Lisa Office System, Apéndice A, Mensajes de error del Office System,
+en «Espacio insuficiente en el disco».
+; Heap full or eCode <> 0 from PutCSScrap during copy.  The scrap
+; remains unchanged.
+; ^1 -- phrase (from Messages menu) for the disk holding the heap dataseg.
+
+; ALHeapDead=28;
+28 stop alert
+LisaTerminal se ha quedado sin espacio en ^2.^L^L
+Para dejar más espacio en el disco, tire algunos documentos viejos
+o lleve algunos documentos a otro disco.  Consulte el
+manual del Lisa Office System, Apéndice A, Mensajes de error del Office System,
+en «Espacio insuficiente en el disco».
+; Heap full and no caches discarded.
+; ^2 -- phrase (from Messages menu) for the disk holding the heap dataseg.
+
+; ALForceXOn=29;
+29 note alert
+LisaTerminal tiene dificultades para recibir información del Serie ^1,
+pero la comunicación con el ordenador remoto continuará.  El
+problema puede deberse a ruido en la línea o a un ajuste incorrecto
+de Compatibilidad con el ordenador en «^2».  Si este mensaje se repite, pruebe
+a poner el Control de flujo en Ninguno.
+; XOff received without corresponding XOn, and forced UART driver
+; out of the "Waiting for XOn" state.  Information IS sent properly.
+; eCode = 647 on write.
+; ^1 -- "A" or "B."
+; ^2 -- document name.
+
+; ALNoCache=30;
+30 note alert
+LisaTerminal no tiene espacio suficiente en ^1 para leer las líneas
+ocultas del documento.^L^L
+Para dejar más espacio en el disco, tire algunos documentos viejos
+o lleve algunos documentos a otro disco.  Consulte el
+manual del Lisa Office System, Apéndice A, Mensajes de error del Office System,
+en «Espacio insuficiente en el disco».
+; Heap full during document read.  Lines Off Top are left empyt.
+; ^1 -- phrase (from Messages menu) for the disk holding the heap dataseg.
+
+; ALNoBody=31;
+31 note alert
+LisaTerminal no tiene espacio suficiente en ^1 para leer la zona de
+pantalla del terminal del documento.^L^L
+Para dejar más espacio en el disco, tire algunos documentos viejos
+o lleve algunos documentos a otro disco.  Consulte el
+manual del Lisa Office System, Apéndice A, Mensajes de error del Office System,
+en «Espacio insuficiente en el disco».
+; Heap full during document read.  Lines Off Top are left empty.
+; ^1 -- phrase (from Messages menu) for the disk holding the heap dataseg.
+
+; ALTalking=32;
+32 ask alert
+El módem conectado a «^1» ya se está comunicando con un ordenador
+remoto.  Haga clic en Continuar para seguir con esta comunicación o en
+Colgar para colgar el módem.^?Colgar^!Continuar
+; New document already has its modem on-line.
+; ^1 -- document name.
+
+; ALSetDial=33;
+33 note alert
+Debe elegir Escribir el número de teléfono en el menú Teléfono para que «^1»
+marque al abrirse.
+; Set Dial:As The Document is Opened without setting a phone number
+; first.
+; ^1 -- document name.
+
+; ALDialed=34;
+34 note alert
+LisaTerminal ha marcado el ^2 para «^1».
+; Dialed the modem.
+; ^1 -- document name.
+; ^2 -- phone number dialed.
+
+; ALHungUp=35;
+35 note alert
+LisaTerminal ha colgado «^1».
+; Hung up the modem.
+; ^1 -- document name.
+
+; ALWasTalking=36;
+36 note alert
+El módem conectado a «^1» ya se estaba comunicando con un ordenador
+remoto.  Se ha colgado el módem y se ha marcado el número de teléfono
+que muestra el menú Teléfono.
+; New document's modem was already on-line to a host computer.  Because
+; Auto-Dialing was on, it was hung up and Auto-Dialed.
+; ^1 -- document name.
+
+; ALIsTalking=37;
+37 note alert
+El módem conectado a «^1» ya se estaba comunicando con un ordenador
+remoto.  LisaTerminal deja que continúe la comunicación con
+ese ordenador.  Para terminarla, elija Colgar en el menú Teléfono.
+; New document's modem was already on-line to a host computer.  Because
+; Auto-Dialing was off, it was left on-line to that host.
+; ^1 -- document name.
+
+; ALStopCache=38;
+38 note alert
+LisaTerminal se ha quedado sin espacio en ^2 y ha cambiado la
+característica de comodidad Líneas ocultas de «^1» a Olvidar.^L^L
+Debería elegir Borrar líneas ocultas en el menú Edición o dejar más espacio
+en el disco.
+; Heap full because of too many lines-off-top.  LT turned off remembering
+; to keep the heap from getting any fuller.
+; Also happens when the heap already full and the user clicks Remember.
+; ^1 -- document name.
+; ^2 -- phrase (from Messages menu) for the disk holding the heap dataseg.
+
+; ALEmptyScrap=39;
+39 draw alert
+LisaTerminal no puede mostrar el Portapapeles.
+; This message is in the clipboard window if LisaTerminal needed
+; to throw away its copy of the contents because the heap is full.
+
+; ALActivateMe=40;
+40 draw alert
+Para ver este documento, actívelo haciendo clic una vez dentro de la
+ventana.
+; This message is in the window after the document has been opened,
+; but has not been activated yet.
+
+; ALKilledCache=41;
+41 note alert
+LisaTerminal se ha quedado sin espacio en ^2.  LisaTerminal ha borrado
+las líneas ocultas de «^1» y ha cambiado su característica de comodidad
+Líneas ocultas a Olvidar.  Las líneas ocultas no se pueden recuperar
+ni volver a mostrar.
+; Heap full because of too many lines-off-top.  LT killed the Lines Off
+; Top and turned off remembering to keep the heap from getting any
+; fuller.
+; ^1 -- document name.
+; ^2 -- phrase (from Messages menu) for the disk holking the heap dataseg.
+
+; ALDefaultCharSet=42;
+42
+USAscii
+; This entry will be used for defining the default character set for
+; the international Lisa Terminal.  Possible values are:
+; UKCharSet
+; USAscii
+; E47SwedishFinnish
+; D47SwedishFinnish
+; Norwegian
+; Danish
+; German
+; French
+; FrenchCanadian
+; Spanish
+; Yugoslavian
+; Italian
+
+; AlRevertNew=43
+43 caution cancel alert
+¿Seguro que quiere que «^1» vuelva a ser una hoja en blanco?^L^L
+Para dejar el documento como está, haga clic en Cancelar.^L^L
+Una vez que haga clic en Aceptar, no podrá cambiar de opinión, ni siquiera con Deshacer.
+;;;;;;;;;;
+;When the user does a "Revert to Previous Version", this message makes the user
+;aware that the previous version was an empty document.  The user is given a
+;chance to to keep the current version or go back to the empty document.
+;
+; ^1 = document name
+;
+
+;AlRevertOld=44
+44 caution cancel alert
+¿Seguro que quiere que «^1» vuelva a la versión guardada ^2?^L^L
+Para dejar el documento como está, haga clic en Cancelar.^L^L
+Una vez que haga clic en Aceptar, no podrá cambiar de opinión, ni siquiera con Deshacer.
+;;;;;;;;;;
+;When the user does a "Revert to Previous Version", this message gives the
+;time when the previous version was saved so that the user will be aware
+;of its age.  The user is given a chance to keep the current version or
+;go back to the previous version.
+;
+; ^1 = document name
+; ^2 = the time the document was last saved
+;
+;;;;;;;;;;
+
+;AlCacheMuchTooBig=45
+45 note alert
+El número de líneas ocultas de «^1»
+ha llegado al límite.  Debería quitar las líneas
+eligiendo Borrar líneas ocultas en el menú Edición.  Si no
+lo hace, no podrá guardar más líneas.
+;Lines Off Top have
+;reached 32,767.
+
+;AlCantRemember=46
+46 stop alert
+No puede activar Recordar porque el número de líneas recordadas ya
+ha llegado al límite.
+;Lines Off Top have already reached 32767
+
+;AlSave=47
+47 wait alert
+LisaTerminal está guardando la última versión de «^1».
+
+;AlBadPass=48
+48 stop alert
+LisaTerminal no puede abrir el documento porque la contraseña es incorrecta.
+
+; AlGoAway=200;
+200
+Ocultar
+; This defines the 'Go Away' button on the tab and column rulers.
+
+; AlSetTab=201;
+201
+Poner tab.
+; This defines the 'Set Tab' button on the tab ruler.
+
+; AlClrTab=202;
+202
+Quitar tab.
+; This defines the 'Clear Tab' button on the tab ruler.
+
+; AlSetColumn=203;
+203
+Poner col.
+; This defines the 'Set Column' button on the column ruler.
+
+; AlClrColumn=204;
+204
+Quitar col.
+; This defines the 'Clear Column' button on the column ruler.
+
+;leading text of "12 minutes ago": singular/plural
+901
+hace/hace
+
+902
+segundo/segundos
+
+903
+minuto/minutos
+
+904
+hora/horas
+
+905
+día/días
+
+906
+semana/semanas
+
+907
+año/años
+
+;trailing text of "12 minutes ago": singular/plural
+908
+/
+
+;entire text if an error encountered
+909
+hace un tiempo
+
+0
+2
+Archivo/Imprimir
+Apartar todo
+Apartar
+-
+Guardar y retirar
+Guardar y seguir
+Volver a la versión anterior
+-
+Imprimir tal cual
+Formato para la impresora...
+Imprimir...
+Controlar la impresora...
+
+3
+Edición
+Deshacer el último cambio
+-
+Cortar
+Copiar texto
+Copiar columnas
+Pegar
+-
+Borrar líneas ocultas
+-
+Seleccionar todo el documento
+
+4
+Ajustes
+Compatibilidad con el ordenador...
+Comodidad...
+Funciones a medida...
+Juegos de caracteres...
+-
+Cambiar el mensaje de respuesta...
+
+5
+Regla
+Ver la regla de tabuladores
+Ver la regla de columnas
+Ocultar las reglas
+-
+Tabulador cada 8
+Quitar todos los tabuladores
+-
+Quitar todas las columnas
+
+6
+Teléfono
+Marcar
+Escribir el número de teléfono...
+-
+Colgar
+
+7
+Messages
+¿Número de teléfono?
+¿Mensaje de respuesta?
+el disco de arranque
+el disco que contiene la herramienta LisaTerminal
+
+8
+Archivo/Imprimir
+Apartar todo
+Apartar
+
+0
+

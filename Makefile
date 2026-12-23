@@ -30,16 +30,20 @@
 #   all_languages  all for every folder of messages/: out/disks/NAME/
 #
 # The applications with diskettes of their own (LisaWrite, LisaGraph,
-# LisaCalc, LisaDraw, LisaList, LisaProject, LisaTerminal), in English:
+# LisaCalc, LisaDraw, LisaList, LisaProject, LisaTerminal):
 #   appsource adds their sources, and the 7 files they need that the source
 #             lacks from Alex's base disk, to a copy of the build disk
 #   apps      compiles, links and packs them, makes their phrase files, and
 #             builds InstallTool
+#   apptext   puts their message files of messages/us (or MESSAGES) on a copy
+#             of that disk and makes their phrase files again
 #   appdisks  a diskette for each, initialized by the Office System and the
-#             tool installed on it with InstallTool: out/disks/apps/NAME.dc42
+#             tool installed on it with InstallTool: out/disks/us/apps/NAME.dc42
 #   apptest   installs the seven from their diskettes on the Office System of
 #             the test step, as a user does:
-#             out/disks/apps/installed-10MB.image and installed-5MB.image
+#             out/disks/us/apps/installed-10MB.image and installed-5MB.image
+#   apptest_es  the same with messages/es: out/disks/es/apps/
+#   apptest_languages  apptest for every folder of messages/
 #
 # Other targets:
 #   help      lists the targets
@@ -53,10 +57,11 @@
 # nothing behind that looks finished.
 #
 # MESSAGES=NAME takes the message files (alerts, menus, button labels) from
-# messages/NAME instead of messages/us, Apple's own. The text, disks and
-# test steps of each have their own files (out/checkpoints/text-NAME.image,
-# out/disks/NAME/), so the languages don't replace each other: the _es
-# targets are make MESSAGES=es.
+# messages/NAME instead of messages/us, Apple's own; a file messages/NAME
+# lacks comes from messages/us. The text, disks and test steps of each, and
+# the applications' from apptext on, have their own files
+# (out/checkpoints/text-NAME.image, out/disks/NAME/), so the languages don't
+# replace each other: the _es targets are make MESSAGES=es.
 
 # Works with GNU make 3.81, the one macOS has: a recipe that needs one shell
 # for several commands (a cd) joins them with ; and \, and -e and pipefail
@@ -111,8 +116,15 @@ BUILD_BLOCKS := 65488
 # (scripts/host/stagetext.py turns them into the Lisa's characters)
 MESSAGES ?= us
 MSG := $(R)/messages/$(MESSAGES)
-MSG_FILES := $(shell find $(MSG) -type f 2>/dev/null)
+# A file that messages/$(MESSAGES) doesn't have comes from messages/us. The
+# files of the applications with diskettes of their own are for the apptext
+# step, the others for the text step
+MSG_ALL := $(shell find $(MSG) $(R)/messages/us -type f 2>/dev/null)
+APP_MSG_FILES := $(foreach d,APLW APBG APLC APLD APLL APLP APLT,\
+  $(filter $(MSG)/APPS/$(d)/% $(R)/messages/us/APPS/$(d)/%,$(MSG_ALL)))
+MSG_FILES := $(filter-out $(APP_MSG_FILES),$(MSG_ALL))
 TEXT_EXEC := $(X)/text/LOS-TEXT.TEXT
+APPTEXT_EXEC := $(X)/apptext/LOS-APPTEXT.TEXT
 
 SRC   := $(OUT)/source/.patched
 IZLISA_PIN := $(IZLISA)/.git/pinned-$(IZLISA_COMMIT)
@@ -138,11 +150,13 @@ APPDISK_EXEC := $(wildcard $(X)/appdisks/*.TEXT)
 # the app diskettes, by tool number and name
 APP_DISKS := 1:LisaWrite 2:LisaGraph 3:LisaCalc 4:LisaDraw 5:LisaList \
   8:LisaProject 10:LisaTerminal
-AD := $(D)/apps
-# the text, disks and test results of the messages used
+# the text, disks and test results of the messages used, and those of the
+# applications
 TEXT  := $(C)/text-$(MESSAGES).image
 DD    := $(D)/$(MESSAGES)
 DISKS := $(DD)/.made
+APPTEXT := $(C)/apptext-$(MESSAGES).image
+AD    := $(DD)/apps
 
 # script FILE: a scripts/izlisa/ emulator script as one -script argument
 script = "$$(tr '\n' ' ' < $(P)/$(1))"
@@ -151,22 +165,25 @@ RUN = $(EMU) -pram "" -ram 2048 -profile b.image -frames 14000
 CHECK = python3 $(T)/checkimage.py
 
 .PHONY: all test fetch disks text pack build setup workshop clean distclean help \
-  apps appsource appdisks apptest \
-  all_es test_es disks_es text_es all_languages
+  apps appsource apptext appdisks apptest \
+  all_es test_es disks_es text_es apptest_es appdisks_es apptext_es \
+  all_languages apptest_languages
 # the step names fetch first (in order, as .NOTPARALLEL), so a missing input
 # stops make before any step runs
 all test: fetch $(DD)/installed-5MB.image $(DD)/installed-10MB.image
 disks: fetch $(DISKS)
 text: fetch $(TEXT)
 # all_es is all with MESSAGES=es, and so on
-all_es test_es disks_es text_es:
+all_es test_es disks_es text_es apptest_es appdisks_es apptext_es:
 	$(MAKE) --no-print-directory MESSAGES=es $(@:_es=)
-all_languages:
+# all_languages is all for each folder of messages/, apptest_languages apptest
+all_languages apptest_languages:
 	for l in $(notdir $(wildcard $(R)/messages/*)); do \
-	  $(MAKE) --no-print-directory MESSAGES=$$l all; \
+	  $(MAKE) --no-print-directory MESSAGES=$$l $(@:_languages=); \
 	done
 apptest: fetch $(AD)/installed-5MB.image $(AD)/installed-10MB.image
 appdisks: fetch $(AD)/.made
+apptext: fetch $(APPTEXT)
 apps: fetch $(C)/apps.image
 appsource: fetch $(C)/appsource.image
 pack: fetch $(C)/pack.image
@@ -307,13 +324,32 @@ $(C)/apps.image: $(C)/appsource.image $(P)/apps.script | $(EMU) $(W)
 	$(CHECK) b.image --new $(C)/appsource.image 20 $(APP_OUTPUTS); \
 	mv b.image $(C)/apps.image
 
+# the message files of the applications of messages/$(MESSAGES) written by the
+# host as MSG/..., and LOS/APPTEXT run: it copies them over the sources and
+# makes the phrase files again. A change of their text reruns only this step
+# and those after
+$(APPTEXT): $(C)/apps.image $(APP_MSG_FILES) $(APPTEXT_EXEC) \
+  $(P)/apptext.script $(T)/stagetext.py $(T)/checktext.py $(T)/sourcelist.py \
+  $(T)/mkbuilddisk.py $(T)/checkdisk.py $(VOLTOOLS) | $(EMU) $(W)
+	[ -d $(MSG) ] || { echo "no message folder $(MSG)"; exit 1; }
+	python3 $(T)/stagetext.py $(MSG) $(R)/messages/us $(APPTEXT_EXEC) \
+	  $(OUT)/apptext
+	python3 $(T)/mkbuilddisk.py $< $(OUT)/apptext $(W)/b.image
+	python3 $(T)/checkdisk.py $< $(W)/b.image $(OUT)/apptext
+	cd $(W); \
+	cp b.image before-text.image; \
+	$(RUN) -script $(call script,apptext.script) -png apptext.png | tail -1; \
+	python3 $(T)/checktext.py before-text.image b.image $(APPTEXT_EXEC); \
+	rm before-text.image; \
+	mv b.image $@
+
 # a diskette for each application, its tool installed on it with InstallTool:
-# out/disks/apps/NAME.dc42. InstallTool needs the catalog of the Office
-# System on the diskette, so the Office System installed by the test step
-# initializes them first, as it does a blank diskette, naming them AOS 3.0 as
-# Apple's. The host writes the exec files that fill them on a copy of the
-# apps disk
-$(AD)/.made: $(C)/apps.image $(D)/us/installed-10MB.image $(APPDISK_EXEC) \
+# out/disks/NAME/apps/TOOL.dc42. InstallTool needs the catalog of the Office
+# System on the diskette, so the Office System installed by the test step,
+# in the same language, initializes them first, as it does a blank diskette,
+# naming them AOS 3.0 as Apple's. The host writes the exec files that fill
+# them on a copy of the apptext disk
+$(AD)/.made: $(APPTEXT) $(DD)/installed-10MB.image $(APPDISK_EXEC) \
   $(P)/appblanks.script $(P)/appdisks.script \
   $(T)/blankdc42.py $(T)/mkbuilddisk.py $(T)/checkdisk.py $(VOLTOOLS) \
   | $(EMU) $(W)
@@ -322,7 +358,7 @@ $(AD)/.made: $(C)/apps.image $(D)/us/installed-10MB.image $(APPDISK_EXEC) \
 	python3 $(T)/checkdisk.py $< $(W)/b.image $(X)/appdisks
 	cd $(W); \
 	for p in $(APP_DISKS); do python3 $(T)/blankdc42.py app$${p%%:*}.dc42; done; \
-	cp $(D)/us/installed-10MB.image office.image; \
+	cp $(DD)/installed-10MB.image office.image; \
 	$(EMU) -pram "" -profile office.image -frames 1 \
 	  -script $(call script,appblanks.script) | tail -1; \
 	rm -f office.image; \
@@ -336,18 +372,19 @@ $(AD)/.made: $(C)/apps.image $(D)/us/installed-10MB.image $(APPDISK_EXEC) \
 	touch $@
 
 # the seven tools installed from their diskettes on a copy of the Office
-# System the test step installed, as a user does: each diskette's window
+# System the test step installed, in the same language, as a user does:
+# each diskette's window
 # opened, its stationery pad and its tool dragged to the Disk, the diskette
 # ejected; then the Disk opened and the Lisa switched off
-$(AD)/installed-%MB.image: $(AD)/.made $(D)/us/installed-%MB.image \
+$(AD)/installed-%MB.image: $(AD)/.made $(DD)/installed-%MB.image \
   $(P)/apptest.script | $(EMU) $(W)
 	cd $(W); \
 	for p in $(APP_DISKS); do cp $(AD)/$${p#*:}.dc42 $${p#*:}.dc42; done; \
-	cp $(D)/us/installed-$*MB.image installed.image; \
+	cp $(DD)/installed-$*MB.image installed.image; \
 	$(EMU) -pram "" -profile installed.image -frames 1 \
 	  -script $(call script,apptest.script) -png apptest-off.png | tail -1; \
 	for p in $(APP_DISKS); do rm -f $${p#*:}.dc42; done; \
-	$(CHECK) installed.image --new $(D)/us/installed-$*MB.image 14 \
+	$(CHECK) installed.image --new $(DD)/installed-$*MB.image 14 \
 	  '{T1}OBJ' '{T2}OBJ' '{T3}OBJ' '{T4}OBJ' '{T5}OBJ' '{T8}OBJ' '{T10}OBJ'; \
 	mv installed.image $@
 
@@ -368,7 +405,7 @@ $(TEXT): $(C)/pack.image $(MSG_FILES) $(TEXT_EXEC) $(P)/text.script \
   $(T)/checkdisk.py \
   $(VOLTOOLS) | $(EMU) $(W)
 	[ -d $(MSG) ] || { echo "no message folder $(MSG)"; exit 1; }
-	python3 $(T)/stagetext.py $(MSG) $(TEXT_EXEC) $(OUT)/text
+	python3 $(T)/stagetext.py $(MSG) $(R)/messages/us $(TEXT_EXEC) $(OUT)/text
 	python3 $(T)/mkbuilddisk.py $< $(OUT)/text $(W)/b.image
 	python3 $(T)/checkdisk.py $< $(W)/b.image $(OUT)/text
 	cd $(W); \

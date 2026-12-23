@@ -2,10 +2,11 @@
 
     python3 checktext.py BASE.image OUT.image EXEC_FILE
 
-LOS/TEXT (EXEC_FILE) must have copied each MSG/NAME over NAME, and deleted
-and made again each file it deletes: those must be on OUT.image under a new
-file number. Their contents may well be the same as before, when the text
-is."""
+The exec file (LOS/TEXT or LOS/APPTEXT) must have copied each MSG/NAME over
+NAME, and deleted and made again each file it deletes: those must be on
+OUT.image with a new file number or a new creation time (the OS gives a new
+file the lowest free number, which can be the one of the file deleted).
+Their contents may well be the same as before, when the text is."""
 import re
 import sys
 
@@ -18,15 +19,18 @@ def files(path):
     for _, rec in v.leaf_records():
         r = parse_record(rec)
         if r["etype"] == FILEENTRY:
-            out[r["name"].upper()] = (r["sfile"], v)
+            out[r["name"].upper()] = (r["sfile"], v, r["dtc"])
     return out
 
 
 def main(base, out, exec_file):
     with open(exec_file, "rb") as f:
         text = f.read().decode("ascii")
-    copied = re.findall(r"C\{opy\}MSG/([^\r{]+)", text)
-    remade = re.findall(r"D\{elete\}([^\r{]+)", text)
+    # in an exec file ~{ and ~} are braces of a name, { and } a comment
+    name = r"((?:~[{}]|[^\r{])+)"
+    copied = re.findall(r"C\{opy\}MSG/" + name, text)
+    remade = [n.replace("~{", "{").replace("~}", "}")
+              for n in re.findall(r"D\{elete\}" + name, text)]
     a, b = files(base), files(out)
     errors = []
     for name in copied:
@@ -39,7 +43,7 @@ def main(base, out, exec_file):
         n = name.upper()
         if n not in b:
             errors.append(f"{name} was not made")
-        elif n in a and a[n][0] == b[n][0]:
+        elif n in a and (a[n][0], a[n][2]) == (b[n][0], b[n][2]):
             errors.append(f"{name} was not made again")
     for e in errors:
         print("ERROR:", e)
