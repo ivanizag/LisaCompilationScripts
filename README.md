@@ -7,12 +7,18 @@ Thanks to alexthecat123 for his research on how to build the Lisa source and for
 
 This repo follows alexthecat123's method using the [izlisa](https://github.com/ivanizag/izlisa) emulator in headless mode.
 
+![The Spanish build with the seven applications on a ProFile, and the Clock showing 23/12/2026](doc/es-ai-patched.png)
+
+The Spanish version (`make PATCHES=yes MESSAGES=es-ai all apptest`), with the seven applications installed on a ProFile and the Clock in 2026.
+
 ## Use
 
 First download `lisa-source.zip` from
 https://info.computerhistory.org/apple-lisa-code  and accept the licence. That's the only step that has to be done manually.
 
-Then run `make`. The result will be the five Lisa Office System install diskettes in `out/disks/us/LOS1-5.dc42`, and test installs on blank 10 MB and 5 MB ProFile images in `out/disks/us/installed-10MB.image` and `installed-5MB.image`.
+Then run `make`. The result will be the five Lisa Office System install diskettes in `out/disks/us/LOS1-us.dc42` to `LOS5-us.dc42`, and a test install on a blank 5 MB ProFile image in `out/disks/us/installed-us-5MB.image`. `make PROFILE_MB=10` makes it on a 10 MB ProFile instead, `installed-us-10MB.image`. The names of the diskettes and installs carry the language (`MESSAGES`) and, for a build with patches, `-patched`: `LOS1-es-ai-patched.dc42`, `installed-es-ai-patched-5MB.image`.
+
+`make -j` runs the steps that don't need each other at the same time, each emulator in a folder of its own under `out/work`: the languages, the applications while the Office System is packed, and the builds with and without patches. `make -j24 all_versions` builds everything: every language, with the applications, without and with patches.
 
 ## Build steps
 
@@ -34,16 +40,18 @@ The full build does all these steps:
 - `make text`: puts the message files of messages/us (or MESSAGES) on
             the disk and makes the phrase and button files from them: a
             change of text reruns only this step and those after
-- `make disks`: creates the diskette images with the build results: out/disks/us/LOS1-5.dc42,
+- `make disks`: creates the diskette images with the build results: out/disks/us/LOS1-us.dc42 to LOS5-us.dc42,
             with the parameter memory settings of scripts/host/mkpram.py
-- `make test`: install from the install diskettes on a blank 10 MB ProFile and tests that it
-            runs in the emulator, and the same on a 5 MB one: out/disks/us/installed-10MB.image
-            and installed-5MB.image
+- `make test`: install from the install diskettes on a blank 5 MB ProFile and tests that it
+            runs in the emulator: out/disks/us/installed-us-5MB.image
+            (installed-us-10MB.image with PROFILE_MB=10)
 
 The same in Spanish, with the message files of messages/es:
 - `make all_es`: runs `text_es`, `disks_es` and `test_es`, into `out/disks/es/`. The steps
             before `text` are shared with the English build, so only those three run.
 - `make all_languages`: runs `all` for every folder of messages/, into `out/disks/NAME/`.
+- `make all_versions`: runs `all_languages` and `apptest_languages`, without and with
+            `PATCHES=yes`.
 
 A language folder doesn't need every file: a message file it lacks is taken from
 messages/us.
@@ -53,20 +61,20 @@ LisaList, LisaProject and LisaTerminal). They build on the build disk, and
 `make apptest` runs all their steps:
 - `make appsource`: adds their sources to a copy of the build disk, with the 7 files they
             need that the source lacks (LisaCalc's pictures and tables, LisaWrite's
-            search file) and Alex's script that assembles LisaTerminal, from his base disk
+            search file), from Apple's LisaCalc 3.0 and LisaWrite 3.1 diskettes
 - `make apps`: compiles, links and packs them, makes their phrase files, and builds
             InstallTool
 - `make apptext`: puts the applications' message files of messages/us (or MESSAGES)
             on a copy of that disk and makes their phrase files again
 - `make appdisks`: a diskette for each, initialized by the Office System and the tool
-            installed on it with InstallTool: out/disks/us/apps/NAME.dc42
+            installed on it with InstallTool: out/disks/us/apps/NAME-us.dc42
 - `make apptest`: installs the seven from their diskettes on the Office System of the
-            test step, as a user does: out/disks/us/apps/installed-10MB.image and
-            installed-5MB.image
+            test step, as a user does: out/disks/us/apps/installed-apps-us-5MB.image
+            (or PROFILE_MB)
 
 As with the Office System, `make apptest_es` makes them with messages/es, into
 `out/disks/es/apps/`, and `make apptest_languages` with every folder of messages/. Only
-`apptext` and the steps after it run for each language. A few files from Alex's base disk
+`apptext` and the steps after it run for each language. A few files from Apple's diskettes
 stay in English: LisaCalc's pictures (CIRCLEBOX, FINDBOX, FUNCHINTS, PRINTBOX, STATUSBOX)
 and its formula keywords (TABLES), and LisaWrite's SEARCH.LOTUS.
 
@@ -85,7 +93,8 @@ apptest`) changes the code, for text it doesn't translate otherwise:
   entry replacing the one with its number (`scripts/host/mergeextras.py`).
 
 Everything after the Workshop install goes to `out/patched/` (its checkpoints and its
-diskettes in `out/patched/disks/NAME/`), so the build without patches, in `out/`, is
+diskettes in `out/patched/disks/NAME/`, named with `-patched`), so the build without
+patches, in `out/`, is
 never changed by them. The patches now:
 - `installtool-pad-name.diff`: InstallTool asks for the name of the stationery pad, which
   the diskette scripts give from the Desktop Manager's entry 751

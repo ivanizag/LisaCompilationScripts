@@ -17,11 +17,12 @@
 #             the disk and makes the phrase and button files from them: a
 #             change of text reruns only this step and those after
 #   disks     creates the diskette images with the build results:
-#             out/disks/us/LOS1-5.dc42, with the parameter memory settings
-#             of scripts/host/mkpram.py
-#   test      install from the install diskettes on a blank 10 MB ProFile and
-#             tests that it runs in the emulator, and the same on a 5 MB one:
-#             out/disks/us/installed-10MB.image and installed-5MB.image
+#             out/disks/us/LOS1-us.dc42 to LOS5-us.dc42, with the parameter
+#             memory settings of scripts/host/mkpram.py
+#   test      install from the install diskettes on a blank 5 MB ProFile and
+#             tests that it runs in the emulator:
+#             out/disks/us/installed-us-5MB.image (PROFILE_MB=10 for a 10 MB
+#             one, installed-us-10MB.image)
 #             (default)
 #
 # The same in Spanish, with the message files of messages/es:
@@ -32,18 +33,23 @@
 # The applications with diskettes of their own (LisaWrite, LisaGraph,
 # LisaCalc, LisaDraw, LisaList, LisaProject, LisaTerminal):
 #   appsource adds their sources, and the 7 files they need that the source
-#             lacks from Alex's base disk, to a copy of the build disk
+#             lacks from Apple's LisaCalc and LisaWrite diskettes, to a copy
+#             of the build disk
 #   apps      compiles, links and packs them, makes their phrase files, and
 #             builds InstallTool
 #   apptext   puts their message files of messages/us (or MESSAGES) on a copy
 #             of that disk and makes their phrase files again
 #   appdisks  a diskette for each, initialized by the Office System and the
-#             tool installed on it with InstallTool: out/disks/us/apps/NAME.dc42
+#             tool installed on it with InstallTool:
+#             out/disks/us/apps/NAME-us.dc42
 #   apptest   installs the seven from their diskettes on the Office System of
 #             the test step, as a user does:
-#             out/disks/us/apps/installed-10MB.image and installed-5MB.image
+#             out/disks/us/apps/installed-apps-us-5MB.image (or PROFILE_MB)
 #   apptest_es  the same with messages/es: out/disks/es/apps/
 #   apptest_languages  apptest for every folder of messages/
+#
+#   all_versions  all_languages and apptest_languages, without and with
+#             PATCHES=yes
 #
 # Other targets:
 #   help      lists the targets
@@ -63,17 +69,26 @@
 # (out/checkpoints/text-NAME.image, out/disks/NAME/), so the languages don't
 # replace each other: the _es targets are make MESSAGES=es.
 #
+# make -j runs the steps that don't need each other at the same time, each
+# emulator in its own folder of out/work: the languages, the applications
+# while the Office System is packed, the builds with and without patches.
+# make -j24 all_versions builds everything, in about 17 minutes.
+#
+# PROFILE_MB=10 makes the test installs on a 10 MB ProFile instead of 5 MB.
+#
 # PATCHES=yes applies the patches of patches/source after Alex's and merges
 # the extra texts of patches/messages/NAME (or us) into the message files.
 # Everything after the Workshop install then goes to out/patched/
-# (out/patched/disks/NAME/), so the build without patches is never changed.
+# (out/patched/disks/NAME/, and -patched in the names of the diskettes and
+# installs, as in LOS1-es-ai-patched.dc42), so the build without patches is
+# never changed.
 
 # Works with GNU make 3.81, the one macOS has: a recipe that needs one shell
 # for several commands (a cd) joins them with ; and \, and -e and pipefail
-# come with SHELL
+# come with SHELL. Steps that don't need each other run at the same time
+# with make -j: each works in a folder of its own
 SHELL := /bin/bash -eo pipefail
 .DELETE_ON_ERROR:
-.NOTPARALLEL:
 .SUFFIXES:
 
 # The emulator and Alex's scripts, from GitHub at the commits used here
@@ -97,6 +112,8 @@ OUT  := $(R)/out
 EMU  := $(OUT)/bin/izlisa-headless
 UN7Z := $(OUT)/bin/un7z
 W    := $(OUT)/work
+# the boot ROM, fetched once by izlisa into out/work
+ROM  := $(W)/lisa_boot_rom_h.bin
 # PATCHES=yes applies the patches of patches/source to the source and merges
 # the extra texts of patches/messages into the message files: everything
 # after the Workshop install goes to out/patched/ in place of out/
@@ -127,6 +144,8 @@ BUILD_BLOCKS := 65488
 # and button labels, paths as in Lisa_Source, in UTF-8
 # (scripts/host/stagetext.py turns them into the Lisa's characters)
 MESSAGES ?= us
+# The size of the ProFile of the test installs, 5 or 10 MB
+PROFILE_MB ?= 5
 MSG := $(R)/messages/$(MESSAGES)
 # A file that messages/$(MESSAGES) doesn't have comes from messages/us. The
 # files of the applications with diskettes of their own are for the apptext
@@ -153,12 +172,14 @@ ALEX_FILES := $(shell find $(ALEX)/src -type f 2>/dev/null)
 EXEC_FILES := $(wildcard $(X)/*.TEXT)
 VOLTOOLS   := $(T)/lisavol.py $(T)/dc42vol.py $(T)/checkimage.py
 # The applications with diskettes of their own: the files they need that
-# the source doesn't have, from Alex's base disk, DISK:NAME:LISANAME, and
-# his script that assembles LisaTerminal, which his repository lacks
-ALEXBASE := $(W)/alexbase.image
-APP_COPIES := $(foreach f,APLC/CIRCLEBOX APLC/FINDBOX APLC/FUNCHINTS \
-  APLC/PRINTBOX APLC/STATUSBOX APLC/TABLES APLW/SEARCH.LOTUS \
-  ALEX/ASM/APLT.TEXT,$(ALEXBASE):$(f):$(f))
+# the source doesn't have, from Apple's LisaCalc 3.0 and LisaWrite 3.1
+# diskettes, DISK:NAME:LISANAME
+LC1 := $(O)/682-0088-A_LisaCalc_3.0.dc42
+LW1 := $(O)/682-0093-B_LisaWrite1_3.1.dc42
+APP_COPIES := $(LC1):{T3}CircleBox:APLC/CIRCLEBOX $(LC1):{T3}FindBox:APLC/FINDBOX \
+  $(LC1):{T3}funchints:APLC/FUNCHINTS $(LC1):{T3}PrintBox:APLC/PRINTBOX \
+  $(LC1):{T3}StatusBox:APLC/STATUSBOX $(LC1):{T3}tables:APLC/TABLES \
+  $(LW1):{T1}search.lotus:APLW/SEARCH.LOTUS
 APP_EXEC_FILES := $(wildcard $(X)/apps/*.TEXT)
 # what the apps step makes: the programs packed, InstallTool and the phrase files
 APP_OUTPUTS := APLW/LISAWRITE_PACKED.OBJ APBG/LISAGRAPH_PACKED.OBJ \
@@ -181,31 +202,50 @@ DD    := $(D)/$(MESSAGES)
 DISKS := $(DD)/.made
 APPTEXT := $(C)/apptext-$(MESSAGES).image
 AD    := $(DD)/apps
+# In the names of the diskettes and installs: the language, and -patched
+TAG   := $(MESSAGES)$(if $(PATCHED),-patched)
 
 # script FILE: a scripts/izlisa/ emulator script as one -script argument
 script = "$$(tr '\n' ' ' < $(P)/$(1))"
-# izlisa with the build disk b.image
-RUN = $(EMU) -pram "" -ram 2048 -profile b.image -frames 14000
+# izlisa, and izlisa with the build disk b.image
+LISA = $(EMU) -rom $(ROM)
+RUN = $(LISA) -pram "" -ram 2048 -profile b.image -frames 14000
+# the folder a step works in, named after what it makes, emptied first:
+# out/work/patched_checkpoints_build.image
+wd = $(W)/$(subst /,_,$(patsubst $(OUT)/%,%,$@))
+newwd = rm -rf $(wd); mkdir -p $(wd)
 CHECK = python3 $(T)/checkimage.py
+
+LANGUAGES := $(notdir $(wildcard $(R)/messages/*))
+LANG_ALL := $(addprefix all-,$(LANGUAGES))
+LANG_APPTEST := $(addprefix apptest-,$(LANGUAGES))
 
 .PHONY: all test fetch disks text pack build setup workshop clean distclean help \
   apps appsource apptext appdisks apptest \
   all_es test_es disks_es text_es apptest_es appdisks_es apptext_es \
-  all_languages apptest_languages
-# the step names fetch first (in order, as .NOTPARALLEL), so a missing input
-# stops make before any step runs
-all test: fetch $(DD)/installed-5MB.image $(DD)/installed-10MB.image
+  all_languages apptest_languages all_versions $(LANG_ALL) $(LANG_APPTEST)
+all test: fetch $(DD)/installed-$(TAG)-$(PROFILE_MB)MB.image
 disks: fetch $(DISKS)
 text: fetch $(TEXT)
 # all_es is all with MESSAGES=es, and so on
 all_es test_es disks_es text_es apptest_es appdisks_es apptext_es:
 	$(MAKE) --no-print-directory MESSAGES=es $(@:_es=)
-# all_languages is all for each folder of messages/, apptest_languages apptest
-all_languages apptest_languages:
-	for l in $(notdir $(wildcard $(R)/messages/*)); do \
-	  $(MAKE) --no-print-directory MESSAGES=$$l $(@:_languages=); \
-	done
-apptest: fetch $(AD)/installed-5MB.image $(AD)/installed-10MB.image
+# all_languages is all for each folder of messages/, apptest_languages apptest.
+# The steps they share are made first, then a make for each language, at the
+# same time with make -j
+all_languages: $(LANG_ALL)
+apptest_languages: $(LANG_APPTEST)
+$(LANG_ALL): fetch $(C)/pack.image
+	$(MAKE) --no-print-directory MESSAGES=$(@:all-%=%) all
+$(LANG_APPTEST): apptest-%: all-% $(C)/apps.image
+	$(MAKE) --no-print-directory MESSAGES=$* apptest
+# all_versions: all_languages and apptest_languages, without and with patches,
+# at the same time once the Workshop disk they share is made
+all_versions: fetch $(WORKSHOP) | $(ROM)
+	$(MAKE) --no-print-directory PATCHES= all_languages apptest_languages & a=$$!; \
+	$(MAKE) --no-print-directory PATCHES=yes all_languages apptest_languages & b=$$!; \
+	s=0; wait $$a || s=1; wait $$b || s=1; exit $$s
+apptest: fetch $(AD)/installed-apps-$(TAG)-$(PROFILE_MB)MB.image
 appdisks: fetch $(AD)/.made
 apptext: fetch $(APPTEXT)
 apps: fetch $(C)/apps.image
@@ -215,7 +255,7 @@ build: fetch $(C)/build.image
 setup: fetch $(C)/setup.image
 workshop: fetch $(WORKSHOP)
 fetch: $(R)/lisa-source.zip $(IZLISA_PIN) $(ALEX_PIN) $(EMU) \
-  $(WS1) $(WS2_6) $(WS7) $(WS9) $(OS1) $(OS4)
+  $(WS1) $(WS2_6) $(WS7) $(WS9) $(OS1) $(OS4) $(LC1) $(LW1)
 help:
 	@sed -n '1,/^$$/s/^# \{0,1\}//p' $(R)/Makefile
 clean:
@@ -225,6 +265,9 @@ distclean: clean
 
 $(sort $(W) $(C) $(OUT)/checkpoints $(DD) $(O)):
 	mkdir -p $@
+
+$(ROM): | $(EMU) $(W)
+	cd $(W) && $(EMU) -frames 1 > /dev/null
 
 # ---- inputs
 
@@ -293,12 +336,12 @@ $(SRC): $(R)/lisa-source.zip $(ALEX)/scripts/patch_files.py $(T)/toolnumbers.py 
 $(WS1P): $(WS1) $(T)/patchcdprofile.py $(T)/blankdc42.py $(VOLTOOLS) | $(W)
 	python3 $(T)/patchcdprofile.py $< $@
 
-$(WORKSHOP): $(WS1P) $(WS2_6) $(P)/workshop.script $(VOLTOOLS) | $(EMU) $(OUT)/checkpoints
-	cd $(W); \
+$(WORKSHOP): $(WS1P) $(WS2_6) $(P)/workshop.script $(VOLTOOLS) | $(ROM) $(OUT)/checkpoints
+	$(newwd); cd $(wd); \
 	cp $(WS1P) w1.dc42; \
 	n=2; for f in $(WS2_6); do cp $$f w$$n.dc42; n=$$((n+1)); done; \
 	head -c $$(($(BUILD_BLOCKS)*532)) /dev/zero > b.image; \
-	$(EMU) -pram "" -profile b.image -frames 3000 \
+	$(LISA) -pram "" -profile b.image -frames 3000 \
 	  -script $(call script,workshop.script) \
 	  w1.dc42 w2.dc42 w3.dc42 w4.dc42 w5.dc42 w6.dc42 w1.dc42 | tail -1; \
 	rm -f w?.dc42; \
@@ -315,23 +358,17 @@ $(C)/setup.image: $(WORKSHOP) $(SRC) $(ALEX_FILES) $(EXEC_FILES) \
 	python3 $(T)/checkdisk.py $< $@.tmp $(V)/stage $(COPIES)
 	mv $@.tmp $@
 
-$(C)/build.image: $(C)/setup.image $(P)/build.script | $(EMU) $(W)
-	cd $(W); \
+$(C)/build.image: $(C)/setup.image $(P)/build.script | $(ROM)
+	$(newwd); cd $(wd); \
 	cp $(C)/setup.image b.image; \
 	$(RUN) -script $(call script,build.script) -png build.png | tail -1; \
 	$(CHECK) b.image --new $(C)/setup.image 400 LCORBGLIB.OBJ; \
 	mv b.image $(C)/build.image
 
-# Alex's base disk, for the few files of the applications the source lacks
-$(ALEXBASE): $(ALEX_PIN) | $(W)
-	unzip -p "$(ALEX)/LOS Compilation Base.image.zip" \
-	  "LOS Compilation Base.image" > $@.part
-	mv $@.part $@
-
-# the sources of the applications and InstallTool, their files from Alex's
-# disk and our exec files, written by the host on a copy of the build disk,
+# the sources of the applications and InstallTool, their files from Apple's
+# diskettes and our exec files, written by the host on a copy of the build disk,
 # with LOS/FREE, which deletes the OS sources and objects to make room
-$(C)/appsource.image: $(C)/build.image $(SRC) $(APP_EXEC_FILES) $(ALEXBASE) \
+$(C)/appsource.image: $(C)/build.image $(SRC) $(APP_EXEC_FILES) $(LC1) $(LW1) \
   $(T)/stageapps.py $(T)/mkdelete.py $(T)/sourcelist.py $(T)/mkbuilddisk.py \
   $(T)/checkdisk.py $(VOLTOOLS)
 	python3 $(T)/stageapps.py $(V)/appstage $(V)/source/Lisa_Source \
@@ -343,8 +380,8 @@ $(C)/appsource.image: $(C)/build.image $(SRC) $(APP_EXEC_FILES) $(ALEXBASE) \
 	mv $@.tmp $@
 
 # the applications compiled and linked, InstallTool and their phrase files
-$(C)/apps.image: $(C)/appsource.image $(P)/apps.script | $(EMU) $(W)
-	cd $(W); \
+$(C)/apps.image: $(C)/appsource.image $(P)/apps.script | $(ROM)
+	$(newwd); cd $(wd); \
 	cp $(C)/appsource.image b.image; \
 	$(RUN) -script $(call script,apps.script) -png apps.png | tail -1; \
 	$(CHECK) b.image --new $(C)/appsource.image 20 $(APP_OUTPUTS); \
@@ -373,13 +410,14 @@ endif
 # and those after
 $(APPTEXT): $(C)/apps.image $(APP_MSG_FILES) $(MERGED_MADE) $(APPTEXT_EXEC) \
   $(P)/apptext.script $(T)/stagetext.py $(T)/checktext.py $(T)/sourcelist.py \
-  $(T)/mkbuilddisk.py $(T)/checkdisk.py $(VOLTOOLS) | $(EMU) $(W)
+  $(T)/mkbuilddisk.py $(T)/checkdisk.py $(VOLTOOLS) | $(ROM)
 	[ -d $(MSG) ] || { echo "no message folder $(MSG)"; exit 1; }
 	python3 $(T)/stagetext.py $(STAGE_MSG) $(R)/messages/us $(APPTEXT_EXEC) \
-	  $(V)/apptext
-	python3 $(T)/mkbuilddisk.py $< $(V)/apptext $(W)/b.image
-	python3 $(T)/checkdisk.py $< $(W)/b.image $(V)/apptext
-	cd $(W); \
+	  $(V)/apptext-$(MESSAGES)
+	$(newwd)
+	python3 $(T)/mkbuilddisk.py $< $(V)/apptext-$(MESSAGES) $(wd)/b.image
+	python3 $(T)/checkdisk.py $< $(wd)/b.image $(V)/apptext-$(MESSAGES)
+	cd $(wd); \
 	cp b.image before-text.image; \
 	$(RUN) -script $(call script,apptext.script) -png apptext.png | tail -1; \
 	python3 $(T)/checktext.py before-text.image b.image $(APPTEXT_EXEC); \
@@ -392,17 +430,18 @@ $(APPTEXT): $(C)/apps.image $(APP_MSG_FILES) $(MERGED_MADE) $(APPTEXT_EXEC) \
 # in the same language, initializes them first, as it does a blank diskette,
 # naming them AOS 3.0 as Apple's. The host writes the exec files that fill
 # them on a copy of the apptext disk
-$(AD)/.made: $(APPTEXT) $(DD)/installed-10MB.image $(APPDISK_EXEC) $(APPDISK_MADE) \
+$(AD)/.made: $(APPTEXT) $(DD)/installed-$(TAG)-$(PROFILE_MB)MB.image $(APPDISK_EXEC) $(APPDISK_MADE) \
   $(P)/appblanks.script $(P)/appdisks.script \
   $(T)/blankdc42.py $(T)/mkbuilddisk.py $(T)/checkdisk.py $(VOLTOOLS) \
-  | $(EMU) $(W)
+  | $(ROM)
 	mkdir -p $(AD)
-	python3 $(T)/mkbuilddisk.py $< $(APPDISK_DIR) $(W)/b.image
-	python3 $(T)/checkdisk.py $< $(W)/b.image $(APPDISK_DIR)
-	cd $(W); \
+	$(newwd)
+	python3 $(T)/mkbuilddisk.py $< $(APPDISK_DIR) $(wd)/b.image
+	python3 $(T)/checkdisk.py $< $(wd)/b.image $(APPDISK_DIR)
+	cd $(wd); \
 	for p in $(APP_DISKS); do python3 $(T)/blankdc42.py app$${p%%:*}.dc42; done; \
-	cp $(DD)/installed-10MB.image office.image; \
-	$(EMU) -pram "" -profile office.image -frames 1 \
+	cp $(DD)/installed-$(TAG)-$(PROFILE_MB)MB.image office.image; \
+	$(LISA) -pram "" -profile office.image -frames 1 \
 	  -script $(call script,appblanks.script) | tail -1; \
 	rm -f office.image; \
 	for p in $(APP_DISKS); do $(CHECK) app$${p%%:*}.dc42 "{!CATALOG}"; done; \
@@ -410,7 +449,7 @@ $(AD)/.made: $(APPTEXT) $(DD)/installed-10MB.image $(APPDISK_EXEC) $(APPDISK_MAD
 	$(RUN) -script $(call script,appdisks.script) -png appdisks.png | tail -1; \
 	for p in $(APP_DISKS); do n=$${p%%:*}; \
 	  $(CHECK) app$$n.dc42 "{T$$n}OBJ" "{!CATALOG}"; done; \
-	for p in $(APP_DISKS); do mv app$${p%%:*}.dc42 $(AD)/$${p#*:}.dc42; done; \
+	for p in $(APP_DISKS); do mv app$${p%%:*}.dc42 $(AD)/$${p#*:}-$(TAG).dc42; done; \
 	rm -f blank1.dc42 b.image; \
 	touch $@
 
@@ -419,21 +458,21 @@ $(AD)/.made: $(APPTEXT) $(DD)/installed-10MB.image $(APPDISK_EXEC) $(APPDISK_MAD
 # each diskette's window
 # opened, its stationery pad and its tool dragged to the Disk, the diskette
 # ejected; then the Disk opened and the Lisa switched off
-$(AD)/installed-%MB.image: $(AD)/.made $(DD)/installed-%MB.image \
-  $(P)/apptest.script | $(EMU) $(W)
-	cd $(W); \
-	for p in $(APP_DISKS); do cp $(AD)/$${p#*:}.dc42 $${p#*:}.dc42; done; \
-	cp $(DD)/installed-$*MB.image installed.image; \
-	$(EMU) -pram "" -profile installed.image -frames 1 \
+$(AD)/installed-apps-$(TAG)-%MB.image: $(AD)/.made $(DD)/installed-$(TAG)-%MB.image \
+  $(P)/apptest.script | $(ROM)
+	$(newwd); cd $(wd); \
+	for p in $(APP_DISKS); do cp $(AD)/$${p#*:}-$(TAG).dc42 $${p#*:}.dc42; done; \
+	cp $(DD)/installed-$(TAG)-$*MB.image installed.image; \
+	$(LISA) -pram "" -profile installed.image -frames 1 \
 	  -script $(call script,apptest.script) -png apptest-off.png | tail -1; \
 	for p in $(APP_DISKS); do rm -f $${p#*:}.dc42; done; \
-	$(CHECK) installed.image --new $(DD)/installed-$*MB.image 14 \
+	$(CHECK) installed.image --new $(DD)/installed-$(TAG)-$*MB.image 14 \
 	  '{T1}OBJ' '{T2}OBJ' '{T3}OBJ' '{T4}OBJ' '{T5}OBJ' '{T8}OBJ' '{T10}OBJ'; \
 	mv installed.image $@
 
 # PACKSEG packs the code of the programs and libraries, as ALEX/PACK/OFFICE
-$(C)/pack.image: $(C)/build.image $(P)/pack.script | $(EMU) $(W)
-	cd $(W); \
+$(C)/pack.image: $(C)/build.image $(P)/pack.script | $(ROM)
+	$(newwd); cd $(wd); \
 	cp $(C)/build.image b.image; \
 	$(RUN) -script $(call script,pack.script) -png pack.png | tail -1; \
 	$(CHECK) b.image --new $(C)/build.image 24 APIN/SYSTEM.OS_PACKED \
@@ -446,46 +485,48 @@ $(C)/pack.image: $(C)/build.image $(P)/pack.script | $(EMU) $(W)
 $(TEXT): $(C)/pack.image $(MSG_FILES) $(MERGED_MADE) $(TEXT_EXEC) $(P)/text.script \
   $(T)/stagetext.py $(T)/checktext.py $(T)/sourcelist.py $(T)/mkbuilddisk.py \
   $(T)/checkdisk.py \
-  $(VOLTOOLS) | $(EMU) $(W)
+  $(VOLTOOLS) | $(ROM)
 	[ -d $(MSG) ] || { echo "no message folder $(MSG)"; exit 1; }
-	python3 $(T)/stagetext.py $(STAGE_MSG) $(R)/messages/us $(TEXT_EXEC) $(V)/text
-	python3 $(T)/mkbuilddisk.py $< $(V)/text $(W)/b.image
-	python3 $(T)/checkdisk.py $< $(W)/b.image $(V)/text
-	cd $(W); \
+	python3 $(T)/stagetext.py $(STAGE_MSG) $(R)/messages/us $(TEXT_EXEC) \
+	  $(V)/text-$(MESSAGES)
+	$(newwd)
+	python3 $(T)/mkbuilddisk.py $< $(V)/text-$(MESSAGES) $(wd)/b.image
+	python3 $(T)/checkdisk.py $< $(wd)/b.image $(V)/text-$(MESSAGES)
+	cd $(wd); \
 	cp b.image before-text.image; \
 	$(RUN) -script $(call script,text.script) -png text.png | tail -1; \
 	python3 $(T)/checktext.py before-text.image b.image $(TEXT_EXEC); \
 	rm before-text.image; \
 	mv b.image $@
 
-$(DISKS): $(TEXT) $(P)/disks.script $(T)/blankdc42.py $(T)/mkpram.py | $(EMU) $(W) $(DD)
-	cd $(W); \
+$(DISKS): $(TEXT) $(P)/disks.script $(T)/blankdc42.py $(T)/mkpram.py | $(ROM) $(DD)
+	$(newwd); cd $(wd); \
 	cp $(TEXT) b.image; \
 	for n in 1 2 3 4 5; do python3 $(T)/blankdc42.py new$$n.dc42; done; \
 	python3 $(T)/blankdc42.py blank1.dc42; \
 	python3 $(T)/mkpram.py pram.bin; \
-	$(EMU) -pram pram.bin -ram 2048 -profile b.image -frames 14000 -script $(call script,disks.script) -png disks.png | tail -1; \
+	$(LISA) -pram pram.bin -ram 2048 -profile b.image -frames 14000 -script $(call script,disks.script) -png disks.png | tail -1; \
 	$(CHECK) new1.dc42 --min 20 SYSTEM.OS SYSTEM.SHELL SYSTEM.BT_PROFILE; \
 	$(CHECK) new2.dc42 --min 6 LCORBGLIB.OBJ SYS1LIB.OBJ; \
 	$(CHECK) new3.dc42 --min 5 SYS2LIB.OBJ TKLIB.OBJ; \
 	$(CHECK) new4.dc42 --min 27 SYSTEM.DMALERTSPHRASE 'shell.Office System'; \
 	$(CHECK) new5.dc42 --min 5 FONT.LIB; \
-	for n in 1 2 3 4 5; do mv new$$n.dc42 $(DD)/LOS$$n.dc42; done; \
+	for n in 1 2 3 4 5; do mv new$$n.dc42 $(DD)/LOS$$n-$(TAG).dc42; done; \
 	rm -f blank1.dc42 b.image pram.bin; \
 	touch $@
 
 # a ProFile of 5 MB is 9,728 blocks of 532 bytes, one of 10 MB twice that
-$(DD)/installed-%MB.image: $(DISKS) $(P)/test.script | $(EMU) $(W)
-	cd $(W); \
-	for n in 1 2 3 4 5; do cp $(DD)/LOS$$n.dc42 inst$$n.dc42; done; \
+$(DD)/installed-$(TAG)-%MB.image: $(DISKS) $(P)/test.script | $(ROM)
+	$(newwd); cd $(wd); \
+	for n in 1 2 3 4 5; do cp $(DD)/LOS$$n-$(TAG).dc42 inst$$n.dc42; done; \
 	head -c $$(($* * 9728 / 5 * 532)) /dev/zero > installed.image; \
-	$(EMU) -pram "" -profile installed.image -frames 600 \
+	$(LISA) -pram "" -profile installed.image -frames 600 \
 	  -floppyboot -after 9000 -script $(call script,test.script) \
 	  inst1.dc42 inst2.dc42 inst3.dc42 inst4.dc42 inst5.dc42 inst1.dc42 | tail -1; \
 	rm -f inst?.dc42; \
 	$(CHECK) installed.image --min 50 system.os 'shell.Office System'; \
 	cp installed.image before-boot.image; \
-	$(EMU) -pram "" -profile installed.image -frames 1 \
+	$(LISA) -pram "" -profile installed.image -frames 1 \
 	  -script "idle=1800,100000 png=test-desktop.png power idle=1800,100000" \
 	  -png test-off.png | tail -1; \
 	$(CHECK) installed.image --new before-boot.image 1; \
