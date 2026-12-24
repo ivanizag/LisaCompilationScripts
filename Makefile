@@ -54,6 +54,10 @@
 #
 #   all_versions  all_languages and apptest_languages, without and with
 #             PATCHES=yes
+#   zip       out/LisaOfficeSystem.zip: the diskettes and the installs with
+#             the applications of us, without and with patches, and of the
+#             other languages with patches; in folders us, us-patched,
+#             es-patched...; with a README.txt, the licence and SHA256SUMS
 #
 # Other targets:
 #   help      lists the targets
@@ -252,7 +256,7 @@ LANG_APPTEST := $(addprefix apptest-,$(LANGUAGES))
 .PHONY: all test fetch disks text pack build setup workshop clean distclean help \
   apps appsource guide apptext appdisks apptest \
   all_es test_es disks_es text_es apptest_es appdisks_es apptext_es \
-  all_languages apptest_languages all_versions $(LANG_ALL) $(LANG_APPTEST)
+  all_languages apptest_languages all_versions zip $(LANG_ALL) $(LANG_APPTEST)
 all test: fetch $(DD)/installed-$(TAG)-$(PROFILE_MB)MB.image
 disks: fetch $(DISKS)
 text: fetch $(TEXT)
@@ -270,6 +274,28 @@ $(LANG_APPTEST): apptest-%: all-% $(C)/guide.image
 	$(MAKE) --no-print-directory MESSAGES=$* apptest
 # all_versions: all_languages and apptest_languages, without and with patches,
 # at the same time once the Workshop disk they share is made
+# zip: the outputs worth sharing, in out/LisaOfficeSystem.zip. us without
+# patches, and every language with them; a folder each, its files linked
+# in out/zip for zip to store. With them, doc/zip's README.txt (with the
+# commit, the date and izlisa's commit), the source's licence
+# agreement and SHA256SUMS
+ZIP := $(OUT)/LisaOfficeSystem.zip
+zip: fetch $(WORKSHOP) | $(ROM)
+	$(MAKE) --no-print-directory PATCHES= MESSAGES=us all apptest & a=$$!; \
+	$(MAKE) --no-print-directory PATCHES=yes all_languages apptest_languages & b=$$!; \
+	s=0; wait $$a || s=1; wait $$b || s=1; exit $$s
+	rm -rf $(OUT)/zip $(ZIP)
+	for v in us:$(OUT)/disks/us $(foreach l,$(LANGUAGES),$(l)-patched:$(OUT)/patched/disks/$(l)); do \
+	  d=$(OUT)/zip/$${v%%:*}; mkdir -p $$d/apps; \
+	  for f in $${v#*:}/*.dc42 $${v#*:}/installed-*-$(PROFILE_MB)MB.image; do ln -s $$f $$d/; done; \
+	  for f in $${v#*:}/apps/*.dc42 $${v#*:}/apps/installed-*-$(PROFILE_MB)MB.image; do ln -s $$f $$d/apps/; done; \
+	done
+	python3 $(T)/zipdocs.py $(OUT)/zip $(R)/doc/zip \
+	  "$(OUT)/source/Lisa_Source/Apple Academic License Agreement.txt" $(IZLISA_COMMIT)
+	cd $(OUT)/zip && zip -q -r -X $(ZIP) .
+	rm -rf $(OUT)/zip
+	@echo $(ZIP)
+
 all_versions: fetch $(WORKSHOP) | $(ROM)
 	$(MAKE) --no-print-directory PATCHES= all_languages apptest_languages & a=$$!; \
 	$(MAKE) --no-print-directory PATCHES=yes all_languages apptest_languages & b=$$!; \

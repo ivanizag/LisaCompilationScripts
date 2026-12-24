@@ -52,6 +52,12 @@ The same in Spanish, with the message files of messages/es:
 - `make all_languages`: runs `all` for every folder of messages/, into `out/disks/NAME/`.
 - `make all_versions`: runs `all_languages` and `apptest_languages`, without and with
             `PATCHES=yes`.
+- `make zip`: builds what it needs and puts in `out/LisaOfficeSystem.zip` the diskettes and
+            the 5 MB installs (with and without the applications) of `us`, without and
+            with patches, and of the other languages with patches, in the folders `us`,
+            `us-patched`, `es-patched`. With them: a README.txt for whoever uses the
+            images (doc/zip/README.txt, with the commit and date of the build),
+            the source's licence agreement and SHA256SUMS.
 
 A language folder doesn't need every file: a message file it lacks is taken from
 messages/us. The folders now: `us`, Apple's English text, and `es`, a complete
