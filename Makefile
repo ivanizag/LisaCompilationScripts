@@ -31,20 +31,24 @@
 #   all_languages  all for every folder of messages/: out/disks/NAME/
 #
 # The applications with diskettes of their own (LisaWrite, LisaGraph,
-# LisaCalc, LisaDraw, LisaList, LisaProject, LisaTerminal):
+# LisaCalc, LisaDraw, LisaList, LisaProject, LisaTerminal), and LisaGuide:
 #   appsource adds their sources, and the 7 files they need that the source
 #             lacks from Apple's LisaCalc and LisaWrite diskettes, to a copy
 #             of the build disk
 #   apps      compiles, links and packs them, makes their phrase files, and
 #             builds InstallTool
+#   guide     the same for LisaGuide, on that disk, where apps has made room
 #   apptext   puts their message files of messages/us (or MESSAGES) on a copy
 #             of that disk and makes their phrase files again
 #   appdisks  a diskette for each, initialized by the Office System and the
 #             tool installed on it with InstallTool:
-#             out/disks/us/apps/NAME-us.dc42
+#             out/disks/us/apps/NAME-us.dc42; and LisaGuide's, named guide,
+#             with its lessons from Apple's LisaGuide 3.0 diskette:
+#             out/disks/us/apps/LisaGuide-us.dc42
 #   apptest   installs the seven from their diskettes on the Office System of
 #             the test step, as a user does:
-#             out/disks/us/apps/installed-apps-us-5MB.image (or PROFILE_MB)
+#             out/disks/us/apps/installed-apps-us-5MB.image (or PROFILE_MB),
+#             and checks that LisaGuide starts from its diskette
 #   apptest_es  the same with messages/es: out/disks/es/apps/
 #   apptest_languages  apptest for every folder of messages/
 #
@@ -176,6 +180,17 @@ VOLTOOLS   := $(T)/lisavol.py $(T)/dc42vol.py $(T)/checkimage.py
 # diskettes, DISK:NAME:LISANAME
 LC1 := $(O)/682-0088-A_LisaCalc_3.0.dc42
 LW1 := $(O)/682-0093-B_LisaWrite1_3.1.dc42
+# LisaGuide's lessons, from Apple's LisaGuide 3.0 diskette: the source has only
+# the program. The appdisks step writes them, as the build disk has room for
+# them only once the apps step has deleted the OS sources
+GD1 := $(O)/682-0102-A_LisaGuide_3.0.dc42
+GUIDE_DATA := FlrMenus.text LDir.text LGCSCRIPT.TEXT LGCScriptMap LGCScriptWords \
+  SIMINS1.jrnl SIMMOVE.jrnl SimArrow.jrnl SimButt.jrnl SimClip.jrnl SimCopy.jrnl \
+  SimCut.jrnl SimDoc.jrnl SimDupD.jrnl SimElev.jrnl SimFile.jrnl SimFold.jrnl \
+  SimIns2.jrnl SimM1.jrnl SimM2.jrnl SimM3.jrnl SimM4.jrnl SimMenu.jrnl \
+  SimMovSiz.jrnl SimMoveT.jrnl SimO1.jrnl SimO2.jrnl SimO3.jrnl SimOpe.jrnl \
+  SimPad.jrnl SimPut.jrnl SimRen.jrnl SimRen2.jrnl SimRep.jrnl SimShad.jrnl \
+  SimSize.jrnl SimSpa.jrnl SimSpa2.jrnl SimWB1.jrnl SimWB2.jrnl SimWord.jrnl
 APP_COPIES := $(LC1):{T3}CircleBox:APLC/CIRCLEBOX $(LC1):{T3}FindBox:APLC/FINDBOX \
   $(LC1):{T3}funchints:APLC/FUNCHINTS $(LC1):{T3}PrintBox:APLC/PRINTBOX \
   $(LC1):{T3}StatusBox:APLC/STATUSBOX $(LC1):{T3}tables:APLC/TABLES \
@@ -187,14 +202,18 @@ APP_OUTPUTS := APLW/LISAWRITE_PACKED.OBJ APBG/LISAGRAPH_PACKED.OBJ \
   APLP/LISAPROJECT_PACKED.OBJ APLT/LISATERMINAL_PACKED.OBJ INSTALLTOOL.OBJ '{T1}PHRASE' '{T2}PHRASE' \
   '{T3}PHRASE' '{T4}PHRASE' '{T5}LMPHRASE' '{T5}DBCPHRASE' '{T8}PHRASE' \
   '{T10}PHRASE'
+GUIDE_EXEC_FILES := $(wildcard $(X)/guide/*.TEXT)
 APPDISK_EXEC := $(wildcard $(X)/appdisks/*.TEXT)
 # with patches, InstallTool asks for the pad's name: scripts/host/padnames.py
 # adds it to the exec files
 APPDISK_DIR := $(if $(PATCHED),$(V)/appdisks-$(MESSAGES),$(X)/appdisks)
 APPDISK_MADE := $(if $(PATCHED),$(APPDISK_DIR)/.made)
-# the app diskettes, by tool number and name
+# the app diskettes, by tool number and name; and with LisaGuide's, which
+# InstallTool doesn't install, and the File Manager formats
 APP_DISKS := 1:LisaWrite 2:LisaGraph 3:LisaCalc 4:LisaDraw 5:LisaList \
   8:LisaProject 10:LisaTerminal
+ALL_DISKS := $(APP_DISKS) 7:LisaGuide
+GUIDE_COPIES := $(foreach f,$(GUIDE_DATA),$(GD1):{T7}$(f):APIM/{T7}$(f))
 # the text, disks and test results of the messages used, and those of the
 # applications
 TEXT  := $(C)/text-$(MESSAGES).image
@@ -221,7 +240,7 @@ LANG_ALL := $(addprefix all-,$(LANGUAGES))
 LANG_APPTEST := $(addprefix apptest-,$(LANGUAGES))
 
 .PHONY: all test fetch disks text pack build setup workshop clean distclean help \
-  apps appsource apptext appdisks apptest \
+  apps appsource guide apptext appdisks apptest \
   all_es test_es disks_es text_es apptest_es appdisks_es apptext_es \
   all_languages apptest_languages all_versions $(LANG_ALL) $(LANG_APPTEST)
 all test: fetch $(DD)/installed-$(TAG)-$(PROFILE_MB)MB.image
@@ -237,7 +256,7 @@ all_languages: $(LANG_ALL)
 apptest_languages: $(LANG_APPTEST)
 $(LANG_ALL): fetch $(C)/pack.image
 	$(MAKE) --no-print-directory MESSAGES=$(@:all-%=%) all
-$(LANG_APPTEST): apptest-%: all-% $(C)/apps.image
+$(LANG_APPTEST): apptest-%: all-% $(C)/guide.image
 	$(MAKE) --no-print-directory MESSAGES=$* apptest
 # all_versions: all_languages and apptest_languages, without and with patches,
 # at the same time once the Workshop disk they share is made
@@ -249,13 +268,14 @@ apptest: fetch $(AD)/installed-apps-$(TAG)-$(PROFILE_MB)MB.image
 appdisks: fetch $(AD)/.made
 apptext: fetch $(APPTEXT)
 apps: fetch $(C)/apps.image
+guide: fetch $(C)/guide.image
 appsource: fetch $(C)/appsource.image
 pack: fetch $(C)/pack.image
 build: fetch $(C)/build.image
 setup: fetch $(C)/setup.image
 workshop: fetch $(WORKSHOP)
 fetch: $(R)/lisa-source.zip $(IZLISA_PIN) $(ALEX_PIN) $(EMU) \
-  $(WS1) $(WS2_6) $(WS7) $(WS9) $(OS1) $(OS4) $(LC1) $(LW1)
+  $(WS1) $(WS2_6) $(WS7) $(WS9) $(OS1) $(OS4) $(LC1) $(LW1) $(GD1)
 help:
 	@sed -n '1,/^$$/s/^# \{0,1\}//p' $(R)/Makefile
 clean:
@@ -379,6 +399,25 @@ $(C)/appsource.image: $(C)/build.image $(SRC) $(APP_EXEC_FILES) $(LC1) $(LW1) \
 	python3 $(T)/checkdisk.py $< $@.tmp $(V)/appstage $(APP_COPIES)
 	mv $@.tmp $@
 
+# LisaGuide compiled, linked and packed, and its phrase files, on the apps
+# disk, where the OS sources are deleted, as the build disk has no room for
+# its sources
+$(C)/guide.image: $(C)/apps.image $(SRC) $(GUIDE_EXEC_FILES) $(P)/guide.script \
+  $(T)/stageapps.py $(T)/sourcelist.py $(T)/mkbuilddisk.py $(T)/checkdisk.py \
+  $(VOLTOOLS) | $(ROM)
+	python3 $(T)/stageapps.py $(V)/guidestage $(V)/source/Lisa_Source \
+	  $(X)/guide APIM/
+	$(newwd)
+	python3 $(T)/mkbuilddisk.py $< $(V)/guidestage $(wd)/b.image
+	python3 $(T)/checkdisk.py $< $(wd)/b.image $(V)/guidestage
+	cd $(wd); \
+	cp b.image before.image; \
+	$(RUN) -script $(call script,guide.script) -png guide.png | tail -1; \
+	$(CHECK) b.image --new before.image 3 APIM/LISAGUIDE.SHELL_PACKED.OBJ \
+	  '{T7}FLRALERTPHRASE' '{T7}IMALERTPHRASE'; \
+	rm before.image; \
+	mv b.image $@
+
 # the applications compiled and linked, InstallTool and their phrase files
 $(C)/apps.image: $(C)/appsource.image $(P)/apps.script | $(ROM)
 	$(newwd); cd $(wd); \
@@ -408,7 +447,7 @@ endif
 # host as MSG/..., and LOS/APPTEXT run: it copies them over the sources and
 # makes the phrase files again. A change of their text reruns only this step
 # and those after
-$(APPTEXT): $(C)/apps.image $(APP_MSG_FILES) $(MERGED_MADE) $(APPTEXT_EXEC) \
+$(APPTEXT): $(C)/guide.image $(APP_MSG_FILES) $(MERGED_MADE) $(APPTEXT_EXEC) \
   $(P)/apptext.script $(T)/stagetext.py $(T)/checktext.py $(T)/sourcelist.py \
   $(T)/mkbuilddisk.py $(T)/checkdisk.py $(VOLTOOLS) | $(ROM)
 	[ -d $(MSG) ] || { echo "no message folder $(MSG)"; exit 1; }
@@ -429,17 +468,17 @@ $(APPTEXT): $(C)/apps.image $(APP_MSG_FILES) $(MERGED_MADE) $(APPTEXT_EXEC) \
 # System on the diskette, so the Office System installed by the test step,
 # in the same language, initializes them first, as it does a blank diskette,
 # naming them AOS 3.0 as Apple's. The host writes the exec files that fill
-# them on a copy of the apptext disk
-$(AD)/.made: $(APPTEXT) $(DD)/installed-$(TAG)-$(PROFILE_MB)MB.image $(APPDISK_EXEC) $(APPDISK_MADE) \
+# them, and LisaGuide's lessons, on a copy of the apptext disk
+$(AD)/.made: $(APPTEXT) $(DD)/installed-$(TAG)-$(PROFILE_MB)MB.image $(APPDISK_EXEC) $(APPDISK_MADE) $(GD1) \
   $(P)/appblanks.script $(P)/appdisks.script \
   $(T)/blankdc42.py $(T)/mkbuilddisk.py $(T)/checkdisk.py $(VOLTOOLS) \
   | $(ROM)
 	mkdir -p $(AD)
 	$(newwd)
-	python3 $(T)/mkbuilddisk.py $< $(APPDISK_DIR) $(wd)/b.image
-	python3 $(T)/checkdisk.py $< $(wd)/b.image $(APPDISK_DIR)
+	python3 $(T)/mkbuilddisk.py $< $(APPDISK_DIR) $(wd)/b.image $(GUIDE_COPIES)
+	python3 $(T)/checkdisk.py $< $(wd)/b.image $(APPDISK_DIR) $(GUIDE_COPIES)
 	cd $(wd); \
-	for p in $(APP_DISKS); do python3 $(T)/blankdc42.py app$${p%%:*}.dc42; done; \
+	for p in $(ALL_DISKS); do python3 $(T)/blankdc42.py app$${p%%:*}.dc42; done; \
 	cp $(DD)/installed-$(TAG)-$(PROFILE_MB)MB.image office.image; \
 	$(LISA) -pram "" -profile office.image -frames 1 \
 	  -script $(call script,appblanks.script) | tail -1; \
@@ -449,7 +488,9 @@ $(AD)/.made: $(APPTEXT) $(DD)/installed-$(TAG)-$(PROFILE_MB)MB.image $(APPDISK_E
 	$(RUN) -script $(call script,appdisks.script) -png appdisks.png | tail -1; \
 	for p in $(APP_DISKS); do n=$${p%%:*}; \
 	  $(CHECK) app$$n.dc42 "{T$$n}OBJ" "{!CATALOG}"; done; \
-	for p in $(APP_DISKS); do mv app$${p%%:*}.dc42 $(AD)/$${p#*:}-$(TAG).dc42; done; \
+	$(CHECK) app7.dc42 LISAGUIDE.SHELL '{T7}FLRALERTPHRASE' '{T7}IMALERTPHRASE' \
+	  '{T7}TOPICSMENU.TEXT' '{T7}TUTORMENUS.TEXT' '{T7}LGCSCRIPT.TEXT' '{T7}SIMWORD.JRNL'; \
+	for p in $(ALL_DISKS); do mv app$${p%%:*}.dc42 $(AD)/$${p#*:}-$(TAG).dc42; done; \
 	rm -f blank1.dc42 b.image; \
 	touch $@
 
@@ -457,9 +498,11 @@ $(AD)/.made: $(APPTEXT) $(DD)/installed-$(TAG)-$(PROFILE_MB)MB.image $(APPDISK_E
 # System the test step installed, in the same language, as a user does:
 # each diskette's window
 # opened, its stationery pad and its tool dragged to the Disk, the diskette
-# ejected; then the Disk opened and the Lisa switched off
+# ejected; then the Disk opened and the Lisa switched off. Then, on a copy,
+# the Lisa switched on with LisaGuide's diskette in, which starts LisaGuide:
+# it makes its catalog, BOOT{!TFCATALOG}, on the diskette
 $(AD)/installed-apps-$(TAG)-%MB.image: $(AD)/.made $(DD)/installed-$(TAG)-%MB.image \
-  $(P)/apptest.script | $(ROM)
+  $(P)/apptest.script $(P)/guidetest.script | $(ROM)
 	$(newwd); cd $(wd); \
 	for p in $(APP_DISKS); do cp $(AD)/$${p#*:}-$(TAG).dc42 $${p#*:}.dc42; done; \
 	cp $(DD)/installed-$(TAG)-$*MB.image installed.image; \
@@ -468,6 +511,12 @@ $(AD)/installed-apps-$(TAG)-%MB.image: $(AD)/.made $(DD)/installed-$(TAG)-%MB.im
 	for p in $(APP_DISKS); do rm -f $${p#*:}.dc42; done; \
 	$(CHECK) installed.image --new $(DD)/installed-$(TAG)-$*MB.image 14 \
 	  '{T1}OBJ' '{T2}OBJ' '{T3}OBJ' '{T4}OBJ' '{T5}OBJ' '{T8}OBJ' '{T10}OBJ'; \
+	cp installed.image guide.image; \
+	cp $(AD)/LisaGuide-$(TAG).dc42 LisaGuide.dc42; \
+	$(LISA) -pram "" -profile guide.image -frames 1 \
+	  -script $(call script,guidetest.script) -png guidetest.png | tail -1; \
+	$(CHECK) LisaGuide.dc42 'BOOT{!TFCATALOG}'; \
+	rm -f guide.image LisaGuide.dc42; \
 	mv installed.image $@
 
 # PACKSEG packs the code of the programs and libraries, as ALEX/PACK/OFFICE

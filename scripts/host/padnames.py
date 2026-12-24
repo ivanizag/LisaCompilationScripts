@@ -38,8 +38,13 @@ def main(messages, exec_dir, out):
         with open(os.path.join(exec_dir, name), 'rb') as f:
             lines = f.read().split(b'\r')
         tool = [i for i, l in enumerate(lines) if l.endswith(b'{Tool name}')]
+        if not tool:
+            # LisaGuide's diskette: no InstallTool, so no pad
+            with open(os.path.join(out, name), 'wb') as f:
+                f.write(b'\r'.join(lines))
+            continue
         if len(tool) != 1:
-            sys.exit(f'{name}: no single line with the tool name')
+            sys.exit(f'{name}: more than one line with the tool name')
         tool_name = lines[tool[0]][:-len(b'{Tool name}')].decode('ascii')
         pad = word.replace('#', tool_name) if '#' in word \
             else f'{tool_name} {word}'

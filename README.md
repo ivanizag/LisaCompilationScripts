@@ -59,26 +59,35 @@ Spanish (Spain) translation, best with `PATCHES=yes`, whose extras complete it (
 pads' names, dates with four-digit years).
 
 The applications with diskettes of their own (LisaWrite, LisaGraph, LisaCalc, LisaDraw,
-LisaList, LisaProject and LisaTerminal). They build on the build disk, and
-`make apptest` runs all their steps:
+LisaList, LisaProject and LisaTerminal), and LisaGuide, the tutorial. They build on the
+build disk, and `make apptest` runs all their steps:
 - `make appsource`: adds their sources to a copy of the build disk, with the 7 files they
             need that the source lacks (LisaCalc's pictures and tables, LisaWrite's
             search file), from Apple's LisaCalc 3.0 and LisaWrite 3.1 diskettes
 - `make apps`: compiles, links and packs them, makes their phrase files, and builds
             InstallTool
+- `make guide`: the same for LisaGuide, on that disk, where `apps` has deleted the OS
+            sources to make room for LisaGuide's
 - `make apptext`: puts the applications' message files of messages/us (or MESSAGES)
             on a copy of that disk and makes their phrase files again
 - `make appdisks`: a diskette for each, initialized by the Office System and the tool
-            installed on it with InstallTool: out/disks/us/apps/NAME-us.dc42
+            installed on it with InstallTool: out/disks/us/apps/NAME-us.dc42; and
+            LisaGuide's, out/disks/us/apps/LisaGuide-us.dc42, formatted by the File
+            Manager and named guide, the name the Environments window looks for
 - `make apptest`: installs the seven from their diskettes on the Office System of the
             test step, as a user does: out/disks/us/apps/installed-apps-us-5MB.image
-            (or PROFILE_MB)
+            (or PROFILE_MB); then checks that LisaGuide starts when the Lisa is switched
+            on with its diskette in
 
 As with the Office System, `make apptest_es` makes them with messages/es, into
 `out/disks/es/apps/`, and `make apptest_languages` with every folder of messages/. Only
 `apptext` and the steps after it run for each language. A few files from Apple's diskettes
 stay in English: LisaCalc's pictures (CIRCLEBOX, FINDBOX, FUNCHINTS, PRINTBOX, STATUSBOX)
-and its formula keywords (TABLES), and LisaWrite's SEARCH.LOTUS.
+and its formula keywords (TABLES), and LisaWrite's SEARCH.LOTUS. LisaGuide is all in
+English: the source has only its program, so its lessons (the compressed script
+{T7}LGCSCRIPT.TEXT with its word list and map, the 36 recorded demonstrations and the
+lesson list) and its Filer menus come from Apple's LisaGuide 3.0 diskette, and its own
+message files aren't in messages/ yet.
 
 The applications keep Apple's tool numbers (LisaWrite 1, LisaGraph 2, LisaCalc 3,
 LisaDraw 4, LisaList 5, LisaProject 8, LisaTerminal 10), so they get their icons from
