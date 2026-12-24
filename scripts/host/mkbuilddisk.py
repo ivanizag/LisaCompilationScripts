@@ -12,7 +12,8 @@ The source files and their Lisa names are those lisa_serial_transfer.py
 sends, and their contents the lines ALEX/RECEIVE would write, see
 sourcelist.py. Each COPY is DISK:NAME:LISANAME, the file NAME of a diskette
 (DISK.dc42) or a ProFile image copied as LISANAME, with its dates, sizes and
-attributes, as the Workshop's File Manager copies it.
+attributes, as the Workshop's File Manager copies it. DISK:NAME:LISANAME:FILE
+gives it the contents of the host file FILE.
 """
 
 import struct
@@ -352,7 +353,7 @@ class Writer:
 
 def copied_file(spec, cache={}):
     """(LISANAME, content, size, hentry, tail) of a COPY argument."""
-    disk, name, lisaname = spec.split(":")
+    disk, name, lisaname, *host = spec.split(":")
     if disk not in cache:
         cache[disk] = DC42Volume(disk) if disk.endswith(".dc42") else Volume(disk)
     d = cache[disk]
@@ -368,7 +369,16 @@ def copied_file(spec, cache={}):
     hentry = leader[off:off + struct.calcsize(HENTRY_FMT)]
     content = d.read_file(r["sfile"])
     assert len(content) == r["fsize"], (name, len(content), r["fsize"])
-    return lisaname, content, r["fsize"], hentry, bytes(raw[40:64])
+    tail = bytes(raw[40:64])
+    if host:
+        # the contents of a host file in place of the file's, with its
+        # attributes: the sizes in the catalog record follow
+        with open(host[0], "rb") as f:
+            content = f.read()
+        npages = -(-len(content) // BLOCK)
+        tail = tail[:8] + struct.pack(">ll", len(content), npages * BLOCK) + \
+            tail[16:]
+    return lisaname, content, len(content), hentry, tail
 
 
 def main(base, srcdir, out, *copies):

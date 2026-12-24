@@ -1,0 +1,3421 @@
+; LisaGuide's lessons, the texts of {T7}LGCSCRIPT.TEXT; see scripts/host/lisaguide.py
+
+@@ 1 F
+
+To:
+
+@@ 2
+From:
+
+@@ 3 F
+Date:
+Subject:
+
+@@ 4 F
+
+PARTIAL DRAFT
+For annual stockholders meeting
+
+Sales up 8%.  Profits up 6%.
+
+
+Glade Inc. Annual Report
+
+@@ 5 F
+
+THE BEGINNING
+
+
+The
+
+elevator
+
+is the
+
+plain
+
+white box
+
+in the
+
+scroll bar.
+
+As
+
+text
+
+moves,
+
+the
+
+elevator
+
+moves
+
+too.
+
+
+
+
+THE MIDDLE
+
+
+
+The
+
+elevator's
+
+position
+
+in
+
+its
+
+scroll
+
+bar
+
+shows
+
+where
+
+you
+
+are
+
+in
+
+the
+
+document.
+
+
+
+THE END
+
+@@ 6
+Welcome to LisaGuide!
+
+@@ 7 F
+LisaGuide introduces features used throughout Lisa, including a
+device called a "mouse."  The mouse takes some getting used to,
+but it lets you communicate with Lisa quickly and easily.
+
+ Now you get to use the mouse. Don't press the mouse button
+  until told to do so. Do each numbered task:
+
+  1. Place the mouse to the left or right of Lisa. Clear a
+     6-inch square area in which to roll the mouse.
+
+@@ 8 G
+f
+
+@@ 9 F
+
+  2. Hold the mouse as shown. Roll the mouse on your
+     desk and watch the pointer move on Lisa's screen.
+     Trouble? Pick up the mouse and reposition it.
+
+  3. Roll the mouse on your desk until the pointer is over the
+     "button" named Continue at LisaGuide's lower right. When
+     positioned correctly, the pointer becomes arrow-shaped.
+
+  4. When the arrow-shaped pointer's tip is in the Continue button,
+     CLICK the mouse button: Press the button, then release it.
+
+@@ 10 F
+Of Mice & Menus:
+Introduction
+
+@@ 11
+Right!
+
+@@ 12 F
+Lisa's DESKTOP is the dark gray part of the screen, on which Lisa's
+documents, such as this document, LisaGuide, are placed. As you
+roll the mouse on YOUR desk, the pointer moves on LISA'S desktop.
+
+ Do each numbered task. Don't press the mouse button until told
+  to do so. Mouse too near your desk's edge or Lisa's keyboard?
+  Pick up the mouse and reposition it.
+
+  1. Move the pointer to Lisa's dark gray desktop, then back into
+     LisaGuide. Watch the pointer change from an arrow to an "I."
+
+  2. Roll the mouse left: The pointer moves left on Lisa's desktop.
+
+  3. Roll the mouse away from you. How does the pointer move?
+
+  4. Press Continue when you're ready to go on: Place the pointer's
+     tip in the Continue button, then click the mouse button once.
+
+@@ 13 F
+Of Mice & Menus:
+Exercise 1 of 5
+
+@@ 14
+On we go!
+
+@@ 15 F
+  To Use LisaGuide:
+
+@@ 16 F
+
+• Read everything.
+• Do each numbered task.
+• Press the Continue button.
+
+@@ 17
+Buttons such as the Continue button let you control LisaGuide.
+Now a button named Back is beside the Continue button. Pressing
+the Back button moves back toward the start of LisaGuide.
+
+@@ 18 F
+
+ Do each numbered task:
+
+  1. Without pressing the mouse button, roll the mouse in circles,
+     both large and small. Trouble?  Pick up the mouse and
+     reposition it.
+
+  2. Without pressing the mouse button, move the pointer to each
+     of LisaGuide's four corners.
+
+(When you've done both numbered tasks, press Continue.)
+
+@@ 19 F
+Of Mice & Menus:
+Exercise 2 of 5
+
+@@ 20 F
+When you do all numbered tasks correctly, we usually congratulate
+you and go to the next exercise. But the mouse takes some getting
+used to, so here are the Demo and Practice buttons in case you want
+more practice using the mouse.
+
+ Now press the button that indicates what you want to do next:
+
+  • Demo ("Demonstration"): To see the pointer move to LisaGuide's
+          four corners. Press Demo only if you had trouble
+          moving the pointer to LisaGuide's four corners.
+
+  • Practice: For a restatement of the exercise with more explicit
+          instructions for moving the mouse.
+
+  • Back: To repeat the exercise you just tried.
+
+  • Continue: To do the next exercise, more about the mouse.
+
+@@ 21
+Onward!
+
+@@ 22 F
+
+ Try each activity to help you develop confidence using the mouse.
+  Watch the pointer on Lisa's desktop as you move the mouse. Don't
+  press the mouse button until told to do so.
+
+  1. Roll the mouse in circles, first large, then small.
+
+  2. Roll the mouse until it touches the keyboard: The pointer
+     won't move any more. Lift the mouse and reposition it on
+     your desk.
+
+  3. Now roll the mouse and make the pointer move as far up,
+     down, left, and right as you can.
+
+  4. Now make the pointer touch LisaGuide's four corners.
+
+(When you're done practicing, press the Continue button.)
+
+@@ 23 F
+Of Mice & Menus:
+Exercise 2 of 5 (practice)
+
+@@ 24 F
+                         HERE'S THE DEMO.
+
+                     DON'T TOUCH THE MOUSE.
+
+@@ 25 F
+           We'll touch the four corners of LisaGuide.
+
+@@ 26
+Now you get to choose from the same buttons.
+
+@@ 27
+Don't touch the mouse.
+
+Here's what it looks like to press each apple button. We'll do
+it slowly so you can see each step.
+
+@@ 28
+• We place the pointer's tip in one of the apple buttons.
+
+@@ 29
+• We press the mouse button - the apple button inverts.
+
+@@ 30 F
+• We release the mouse button while the pointer is in
+  the apple button.
+
+@@ 31 F
+• We move the pointer's tip into the other apple button and
+  repeat the process.
+
+@@ 32
+Tell Lisa what you want to do next.
+
+@@ 33 F
+If you don't use your Lisa for several minutes, the screen goes
+dim to protect itself: Just move the mouse to brighten the screen.
+
+To use the mouse effectively, you need to be able to place the
+pointer anywhere you want quickly and easily: Next you'll get to
+press the buttons with apple pictures displayed below task 2.
+
+ Do each numbered task:
+
+  1. Without pressing the mouse button, move the pointer's tip
+     into one apple button then the other. When you can do this
+     comfortably, go on to task 2.
+
+  2. Press each apple button: Click in one button, then the other.
+
+@@ 34 F
+
+(After you've clicked in both buttons, press Continue.)
+
+@@ 35 F
+Of Mice & Menus:
+Exercise 3 of 5
+
+@@ 36
+That's not quite it. Perhaps you'd like to practice using the mouse?
+Many of the things you will need to point at with the pointer are
+even smaller than these buttons.
+
+@@ 37
+Very good!  Are you comfortable using the mouse yet?  If you want more
+practice, here's your chance.
+
+@@ 38 F
+
+ Press the button that tells Lisa what you want to do next:
+
+  • Practice: To use the mouse to press smaller apple buttons.
+
+  • Continue: To go to the next exercise, learning about
+              LisaGuide's topics.
+
+@@ 39 F
+ Press a button:
+
+  • Demo: To see how to press the apple buttons you just saw.
+
+  • Practice: To try pressing smaller apple buttons.
+
+  • Back: To try pressing the same apple buttons.
+
+  • Continue: To go on and learn about LisaGuide's topics.
+
+@@ 40
+Don't touch the mouse.
+
+Here's what it looks like to press each apple button quickly.
+
+@@ 41 F
+
+ Here's another similar activity, but one of the buttons is
+  smaller. Before you try pressing the mouse button, you may
+  want to practice placing the pointer tip accurately.
+
+  1. Press one button, then the other, as quickly as you can.
+
+
+@@ 42 F
+Of Mice & Menus:
+Exercise 3 of 5 (practice 1)
+
+@@ 43
+That's not quite it. Maybe you'd like another chance to practice
+using the mouse?  Many of the things you will need to point
+at with the pointer are even smaller than these buttons.
+
+@@ 44
+Great!  You can go on, or practice using the mouse some more.
+
+@@ 45 F
+
+ Press a button:
+
+  • Practice: To try pressing smaller apple buttons.
+
+  • Continue: To go on and learn about LisaGuide's topics.
+
+@@ 46 F
+ Press a button:
+
+  • Demo: To see how to press the apple buttons you just saw.
+
+  • Practice: To try pressing smaller apple buttons.
+
+  • Back: To try pressing the big apple buttons again.
+
+  • Continue: To go on and learn about LisaGuide's topics.
+
+@@ 47 F
+
+ Here's another similar activity, but the buttons are smaller.
+  Before you try pressing the mouse button, you may want to
+  practice placing the pointer's tip accurately.
+
+  1. Press one button, then the other, as quickly as you can.
+
+
+@@ 48 F
+Of Mice & Menus:
+Exercise 3 of 5 (practice 2)
+
+@@ 49
+That's not quite it. Many of the things you will need to point
+at with the pointer are even smaller than these buttons.
+
+@@ 50
+Excellent!  We'll go on.
+
+@@ 51 F
+ Press a button:
+
+  • Demo: To see how to press the apple buttons you just saw.
+
+  • Practice: To go back and redo all the exercises about
+              using the mouse.
+
+  • Back: To try pressing the big apple buttons again.
+
+  • Continue: To go on and learn about LisaGuide's topics.
+
+@@ 52
+Next: Tips on moving the mouse
+
+@@ 53 F
+LisaGuide's exercises cover skills
+
+@@ 54 F
+LisaGuide Topics:
+
+@@ 55 F
+you'll use with Lisa, regardless             Of Mice & Menus
+of the kind of work you're doing.            Starting a Document
+The exercises are grouped into the           Editing a Document
+topics shown at the right. We                Filing a Document
+suggest you complete the topics              Viewing a Document
+listed above the line at one time.           Stopping LisaGuide
+                                             ___________________
+Topics listed below the line are             More Editing
+optional. You can do the optional            More Filing
+topics at any time.                          Summaries
+
+ To tell where you are, look at LisaGuide's lower left corner:
+
+  1. You're on the Of Mice & Menus topic.
+
+  2. You're on this topic's next to last exercise, exercise 4 of 5.
+
+(Press Continue when you're ready to go on.)
+
+@@ 56 F
+Of Mice & Menus:
+Exercise 4 of 5
+
+@@ 57 F
+Look at the upper left of your Lisa's screen. See
+
+@@ 58 FG
+w
+
+@@ 59 F
+the word "Topics"? Topics is the name of a MENU.
+Available menus are always listed in the MENU BAR,
+the white bar at the top of the screen.
+
+Menus list instructions to the Lisa; the Topics menu lists
+LisaGuide's topics. Now the menu is folded up, and you can't
+see its instructions. You use the mouse to make a menu unfold
+so you can choose a menu item.
+
+ Press a button to indicate how you want to learn about menus:
+
+  • Demo: To watch a demonstration of how to use menus. (When
+          a moving picture is worth 1000 words, we usually offer
+          a demonstration at the start of an exercise.)
+
+  • Continue: To try using a menu without a demonstration.
+
+@@ 60 F
+Of Mice & Menus:
+Exercise 5 of 5
+
+@@ 61 F
+Now you get to choose from the Topics menu. Don't worry about
+making a mistake -- right now you can choose only one item: All
+others are dim and you can't choose them at this time.
+
+
+
+ Do this to choose an item from the Topics menu:
+
+  1. PLACE the pointer over the word "Topics" in the menu bar,
+     the white bar above the dark gray desktop.
+
+  2. PRESS AND HOLD DOWN the mouse button: the menu will unfold.
+
+  3. MOVE the pointer until its tip is over Starting a Document.
+
+  4. RELEASE the mouse button when Starting a Document "highlights"
+     -- turns dark.
+
+(Confused?  Press Demo to see how to choose from a menu.)
+
+@@ 62
+You correctly pressed the Continue button, but can you choose
+from a menu?   We suggest you press the Practice button unless
+you know how to use a menu.
+
+@@ 63 F
+ Press a button to indicate what you want to do next:
+
+  • Demo: To see a demonstration of how to choose from a menu.
+
+  • Practice: To see a restatement of the exercise.
+
+  • Back: To restart the exercise.
+
+  • Continue: To go to a new topic, Starting a Document.
+
+@@ 64
+Next: Starting a Document
+
+@@ 65 FG
+z
+
+@@ 66 F
+Don't touch the mouse as we demonstrate
+how to choose Starting a Document from
+the Topics menu.
+
+
+@@ 67 F
+
+1. We PLACE the pointer on the menu name.
+
+@@ 68 F
+
+2. We PRESS AND HOLD the mouse button.
+
+@@ 69 F
+
+3. We MOVE the pointer until its tip is
+   on Starting a Document.
+
+@@ 70 F
+
+4. We RELEASE the mouse button when
+   Starting a Document "highlights."
+
+@@ 71
+That's how to choose from a menu.  Choosing from a menu is a skill
+basic to using Lisa.
+
+@@ 72 F
+Choosing from a menu is a basic skill you'll use very, very often
+when working with Lisa. There are basically 4 parts to the action:
+PLACE the pointer, PRESS AND HOLD, MOVE, and RELEASE.
+
+ Follow these steps to choose Starting a Document from the
+  Topics menu. We've put the explanation to the right so you
+  can see all the steps when the menu appears.
+
+                           1. PLACE the pointer over Topics in the
+                              menu bar at the top of Lisa's desktop.
+
+                           2. PRESS AND HOLD DOWN the mouse button.
+
+                           3. MOVE the pointer's tip down over
+                              Starting a Document.
+
+                           4. RELEASE the mouse button when Starting
+                              a Document "highlights" -- turns dark.
+
+@@ 73 F
+Of Mice & Menus:
+Exercise 5 of 5 (practice)
+
+@@ 74 F
+Of Mice & Menus
+
+@@ 75 F
+ Starting a Document
+
+@@ 76 F
+Editing a Document
+
+@@ 77 F
+Filing a Document
+
+@@ 78 F
+Viewing a Document
+
+@@ 79 F
+Stopping LisaGuide
+
+@@ 80 F
+More Editing
+
+@@ 81 F
+More Filing
+
+@@ 82 F
+Summaries
+
+@@ 83 F
+Overview: Starting a Document
+
+@@ 84 F
+
+With Lisa, you handle documents much the
+way you do in an office, but folders and
+documents are stored on disks instead of
+in file drawers. Diskettes are like small
+file drawers.  Hard disks are like large
+file drawers.
+
+   DISKS  hold  FOLDERS  with  DOCUMENTS:
+
+@@ 85 G
+xDEBBEac
+
+@@ 86 F
+In this topic you'll learn to:
+• Open a diskette and a folder.
+• Create a new document.
+• Name your new document.
+
+You'll learn to use the File/Print menu,
+now in the menu bar. We'll add items to
+the menu as they're introduced.
+
+@@ 87 F
+Starting a Document:
+Overview
+
+@@ 88 F
+The picture at the desktop's lower left is an ICON that
+represents a diskette named Samples. You can open the icon
+and see the folders and documents the diskette contains.
+
+ Lisa's basic principle is SELECT what to work with, then
+  OPERATE on the selection. Opening the Samples diskette
+  icon illustrates the principle:
+
+  1. SELECT (highlight) the icon by clicking in the little
+     picture of the diskette named Samples.
+
+  2. OPERATE by choosing Open from the File/Print menu,
+     now beside Topics in the menu bar: Press and hold on
+     File/Print. Move the pointer's tip over Open. Release
+     when Open highlights.  (If Open is dim, redo step 1.)
+
+(When you see a rectangle named Samples at the desktop's
+lower right you've opened the icon: Press Continue.)
+
+@@ 89 F
+Starting a Document:
+Exercise 1 of 4
+
+@@ 90
+Aha!  You used a double-click to open Samples.
+Do you also know how to use the Open item in the
+File/Print menu?
+
+@@ 91
+You correctly selected the Samples diskette icon, but you
+didn't choose Open from the File/Print menu.
+
+Unless you're sure you understand how to open objects,
+we suggest you press the Practice button: You'll see
+the exercise restated with explicit instructions.
+
+@@ 92
+You don't seem to understand how to open objects yet.
+Unless you're sure you understand how to select an icon
+and choose Open from the File/Print menu, we suggest you
+press the Practice button: You'll see the exercise restated
+with explicit instructions.
+
+@@ 93 F
+ Press a button to indicate what you want to do next;
+  Continue takes you to an exercise on opening a folder.
+
+@@ 94
+Next: Open a folder
+
+@@ 95 F
+Don't touch the mouse as we demonstrate how to select
+then open an icon.
+
+
+@@ 96
+1. We click in the icon to select it.
+
+@@ 97 F
+2. We choose Open from the File/Print menu.
+
+@@ 98
+Both the Practice and Back buttons take you to an explanation
+of how to open an icon.
+
+@@ 99 F
+ Do this to open the Samples diskette icon, so you can see
+  the folders and the document it contains:
+
+  1. Move the pointer's tip into the Samples diskette icon,
+     then click.
+
+  2. Choose Open from the File/Print menu:
+                   PLACE the pointer over the menu name.
+                   PRESS and HOLD DOWN the mouse button.
+                   MOVE the pointer down until its tip is
+                     over Open.
+                   RELEASE when Open highlights.
+
+@@ 100 F
+Starting a Document:
+Exercise 1 of 4 (practice)
+
+@@ 101
+A WINDOW to Samples is now at the lower right of your Lisa's desktop.
+In the window you can see the icons for two folders and a document
+that are on the Samples diskette.
+
+@@ 102 F
+
+ Do this to open the Supplies folder, so you can see the
+  stationery needed to create a document:
+
+  1. Tell the Lisa what to work with: Select (highlight)
+     the Supplies folder icon by clicking in it.
+
+  2. Choose Open from the File/Print menu. Note: If Open
+     is dim, redo step 1.  (Forgotten how to choose from
+     a menu? Press and hold over the menu name; move the
+     pointer over Open; release when Open highlights.)
+
+@@ 103 F
+Starting a Document:
+Exercise 2 of 4
+
+@@ 104
+That's it!
+
+@@ 105
+You correctly selected the Supplies folder icon, but you
+didn't choose Open from the File/Print menu.
+
+Unless you're sure you understand how to open objects,
+we suggest you press the Practice button: You'll see
+the exercise restated with explicit instructions.
+
+@@ 106
+You didn't open the Supplies icon. Unless you're sure you
+understand how to select an icon and then choose Open from
+the File/Print menu, we suggest you press the Practice
+button.
+
+@@ 107 F
+ Press a button to indicate what you want to do next;
+  Continue takes you to an exercise on using stationery
+  pads.
+
+@@ 108
+Next: Stationery pads
+
+@@ 109 F
+Don't touch the mouse as we demonstrate how to select and
+then open a folder.
+
+
+@@ 110 F
+1. We click in an icon to select it.
+
+@@ 111 F
+The steps to open the Supplies folder are at the right, so
+you can see them even when the File/Print menu is unfolded.
+
+ Do this to open the Supplies folder icon, so you can
+  get to the stationery it contains:
+
+                  1. Select (highlight) the Supplies icon
+                     by moving the pointer's tip into the
+                     icon and clicking.
+
+                  2. Choose Open from the File/Print menu:
+                     PRESS and HOLD DOWN the mouse button
+                     over the menu name.
+                     MOVE the pointer over Open and RELEASE
+                     when Open highlights.
+
+@@ 112 F
+Starting a Document:
+Exercise 2 of 4 (practice)
+
+@@ 113
+The Supplies window contains STATIONERY PAD icons named Memos and
+Empty Folders. Copies of a memo form are on the Memos pad.
+
+@@ 114 F
+
+ Do this to tear off a memo form from the Memos pad:
+
+  1. Select (highlight) the Memos pad to tell your Lisa
+     you want to work with a memo form.
+
+  2. Choose Tear Off Stationery from the File/Print menu.
+     (Remember: Highlight an item before you release.)
+     You'll know you've succeeded when the new document
+     icon, Untitled, appears next to the Memos pad.
+
+@@ 115 F
+Starting a Document:
+Exercise 3 of 4
+
+@@ 116
+Excellent!
+
+@@ 117
+You created a new folder, instead of a new document.
+We suggest you press Practice or Back and try again.
+
+@@ 118
+You don't seem to have the idea yet. Are you
+sure you understand how to create a new document?
+
+@@ 119 F
+ Press a button to indicate what you want to do next;
+  Continue goes to an exercise on renaming icons.
+
+@@ 120
+More coming up...
+
+@@ 121 F
+
+Don't touch the mouse as we demonstrate creating a memo.
+
+
+@@ 122 F
+1. We select the pad Memos.
+
+@@ 123 F
+2. We choose Tear Off Stationery.
+
+@@ 124
+Both the Practice and Back buttons take you to an explanation
+of how to create a memo.
+
+@@ 125
+The icons in the Supplies window represent pads of stationery.
+To create a memo or a new folder, you select a pad then tear off a
+piece of stationery.
+
+@@ 126 F
+
+ Do this to create a new memo:
+
+  1. Click in the Memos pad icon to select (highlight) the
+     pad named Memos.
+
+  2. Choose Tear Off Stationery from the File/Print menu.
+
+@@ 127 F
+Starting a Document:
+Exercise 3 of 4 (practice)
+
+@@ 128
+It's a good idea to rename a new document. Otherwise you may wind up
+having many documents all named "Untitled": A confusing situation.
+
+@@ 129 F
+
+ Follow these steps to rename Untitled:
+
+  1. Select (highlight) the Untitled icon.
+
+  2. Type this: My Memo
+     (Typing mistake? Press the Backspace key at the main
+     keyboard's upper right.)
+
+@@ 130 F
+Starting a Document:
+Exercise 4 of 4
+
+@@ 131
+You correctly tore off a new memo, but you deleted
+its name. We've given the name My Memo to the icon.
+Now we'll go on.
+
+@@ 132
+Next: Editing a Document
+
+@@ 133
+That's right!  But you named the new
+document "
+
+@@ 134
+Very good!
+
+@@ 135
+You don't seem to have the idea yet. Are you
+sure you understand how to rename a document?
+
+@@ 136 F
+ Press a button to indicate what you want to do next;
+  Continue takes you to the next lesson.
+
+@@ 137 F
+
+This is a demonstration of renaming an icon.
+
+
+
+
+@@ 138 F
+1. We select the icon.
+
+@@ 139 F
+2. We type its new name.
+
+@@ 140
+Both the Practice and Back buttons take you to an explanation
+of how to rename an icon.
+
+@@ 141 F
+As you create documents, it's important to rename them
+so you can tell them apart.
+
+ Do this to rename the Untitled document:
+
+  1. Select (highlight) the Untitled icon.
+
+  2. Type this: My Memo.
+     (Press the Backspace key to correct any mistakes.)
+
+@@ 142 F
+Starting a Document:
+Exercise 4 of 4 (practice)
+
+@@ 143 F
+Starting a Document
+
+@@ 144 F
+} Editing a Document
+
+@@ 145 F
+Overview: Editing a Document
+
+@@ 146 F
+
+This topic teaches you to:
+• Insert text.
+• Replace text.
+• Cut text.
+• Set aside a document.
+
+You'll use a new menu, the
+Edit menu, and a special
+document, the Clipboard.
+
+@@ 147 F
+Editing a Document:
+Overview
+
+@@ 148 F
+} Get ready to edit the My Memo document:
+
+  1. Open the My Memo document icon.  (Select the icon,
+     then choose Open from the File/Print menu.)
+
+
+} Do this to insert your name into the My Memo document:
+
+  2. Select an insertion point in the My Memo window:
+     Place the I-pointer after "From:" then click.
+     You should see an insertion point, a blinking bar.
+     (Mistake? Move the mouse to make the pointer
+     reappear and try again.)
+
+  3. Type a space, then your first name.
+     (Typing mistake? Press the Backspace key at the
+     main keyboard's upper right.)
+
+@@ 149 F
+Editing a Document:
+Exercise 1 of 5
+
+@@ 150
+Can you open the My Memo icon?  Before you can insert text
+you need to open the icon so you can see the document. Press
+Practice for more detailed instructions on how to insert text.
+
+@@ 151
+You didn't insert text after "From:"  Do you know
+how to precisely insert text in a document?
+
+@@ 152
+You've got the idea!
+
+@@ 153 F
+} Press a button to indicate what you want to do next;
+  Continue takes you to another exercise on inserting text.
+
+@@ 154 F
+
+This is a demonstration of inserting text into a document.
+
+
+@@ 155 F
+1. We open the icon.
+
+@@ 156 F
+2. We click to select an insertion point.
+
+@@ 157 F
+3. We type.
+
+@@ 158 F
+4. We press the Backspace key to correct any errors.
+
+@@ 159 F
+Now you can try to insert text into the My Memo document:
+Press Practice or Back to see the instructions.
+
+@@ 160 F
+} Do this to insert your name into the My Memo document:
+
+  1. Click in the My Memo icon to select (highlight) it.
+
+  2. Choose Open from the File/Print menu.
+
+  3. Place the I-pointer after "From:" in the My Memo
+     window, then click to select an insertion point.
+     (Mistake?  Release the mouse button, move the
+     mouse to make the pointer reappear, try again.)
+
+  4. Type a space, then your first name.
+     (Typing mistake?  Press the Backspace key at the
+     main keyboard's upper right.)
+
+@@ 161 F
+Editing a Document:
+Exercise 1 of 5 (practice)
+
+@@ 162 F
+You can only insert text in the ACTIVE window -- the one
+with the highlighted title at the top. The active window
+also has gray bars along two sides.
+
+You click in a window to make it active, to tell Lisa you
+want to work with it. It will appear on top of all other
+windows on the desktop.
+
+} Do this to address the document My Memo to Richard:
+
+  1. Click anywhere in the My Memo window to activate it.
+     Notice how it comes to the top and overlaps part of
+     the LisaGuide window.
+
+  2. Insert "Richard" after "To:" in the first line of
+     the My Memo window.  (Click to select an insertion
+     point, then type. Typing mistake?  Press Backspace.)
+
+@@ 163 F
+Editing a Document:
+Exercise 2 of 5
+
+@@ 164
+You didn't insert text after "To:" in the My Memo window.
+Do you know how to insert text in a document?
+
+@@ 165
+Very good!  However, we're going to change Rick to
+Richard for the next exercise.
+
+@@ 166
+You correctly set the insertion point, but didn't type
+Richard as we suggested. Do you understand how to insert
+text in a document?
+
+@@ 167 F
+} Press a button to indicate what you want to do next;
+  Continue takes you to an exercise on replacing text.
+
+@@ 168 F
+1. We click to activate the window.
+
+@@ 169
+Now you can try to insert "Richard" into the My Memo document.
+
+@@ 170 F
+} Do this to insert "Richard" into the My Memo document:
+
+  1. The My Memo window is the rectangle named My Memo
+     at the desktop's upper right. Click in the My Memo
+     window to activate it: It comes to the top and
+     overlaps LisaGuide, and its title highlights.
+
+  2. Place the I-pointer after "To:" in the My Memo window.
+
+  3. Click to select an insertion point.
+
+  4. Type a space, then type this: Richard
+     (Typing mistake?  Press the Backspace key.)
+
+@@ 171 F
+Editing a Document:
+Exercise 2 of 5 (practice)
+
+@@ 172 F
+
+To: Richard
+
+@@ 173
+You recall that Richard prefers to be addressed as Rick.
+To make the change most efficiently, you need to learn to
+REPLACE TEXT.
+
+@@ 174 F
+} Press the button that indicates how you want to learn
+  to replace text:
+
+  • Demo: To see a demonstration of replacing text.
+
+  • Continue: To try replacing text without seeing a
+          demonstration.
+
+@@ 175 F
+Editing a Document:
+Exercise 3 of 5
+
+@@ 176 F
+To replace text, SELECT then TYPE. As usual, you must
+activate a window (highlight its title) to tell your
+Lisa you want work with it.
+
+ Now edit the name Richard so it becomes Rick. Do
+  this to replace "hard" with "k" in My Memo:
+
+  1. Activate the My Memo window with a click.
+
+  2. Do this to select "hard" in Richard:
+     PLACE the I-shaped pointer between "c" and "h."
+     HOLD DOWN the mouse button and MOVE the pointer
+     through "hard."
+     RELEASE the button when "hard" is highlighted.
+     (Selection not what you want? Just try again.)
+
+  3. Type this: k
+     (Mistake?  Press the Backspace key.)
+
+@@ 177
+Fine!  Replacing just "hard" instead of the whole name also works.
+
+@@ 178
+You inserted Rick into My Memo, but you didn't do it the
+way we suggested, by replacing text.  You'll need to replace
+text to work efficiently with your Lisa.
+
+Press Practice to see the exercise about replacing text restated.
+
+@@ 179
+That's not quite right. Replacing text is a skill you'll use often
+when working with your Lisa.
+
+@@ 180 F
+ Press a button to indicate what you want to do next;
+  Continue takes you to an exercise on cutting text.
+
+@@ 181
+Here we go ...
+
+@@ 182 F
+
+Don't touch the mouse as we demonstrate how to replace text.
+
+
+@@ 183 F
+1. We activate the window.
+
+@@ 184 F
+2. We PRESS and MOVE the pointer over the text.
+
+@@ 185 F
+3. We RELEASE when the text we want highlights.
+
+@@ 186 F
+4. What we type replaces the highlighted text.
+
+@@ 187
+Next you get to replace text.
+
+@@ 188
+Now you can try to replace text.
+
+@@ 189 F
+Replacing text is an efficient way to change "Richard"
+to "Rick" in the My Memo document.
+
+ Do this to replace "hard" by "k" in My Memo:
+
+  1. Activate the My Memo window by clicking in it.
+
+  2. In My Memo, select "hard" from "Richard":
+     Place the pointer between "c" and "h" and hold
+     it still.
+     Hold down the mouse button as you move the
+     pointer through "hard."
+     Release when "hard" is highlighted.
+
+  3. What you type will replace the selected text.
+     Type this: k
+
+@@ 190 F
+Editing a Document:
+Exercise 3 of 5 (practice)
+
+@@ 191 F
+
+To: Rick
+
+@@ 192 F
+After all this, you decide not to send a memo to Rick!
+Using a new menu, the Edit menu, you can cut his name.
+Cut text goes on the Clipboard, a special document.
+We've opened the Clipboard so you can see what you cut.
+
+ Do this to cut "Rick" from the My Memo window:
+
+  1. Activate the My Memo window.
+
+  2. Select (highlight) the name Rick.  (Press before
+     "R", release after "k". Trouble? Start over.)
+
+  3. Choose Cut from the new Edit menu. Notice that since
+     the Clipboard is open you can see what you cut.
+     (Cut something else by mistake?  Choose Undo Last
+     Change from the Edit menu and try again.)
+
+@@ 193 F
+Editing a Document:
+Exercise 4 of 5
+
+@@ 194
+That's right!
+
+@@ 195
+You seem to have the idea of cutting text, although you didn't
+cut Rick.
+
+@@ 196
+You didn't choose Cut from the Edit menu. Cutting text is basic
+to working with Lisa.  Press Practice to see more detailed
+instructions on how to cut text.
+
+@@ 197 F
+ Press a button to indicate what you want to do next;
+  Continue takes you to an exercise on setting aside
+  a window.
+
+@@ 198 F
+Don't touch the mouse as we demonstrate how to cut text.
+
+
+@@ 199 F
+2. We select the text to be cut, and then choose Cut.
+
+@@ 200 F
+3. We can choose Undo Last Change from the Edit menu if
+   we make a mistake, and want to undo the last action.
+
+@@ 201
+Both Practice and Back explain how to cut text.
+
+@@ 202 F
+ Do this to cut "Rick" from the My Memo window:
+
+  1. Activate the My Memo window with a click.
+
+  2. In the My Memo window, place the I-pointer just
+     before the "R" in Rick.
+
+  3. Press and hold as you move the pointer through
+     "Rick" to select (highlight) the text.
+     (Selection not what you want? Just try again.)
+
+  4. Choose Cut from the Edit menu. The selected text
+     disappears from My Memo and appears in Clipboard.
+
+@@ 203 F
+Editing a Document:
+Exercise 4 of 5 (practice)
+
+@@ 204 F
+ Notice how the File/Print menu works:
+
+  1. Select the Example icon in the Samples window with a
+     click, then see what the File/Print menu says. Don't
+     choose from the menu.
+
+  2. Activate the Clipboard window (where the cut text
+     is), then see what the File/Print menu says.
+
+
+ Now make your Lisa close and set aside the Clipboard
+  (You can still cut text when the Clipboard is closed.):
+
+  3. Be sure the Clipboard window is active, then choose
+     Set Aside "Clipboard" from the File/Print menu.
+     (Doesn't say Set Aside "Clipboard"? Redo step 2.)
+     Watch the Clipboard window close and return to the
+     place marked on the desktop by its white icon shadow.
+
+@@ 205 F
+Editing a Document:
+Exercise 5 of 5
+
+@@ 206
+Great! You double-clicked as a shortcut to set aside Clipboard!
+Do you also know how to use Set Aside from the File/Print menu?
+
+@@ 207
+You don't seem to have the idea. Are you sure that you understand
+how to use Set Aside?
+
+@@ 208 F
+Don't touch the mouse as we show how to set aside Clipboard.
+
+
+@@ 209 F
+1. We click in the Clipboard window to activate it.
+
+@@ 210 F
+2. We choose Set Aside from the File/Print menu.
+
+@@ 211
+Press Practice or Back if you want to try setting aside Clipboard.
+
+@@ 212 F
+File/Print items tell you what window or icon they work
+on: Read a File/Print item before you choose it.
+
+
+ Look how items in the File/Print menu change:
+
+  1. In the Samples window, click to select (highlight)
+     the Example icon.  Now read the File/Print menu
+     items without choosing anything from the menu.
+
+  2. Click to activate the Clipboard window (where the
+     cut text is) then look at the File/Print menu.
+
+
+ Clipboard won't be needed for a while. Do this to set
+  the Clipboard window aside:
+
+  3. Be sure the Clipboard window is active, then choose
+     Set Aside "Clipboard" from the File/Print menu.
+
+@@ 213 F
+Editing a Document:
+Exercise 5 of 5 (practice)
+
+@@ 214 F
+ Filing a Document
+
+@@ 215 F
+Overview: Filing a Document
+
+@@ 216 F
+
+This topic teaches you to:
+• Create a new folder.
+• File a document in your
+  new folder.
+• File the new folder on
+  a diskette.
+• Put away documents and
+  folders.
+
+@@ 217 F
+Filing a Document:
+Overview
+
+@@ 218 F
+You can file documents in existing folders or new folders.
+Creating a new folder is like creating a new document.
+
+ Do this to create a folder in which to file My Memo:
+
+  1. Select the pad Empty Folders, in the Supplies window.
+
+  2. Choose Tear Off Stationery from the File/Print menu:
+     A new folder icon named Untitled will appear next to
+     the Empty Folders pad.
+
+  3. Rename the Untitled icon by typing this: Personal
+     (When an icon and its title are highlighted, typing
+     automatically replaces the name.)
+
+@@ 219 F
+Filing a Document:
+Exercise 1 of 4
+
+@@ 220
+You don't seem to have the idea yet. Do you understand
+how to make a new folder? For more detailed instructions,
+press the Practice button.
+
+@@ 221
+You correctly tore off a new folder, but you deleted
+its name.  We've named the icon Personal.  Now we'll
+go on.
+
+@@ 222
+Very good! You named the new folder "
+
+@@ 223
+Ah, you OPENED the new folder.  The folder must be
+closed -- an icon  -- so you can rename it.  To try
+again with more detailed instructions, press the
+Practice button.
+
+@@ 224
+You correctly tore off a new folder, but seemed to have
+trouble renaming it. For more detailed instructions,
+press the Practice button.
+
+@@ 225 F
+ Press a button to indicate what you want to do next;
+  Continue takes you to an exercise on filing.
+
+@@ 226 F
+
+This is a demonstration of creating and renaming a folder.
+
+
+@@ 227 F
+1. We select the pad Empty Folders and choose
+   Tear Off Stationery.
+
+@@ 228 F
+2. We type Personal to rename the new folder.
+
+@@ 229
+To try creating a folder, press Practice or Back.
+
+@@ 230 F
+ Do this to create an empty folder named Personal:
+
+  1. In the Supplies window, click on the Empty Folders
+     pad to select it.
+
+  2. Choose Tear Off Stationery from the File/Print menu.
+     When the Untitled icon appears, go to step 3: do NOT
+     open the icon.
+
+  3. If the Untitled icon is not still highlighted, click
+     to select it, then type "Personal" to rename the icon.
+
+@@ 231 F
+Filing a Document:
+Exercise 1 of 4 (practice)
+
+@@ 232 F
+Two items in the File/Print menu close a window:
+• Save & Put Away closes a window and returns it to its
+  filing home, where it's filed.
+• Set Aside closes a window and puts it on the desktop.
+
+
+ Save and put away the My Memo document:
+
+  1. Activate the My Memo window (at the desktop's upper
+     right) by clicking anywhere in the window.
+
+  2. Make the window close and return to its filing home
+     in the Supplies folder: Choose Save & Put Away from
+     the File/Print menu.
+
+@@ 233 F
+Filing a Document:
+Exercise 2 of 4
+
+@@ 234
+Ah, you chose Set Aside, so the My Memo icon is on the desktop
+instead of in the Supplies folder.
+
+Do you also know how to use Save & Put Away to return My Memo
+to its filing home, the Supplies folder?
+
+@@ 235
+Oops, you put away the Supplies window, not the My Memo window.
+Read what the File/Print menu says before you choose, to be
+sure you put away the window you want.
+
+@@ 236
+You don't seem to have the idea. Do you understand
+how to use Save & Put Away?
+
+@@ 237 F
+Don't touch the mouse as we show how to put away a window.
+
+
+@@ 238 F
+1. We click in the window to activate it.
+
+@@ 239 F
+2. We choose Save & Put Away.
+
+@@ 240
+To try again to put away a window, press Practice or Back.
+
+@@ 241 F
+The File/Print item Save & Put Away closes the active
+window and places its icon in the folder or diskette
+where it was filed.
+
+ Do this to make your Lisa put away the My Memo window:
+
+  1. Click in the My Memo window to activate it.
+
+  2. Choose Save & Put Away from the File/Print menu:
+     HOLD DOWN the mouse button on File/Print in the
+     menu bar.
+     MOVE the pointer over Save & Put Away.
+     RELEASE the button when Save & Put Away highlights.
+
+@@ 242 F
+Filing a Document:
+Exercise 2 of 4 (practice)
+
+@@ 243 F
+Filing on your Lisa is easy: You just move an icon to the
+disk or folder you want.
+
+
+ Refile the document My Memo in the folder Personal:
+
+  1. Press and hold on the My Memo icon, and move it on
+     top of the Personal folder icon. When the Personal
+     icon highlights, release to deposit the document.
+
+
+ Now refile the folder Personal on the diskette Samples:
+
+  2. Move the Personal folder icon to a clear spot in the
+     Samples diskette window -- the rectangle named
+     "Samples" at the desktop's lower right.
+
+@@ 244 F
+Filing a Document:
+Exercise 3 of 4
+
+@@ 245
+You didn't move the My Memo document icon to the Personal
+folder icon. Filing a document or folder by moving it to
+a disk or a folder is a skill basic to using your Lisa.
+
+@@ 246
+Nice work!
+
+@@ 247
+Great, you correctly filed the My Memo document in the Personal
+folder!  Can you also file the Personal folder on the Samples
+diskette?  Just move the Personal folder icon to the
+a clear spot in the Samples window.
+
+@@ 248 F
+ Press a button to indicate what you want to do next;
+  Continue takes you to an exercise on putting things
+  away.
+
+@@ 249
+Next: Putting away
+
+@@ 250 F
+
+This is a demonstration of filing.
+
+
+@@ 251 F
+1. We move a document icon to a folder icon. When the
+   folder icon highlights, we release.
+
+@@ 252 F
+2. We move a folder icon to a diskette window.
+
+@@ 253
+To retry filing, press Practice or Back.
+
+@@ 254 F
+ Refile My Memo by moving it to the folder Personal:
+
+  1. Press and hold on the My Memo icon, and move it to
+     the Personal icon, the small white picture named
+     Personal.
+
+  2. When the Personal icon highlights, release.
+
+
+ Refile the folder Personal on the diskette Samples:
+
+  3. Move the Personal icon (the small white picture) to
+     the Samples window, the large rectangle that says
+     "Samples" across the top.
+
+  4. When the outline of the folder is below the Reports
+     icon, release.
+
+@@ 255 F
+Filing a Document:
+Exercise 3 of 4 (practice)
+
+@@ 256 F
+You can open an icon (little picture) and see its contents
+in a window (large rectangle).  When you close the window
+you see the icon again.
+
+Two File/Print items close the active window:
+• Set Aside closes a window and puts it on the desktop.
+• Save & Put Away closes a window, returns it to its
+  filing home, and saves the latest version of the
+  document or folder on its disk.
+
+
+ You no longer need Supplies, put it away:
+
+  1. Activate the window, then choose Save & Put Away.
+     Watch the window close and return to its filing
+     home, the Samples diskette.
+
+@@ 257 F
+Filing a Document:
+Exercise 4 of 4
+
+@@ 258
+Oh, Supplies is on the desktop, not refiled on Samples. Did
+you choose Set Aside from the File/Print menu?
+
+Can you use Save & Put Away to return Supplies to its filing
+home, the Samples diskette?
+
+@@ 259
+You don't seem to have the idea. Being able to use Save & Put
+Away will ensure you don't lose any of your work.
+
+@@ 260
+Next: Viewing a Document
+
+@@ 261 F
+Don't touch the mouse as we demonstrate how to put away
+the Supplies window.
+
+
+@@ 262
+To try using Save & Put Away again, press Practice or Back.
+
+@@ 263 F
+ Do this to put away the folder Supplies in its filing
+  home, the diskette Samples:
+
+  1. Activate the Supplies window with a click. You'll
+     know the window is active when its title highlights.
+
+  2. Choose Save & Put Away from the File/Print menu.
+
+@@ 264 F
+Filing a Document:
+Exercise 4 of 4 (practice)
+
+@@ 265 F
+ Viewing a Document
+
+@@ 266 F
+Overview: Viewing a Document
+
+@@ 267 F
+
+This topic teaches you to:
+• "Scroll" to parts of a
+  document not visible in
+  a window.
+• Make a window larger
+  or smaller.
+• Move a window.
+
+@@ 268 F
+Viewing a Document:
+Overview
+
+@@ 269
+Now LisaGuide is the active window. See the gray bars at its right
+and bottom edges? These are called SCROLL BARS.
+
+Most documents are longer or wider than their windows reveal, so
+just part of a document shows. Using the different symbols in the
+scroll bars, you can "scroll" to bring hidden parts of the document
+into view.
+
+@@ 270 F
+
+ Open Example, the document you'll learn to scroll in:
+
+  1. In the Samples window, select the Example icon, then
+     choose Open from the File/Print menu. (If Open is
+     dim, no icon is highlighted.)
+
+@@ 271 F
+Viewing a Document:
+Exercise 1 of 7
+
+@@ 272
+That's not it. You have to open the Example icon before you can
+practice scrolling.
+
+Press Practice if you want to see a restatement of the exercise.
+
+@@ 273 F
+ Press a button to indicate what you want to do next;
+  Continue takes you to an exercise on using view arrows
+  to scroll.
+
+@@ 274
+Here's a demonstration of how to open the Example document.
+
+@@ 275
+Press Practice or Back to see a restatement of the exercise.
+
+@@ 276 F
+ Do this to open Example, the document you'll learn to
+  scroll in:
+
+  1. Select (highlight) the Example icon -- it's in the
+     Samples window, at the lower right of the desktop.
+
+  2. Choose Open from the File/Print menu.
+
+@@ 277 F
+Viewing a Document:
+Exercise 1 of 7 (practice)
+
+@@ 278
+The arrows in the scroll bars are called VIEW ARROWS.  When
+you click or press in a view arrow, new text appears a line
+at a time, from the direction in which the arrow is pointing.
+
+@@ 279 F
+
+ Do this to scroll a line at a time through the text in
+  the Example window:
+
+  1. Click to activate the Example window (the rectangle
+     named Example) and make its scroll bars appear.
+
+  2. In the right scroll bar, press and hold on the
+     arrow that points down. When you see "THE END" at
+     the end of document, release.
+
+  3. Press and hold on the arrow that points up. When
+     you see "THE BEGINNING," release.
+
+@@ 280 F
+Viewing a Document:
+Exercise 2 of 7
+
+@@ 281
+Fine!
+
+@@ 282
+You scrolled using an elevator, not a view arrow. Using view
+arrows to scroll is a skill you'll find very useful when
+working with your Lisa. Press Practice if you want to see a
+restatement of how to use a view arrow.
+
+@@ 283
+You scrolled using a view button, not a view arrow. Scrolling
+with view arrows is an very useful skill when working with
+your Lisa. Press Practice if you want to see a restatement
+of how to use an view arrow.
+
+@@ 284
+That's not right. Scrolling with view arrows is an very useful
+skill when working with your Lisa. Press Practice if you
+want to see a restatement of the exercise.
+
+@@ 285 F
+ Press a button to indicate what you want to do next;
+  Continue takes you to an exercise on using an elevator
+  to scroll.
+
+@@ 286
+Here's a demonstration of how to scroll using view arrows.
+
+@@ 287
+Press Practice or Back to see instructions on using the
+view arrows.
+
+@@ 288 F
+ Do this to scroll a line at a time through the text in
+  the Example window:
+
+  1. Click to activate the Example window (at the right)
+     and make its scroll bars appear.
+
+  2. In  Example's right scroll bar, press and hold on the
+     arrow that points down. When you see  "THE END,"
+     release: You're at the end of the document.
+
+  3. In Example's right scroll bar, press and hold on the
+     arrow that points up. When you see "THE BEGINNING,"
+     release: You're back at the beginning.
+
+@@ 289 F
+Viewing a Document:
+Exercise 2 of 7 (practice)
+
+@@ 290
+The plain white boxes in the scroll bars are called
+ELEVATORS. Elevators show where you are in document.
+For example, an elevator at the top of the vertical
+scroll bar shows you're at the document's beginning.
+
+@@ 291 F
+
+ Now scroll using an elevator in the Example window:
+
+  1. Click to activate the Example window.
+
+  2. In the right scroll bar, press and hold on the
+     elevator (the white box). Move it down the scroll
+     bar a bit, then release. Keep doing this until
+     you see "THE END."
+
+  3. Move the elevator back to the top of its scroll
+     bar, then release.  (Anytime you release,
+     scrolling stops.)  See "THE BEGINNING?"
+
+@@ 292 F
+Viewing a Document:
+Exercise 3 of 7
+
+@@ 293
+You scrolled using a view arrow, not an elevator.  The elevators
+are the plain white boxes in the scroll bars.
+
+Using an elevator to  scroll is a skill you'll find very useful when
+working with your Lisa. Press Practice if you want to see a restatement
+of how to use an elevator.
+
+@@ 294
+You scrolled using a view button, not an elevator.  The elevators
+are the plain white boxes in the scroll bars.
+
+Using an elevator to  scroll is a skill you'll find very useful when
+working with your Lisa. Press Practice if you want to see a restatement
+of how to use an elevator.
+
+@@ 295
+That's not right. Using an elevator to  scroll is a skill you'll
+find very useful when working with your Lisa. Press Practice if you want
+to see a restatement of how to use an elevator.
+
+@@ 296 F
+ Press a button to indicate what you want to do next;
+  Continue takes you to an exercise on using view
+  buttons to scroll.
+
+@@ 297
+Here's a demonstration of how to scroll using an elevator.
+
+@@ 298
+Press Practice or Back to see instructions on using an elevator
+to scroll.
+
+@@ 299 F
+The elevators are the plain white boxes in the gray scroll
+bars.  You can use an elevator to scroll quickly.
+
+ Do this to scroll using a white box-like elevator:
+
+  1. Click to activate Example and make its scroll bars
+     appear.
+
+  2. In the right scroll bar, press and hold on the
+     elevator. Move it to the bottom of its gray scroll
+     bar, then release. You'll see "THE END."
+
+  3. Press and hold on the elevator and move it to the
+     top of its scroll bar. When you see "THE BEGINNING,"
+     release.
+
+@@ 300 F
+Viewing a Document:
+Exercise 3 of 7 (practice)
+
+@@ 301
+In the scroll bars next to the view arrows are the last
+four scroll symbols. They look like tiny pages with a
+folded  corner, and are called VIEW BUTTONS.  When you
+click or press in a view button, new text appears a
+"windowful" at a time, like flipping pages in a book.
+
+@@ 302 F
+
+ Do this to use view buttons to scroll by windowfuls:
+
+  1. Activate the Example window.
+
+  2. In the Example window's right scroll bar, click
+     on the lower view button and then on the upper
+     view button until you see how they work.
+
+
+ You won't need the Example document any more:
+
+  3. Put the Example document away. (Activate, choose
+     Save & Put Away from the File/Print menu.)
+
+@@ 303 F
+Viewing a Document:
+Exercise 4 of 7
+
+@@ 304
+You scrolled using a view arrow, not a view button.  A view button
+looks like a little page with a folded corner.
+
+Press Practice if you want to see a restatement of how to use a
+view button.
+
+@@ 305
+You scrolled using an elevator, not a view button.  A view button
+looks like a little page with a folded corner.
+
+Press Practice if you want to see a restatement of how to use a
+view button.
+
+@@ 306
+That's not it. Scrolling with the view buttons is very helpful
+when working with your Lisa. Press Practice if you want
+to see a restatement of how to use an view button.
+
+@@ 307
+Good!
+
+@@ 308
+Great! You correctly used the view buttons. But you forgot
+to put away Example. If you wish, just press Continue and we'll
+put it away for you and go on.
+
+@@ 309 F
+ Press a button to indicate what you want to do next;
+  Continue takes you to an exercise on moving windows.
+
+@@ 310 F
+Here's a demonstration of how to scroll using view buttons.
+
+
+@@ 311 F
+1. We activate the window we want to scroll in.
+
+@@ 312 F
+2. Each time we click in a view button, text scrolls
+   one windowful.
+
+@@ 313 F
+3. The window's already active, so we just choose
+   from the File/Print menu to put it away.
+
+@@ 314
+Press Practice or Back to see instructions on using view buttons
+to scroll.
+
+@@ 315 F
+ Do this to use the page-like view buttons in Example:
+
+  1. Click anywhere in the Example window: Its scroll
+     bars appear.
+
+  2. Click on the view button just above the arrow that
+     points down. Keep clicking until you see "THE END."
+
+  3. Click on the view button just below the arrow that
+     points up. Keep clicking until you see "THE
+     BEGINNING."
+
+
+ Example is no longer needed:
+
+  4. Put the Example window away. (Activate, choose Save
+     & Put Away from the File/Print menu.)
+
+@@ 316 F
+Viewing a Document:
+Exercise 4 of 7 (practice)
+
+@@ 317 F
+You've seen how to move an icon: You can also move a
+window to any spot on the desktop.
+
+ Do this to move the Samples window:
+
+  1. Place the pointer's tip in the title bar at the
+     top of the Samples window.
+
+  2. Press and hold as you move the pointer left, straight
+     across the desktop.
+
+  3. When the flickering outline is at the desktop's lower
+     left corner, release the mouse button.  (Stuck? Press
+     Continue, then press Practice when it appears.)
+
+@@ 318 F
+Viewing a Document:
+Exercise 5 of 7
+
+@@ 319
+Do you know how to move a window? Press Practice
+if you'd like a restatement of how to move a window.
+
+@@ 320
+That's great!
+
+@@ 321
+Fine! You didn't move the window to exactly where you were
+asked to, but you seem to have the idea of moving a window.
+Press Continue, we'll relocate the window
+
+@@ 322 F
+ Press a button to indicate what you want to do next;
+  Continue takes you to an exercise on resizing a window.
+
+@@ 323
+Here's how to move the Samples window to the lower left corner of the
+desktop.
+
+@@ 324
+To see an explanation of how to move a window, press Practice or
+Back.
+
+@@ 325 F
+You can move windows to arrange them on the desktop
+the way you want.
+
+ Do this to move the Samples window to the desktop's
+  lower left, where it will overlap the LisaGuide window:
+
+  1. Place the pointer in Samples's title bar, at the top
+     of the Samples window.
+
+  2. Press and hold as you move the pointer to the left.
+     Keep Samples's bottom edge just above the bottom of
+     the desktop.
+
+  3. Press and hold as you move the pointer until Samples's
+     left edge lines up with LisaGuide's left edge.
+
+  4. Release.
+
+@@ 326 F
+Viewing a Document:
+Exercise 5 of 7 (practice)
+
+@@ 327 F
+You can change the size and shape of a window using the
+SIZE CONTROL BOX at its lower right corner.
+
+ Make the Samples window as wide as the desktop:
+
+  1. Now the Samples window is partly under the LisaGuide
+     window: Click in it to make it active.
+
+  2. Press and hold on Samples's size control box, where
+     the scroll bars intersect.
+
+  3. Move the pointer right: Release when the flickering
+     outline's right edge is at the desktop's right edge.
+
+(To press Continue, activate the LisaGuide window so it
+will come to the top and you can see the Continue button.)
+
+@@ 328 F
+Viewing a Document:
+Exercise 6 of 7
+
+@@ 329
+You've got it!
+
+@@ 330
+Oh, you resized the LisaGuide window!  The task was to resize
+the SAMPLES window. We've resized LisaGuide back to what
+it was.
+
+@@ 331
+Samples is the same size it was. Can you make the Samples window
+as wide as the desktop?  Press Practice or Back to get
+instructions on how to resize.
+
+@@ 332
+Ah, you resized the Samples window to be as wide as LisaGuide,
+instead of as wide as the desktop. But you seem to understand how
+to resize.
+
+@@ 333 F
+Do you understand how to resize a window?
+
+@@ 334 F
+ Press a button to indicate what you want to do next;
+  Continue takes you to an exercise that teaches you to
+  change the view of what's inside in a window.
+
+@@ 335
+Next: Moving and Resizing a Document
+
+@@ 336 F
+Don't touch the mouse as we demonstrate how to make the
+Samples window so wide it covers the desktop.
+
+@@ 337 F
+1. We activate Samples: Its size control box appears.
+
+@@ 338 F
+2. We place the pointer over the size control box.
+
+@@ 339 F
+3. We hold down the button and move the pointer. When the
+   outline is as wide as the desktop, we release.
+
+@@ 340
+To try resizing the Samples window, press Practice or Back.
+
+@@ 341 F
+ Now make the Samples window as wide as the desktop:
+
+  1. Activate Samples by clicking in it. The window comes
+     to the top and its size control box appears.
+
+  2. Place the pointer in the size control box at Sample's
+     lower right corner.
+
+  3. Hold down the mouse button as you move the pointer
+     towards the right edge of the desktop.
+
+  4. Release the mouse button when the flickering outline
+     is as wide as the desktop.
+
+ (To press Continue, activate the LisaGuide window so it
+ will come to the top and you can see the Continue button.)
+
+@@ 342 F
+Viewing a Document:
+Exercise 6 of 7 (practice)
+
+@@ 343
+When working with multiple windows, you can resize and
+move them to overlap as much or as little as you please.
+Note: If you move a window so its scroll bars push
+against the desktop's edge, the window will "shrink" and
+you may need to resize it.
+
+@@ 344 F
+
+ Resize and move the Samples window:
+
+  1. Resize the Samples window so it's just wide enough
+     for its icons to be visible.  You'll first need to
+     activate the window to make its size control box
+     appear.  (Stuck? Press Continue, then press the
+     Practice button when it appears.)
+
+  2. After resizing, move the Samples window to the
+     desktop's lower right corner: It should just fit.
+
+@@ 345 F
+Viewing a Document:
+Exercise 7 of 7
+
+@@ 346
+You don't seem to have it yet. The idea is to resize the Samples
+window and then move it to the lower right corner of the desktop.
+
+@@ 347
+Great!
+
+@@ 348
+You resized the Samples window correctly, but seemed to have some
+trouble moving it to the lower right corner of the desktop.
+
+@@ 349
+Here's a demonstration of how to resize and move the Samples
+window so it just fits between the LisaGuide window and the
+desktop's lower right corner.
+
+@@ 350
+To redo the exercise on resizing and moving the Samples
+window, press Practice or Back.
+
+@@ 351 F
+ Do this to make the Samples window just fit between the
+  LisaGuide window and the desktop's lower right corner:
+
+  1. Activate the Samples window with a click.
+
+  2. PLACE the pointer in the size control box at the
+     Samples window's lower right.
+     PRESS and HOLD as you move the pointer left.
+     RELEASE when the outline is just big enough so
+     all the icons show.
+
+  3. PRESS and HOLD with the pointer in the Samples
+     window's title bar at the top of the window.
+     MOVE the pointer to the right.
+     RELEASE the mouse button when the window is at
+     the desktop's lower right corner.
+
+@@ 352 F
+Viewing a Document:
+Exercise 7 of 7 (practice)
+
+@@ 353 F
+ Stopping LisaGuide
+
+@@ 354 F
+More Editing - Optional
+
+@@ 355 F
+More Filing - Optional
+
+@@ 356 F
+Summaries - Optional
+
+@@ 357 F
+Overview: Stopping LisaGuide
+
+@@ 358 F
+
+That covers your Lisa's basics!
+
+This topic tells you how to:
+• Stop LisaGuide -- and what
+  to do if you don't want to
+  stop yet.
+• Learn about specific kinds
+  of Lisa documents.
+
+If you stop LisaGuide, you
+can always restart it some
+other time: Section A of the
+Owner's Guide tells how.
+
+@@ 359 F
+Stopping LisaGuide:
+Overview
+
+@@ 360 F
+ Choose what to do next:
+  • To stop LisaGuide: Hold down the Apple key to the left
+           of the space bar while you press the period key.
+  • To go on: Press Continue to begin the next topic, More
+           Editing, or choose from the Topics menu.
+  • To learn about a specific kind of Lisa document, see
+          "Getting Started" in the appropriate manual:
+
+Draw pictures:       Make graphs:     Calculate finances:
+
+@@ 361 F
+   LisaDraw           LisaGraph           LisaCalc
+
+@@ 362 FG
+  n       b       h
+
+@@ 363 F
+Work with lists:     Write reports:    Schedule projects:
+
+@@ 364 F
+   LisaList           LisaWrite          LisaProject
+
+@@ 365 FG
+  r       a       c
+
+@@ 366 F
+Stopping LisaGuide:
+Summary
+
+@@ 367 F
+ More Editing
+
+@@ 368 F
+Overview: More Editing
+
+@@ 369 F
+
+In this topic you'll learn to:
+• Quickly select one or more
+  words.
+• Move text.
+• Copy text.
+
+@@ 370 F
+More Editing:
+Overview
+
+@@ 371
+In the folder Reports is the document Annual Report,
+a rough draft of changes in sales and profits for an
+imaginary company, Glade Inc. You will learn to move
+and copy text in the Annual Report document.
+
+@@ 372 F
+
+ Do this to pull Annual Report:
+
+  1. Open the Reports folder.
+     (Select the icon, choose Open.)
+
+  2. Open the Annual Report document. (Stuck? Press
+     Continue, then press the Practice button when
+     it appears.)
+
+@@ 373 F
+More Editing:
+Exercise 1 of 5
+
+@@ 374
+Is there a problem? You need to pull the Annual
+Report document to the desktop before you can edit it.
+
+@@ 375
+You correctly opened the Reports folder, but you
+didn't open the Annual Report document.
+
+@@ 376 F
+ Press a button to indicate what you want to do next;
+  Continue takes you to an exercise on quickly
+  selecting words.
+
+@@ 377
+Next: Selecting words
+
+@@ 378 F
+Don't touch the mouse as we demonstrate how to pull the
+document Annual Report onto the desktop.
+
+
+@@ 379
+Press Practice or Back to retry pulling the Annual Report
+document.
+
+@@ 380 F
+ Do this to open a folder and then open a document in
+  the folder:
+
+  1. Click in the Reports icon to select (highlight) it,
+     then choose Open from the File/Print menu.
+
+  2. The Reports folder window contains the document
+     Annual Report. Select the Annual Report document
+     icon, then choose Open.
+
+@@ 381 F
+More Editing:
+Exercise 1 of 5 (practice)
+
+@@ 382 F
+The Annual Report document needs to be modified: You'll
+get to move and copy text. As usual, SELECTING is the
+first step.
+
+
+ Here are quick ways to select one or more words:
+
+  1. Activate the Annual Report window. (Click in the
+     window so it "comes to the top.")
+
+  2. In the Annual Report window, place the text pointer
+     over the word DRAFT then double-click: click twice
+     quickly but lightly.  (Word not selected? Hold the
+     pointer still over the word and double-click again.)
+
+  3. Select all the words in Annual Report's last line:
+     Double-click on Glade. Keep the button down and move
+     through the last word.
+
+@@ 383 F
+More Editing:
+Exercise 2 of 5
+
+@@ 384
+Not bad! You certainly remember how to select
+text by pressing and holding as you move through
+text.
+
+But the idea of this exercise is to use a
+double-click as a quick way to select words. If
+you want to retry using a double-click, press
+the Practice button.
+
+@@ 385
+That's not quite right. Double-clicking to select words is not
+ a necessary skill for using Lisa, but it's helpful.
+
+@@ 386
+You correctly double-clicked to select
+a word, but seemed to have trouble using the double-click and
+move to select a group of words.
+
+@@ 387 F
+ Press a button to indicate what you want to do next;
+  Continue takes you to an exercise on moving text.
+
+@@ 388 F
+
+Don't touch the mouse as we demonstrate how to
+"double-click" to quickly select a word then a
+group of words from Annual Report.
+
+
+@@ 389 F
+2. We double-click in a word to select it.
+
+@@ 390 F
+3. We double-click and keep the button down,
+   then move to select a group of words.
+
+@@ 391
+Press Practice or Back if you want to retry the exercise on
+quickly selecting a word and a group of words.
+
+@@ 392 F
+ Double-click to quickly select a word:
+
+  1. Click to activate the Annual Report window.
+
+  2. Click twice, quickly but lightly, when
+     the text pointer is over the word DRAFT
+     in the first line of Annual Report.
+     (Mistake? Try again. Hold the pointer
+     still over the word and double-click.)
+
+
+ Do this to quickly select all the words in a line:
+
+  3. In Annual Report's last line, double-click on Glade
+     and keep the button down as you move the pointer
+     through the last word in the line, Report.
+
+@@ 393 F
+More Editing:
+Exercise 2 of 5 (practice)
+
+@@ 394 F
+One way to move text on paper is to use scissors and
+glue to cut and paste. Lisa allows you to move text in
+its documents in a similar way, by cutting and pasting.
+
+ Do this to move a line of text in Annual Report:
+
+  1. Activate the Annual Report window.
+
+  2. In the Annual Report window, select the
+     line "For annual stockholders meeting."
+
+  3. Choose Cut from the Edit menu. (If you want
+     to see the text you cut, open Clipboard.)
+
+  4. Tell Lisa where to put the cut text: Select an
+     insertion point in the blank line above the line
+     that starts "Glade Inc."
+
+  5. Choose Paste from the Edit menu.
+
+@@ 395 F
+More Editing:
+Exercise 3 of 5
+
+@@ 396 F
+You seemed to have had trouble moving text. The idea is:
+• Select text to move.
+• Choose Cut.
+• Select the new location for the text.
+• Choose Paste.
+
+@@ 397
+You correctly cut the text to be moved, but seemed to have
+had some trouble pasting the text to its new location.
+
+@@ 398 F
+ Press a button to indicate what you want to do next;
+  Continue takes you to an exercise on copying text.
+
+@@ 399 F
+This demonstration shows how to cut and paste to move text.
+
+
+@@ 400 F
+2. We select the text we want to move.
+
+@@ 401 F
+3. We choose Cut from the Edit menu.
+
+@@ 402 F
+4. We select the new location for the cut text.
+
+@@ 403 F
+5. We choose Paste from the Edit menu.
+
+@@ 404
+Press Practice or Back to retry the exercise on moving text.
+
+@@ 405 F
+ Do this to move the line about the stockholders meeting
+  to just above the last line:
+
+  1. Activate the Annual Report window with a click.
+
+  2. Select all the words in the line
+     that starts "For annual."
+
+  3. Choose Cut from the Edit menu.
+
+  4. Select an insertion point by clicking in
+     the blank line above the line that starts
+     "Glade Inc."
+
+  5. Choose Paste from the Edit menu.
+
+@@ 406 F
+More Editing:
+Exercise 3 of 5 (practice)
+
+@@ 407 F
+
+PARTIAL DRAFT
+
+
+Sales up 8%.  Profits up 6%.
+
+For annual stockholders meeting
+Glade Inc. Annual Report
+
+@@ 408 F
+To COPY some text and put it elsewhere, you Copy and
+Paste instead of Cut and Paste.
+
+ Do this to make a copy of Annual Report's last line
+  and paste it over "PARTIAL DRAFT" in the window:
+
+  1. Click to activate the Annual Report window.
+
+  2. Select the last line in Annual Report,
+     which starts "Glade Inc."
+
+  3. Choose Copy from the Edit menu.
+
+  4. Select the line "PARTIAL DRAFT" in Annual Report.
+
+  5. Choose Paste from the Edit menu.
+
+@@ 409 F
+More Editing:
+Exercise 4 of 5
+
+@@ 410
+Oops, you chose CUT, not COPY! You've got the right idea
+but the wrong instruction.
+
+We suggest you press Practice unless you're sure
+you understand how to copy text.
+
+@@ 411
+That's not quite right. If you're having trouble, we suggest
+you press Practice.
+
+@@ 412
+You correctly copied the text, but seemed to have trouble pasting
+it in place. If you're having trouble, we suggest you press
+Practice.
+
+@@ 413 F
+ Press a button to indicate what you want to do next;
+  Continue takes you to an exercise that shows you how
+  to tell where a document is filed.
+
+@@ 414
+Next: Shadows
+
+@@ 415 F
+This is demonstration of copying text.
+
+
+@@ 416 F
+2. We select what we want to copy.
+
+@@ 417 F
+3. We choose Copy from the Edit menu.
+
+@@ 418 F
+4. We select where we want the copy to appear.
+
+@@ 419
+Press Practice or Back to retry the exercise on copying text.
+
+@@ 420 F
+To copy text:
+• Select the text you want to copy, choose Copy.
+• Select where you want the copy to appear, choose Paste.
+
+
+ Make a copy of the last line in Annual Report:
+
+  1. Click to activate the Annual Report window.
+
+  2. Select "Glade Inc. Annual Report."
+
+  3. Choose Copy from the Edit menu.
+
+
+ Paste the copied text over Annual Report's first line:
+
+  4. Select "PARTIAL DRAFT" in Annual Report.
+
+  5. Choose Paste from the Edit menu.
+
+@@ 421 F
+More Editing:
+Exercise 4 of 5 (practice)
+
+@@ 422 F
+
+Glade Inc. Annual Report
+
+
+Sales up 8%.  Profits up 6%.
+
+For annual stockholders meeting
+Glade Inc. Annual Report
+
+@@ 423 F
+A gray icon "shadow" marks a window's filing home in a
+folder or diskette. If you open an icon that's on the
+desktop, a white icon shadow marks its desktop spot.
+
+ Do this to get the desktop ready for the next topic:
+
+  1. Put away the Annual Report document. Watch the
+     window close and return to its gray shadow in its
+     filing home, the folder Reports.
+
+     (Hint: When in doubt about what to do, click in the
+     named object, then open the File/Print menu to see
+     if any of its items do what you want.)
+
+@@ 424 F
+
+  2. You won't need Clipboard: Set it aside. Watch the
+     window close and return to its white shadow on the
+     desktop.
+
+@@ 425 F
+More Editing:
+Exercise 5 of 5
+
+@@ 426
+Oh, you moved MOVED Annual Report into Reports. Do you also
+know how to use Save & Put Away so your Lisa will put away
+the icon for you?
+
+@@ 427
+Ah, Annual Report is on the desktop.  You were asked to put
+it away. Do you understand how to use Save & Put Away?
+
+@@ 428 F
+
+If you can't see the Annual Report icon, it may be under
+the Clipboard window.
+
+@@ 429
+You didn't put away Annual Report. Do you understand how
+to use Save & Put Away in the File/Print menu?
+
+@@ 430
+You didn't set aside Clipboard. Do you understand how
+to activate a window and then choose Set Aside?
+
+@@ 431 F
+Don't touch the mouse as we demonstrate how to put away
+Annual Report.
+
+
+@@ 432
+Press Practice or Back if you want to retry the exercise on using
+Save & Put Away.
+
+@@ 433 F
+See the gray icon shadow named Annual Report in the
+Reports window? It marks Annual Report's filing home.
+
+ Do this to put away the Annual Report document:
+
+  1. Click in the Annual Report window to activate it.
+
+  2. Choose Save & Put Away from the
+     File/Print menu. Watch the window close
+     and return to its filing home in Reports.
+
+@@ 434 F
+
+
+ Return the open Clipboard to its spot on the desktop:
+
+  3. Click in the Clipboard window to activate it.
+
+  4. Choose Set Aside from the File/Print menu. Watch
+     the window close and return to its white shadow
+     at the desktop's lower left.
+
+@@ 435 F
+More Editing:
+Exercise 5 of 5 (practice)
+
+@@ 436 F
+ More Filing
+
+@@ 437 F
+Overview: More Filing
+
+@@ 438 F
+
+In this topic you'll learn three
+unrelated skills useful in a
+variety of circumstances as you
+work with your Lisa:
+• Duplicate an icon.
+• Make a stationery pad out of a
+  document.
+• Discard a folder or document by
+  placing it in the Wastebasket.
+  Retrieve from the Wastebasket.
+
+@@ 439 F
+More Filing:
+Overview
+
+@@ 440 F
+You can duplicate a closed document or a closed folder
+and its contents to create a copy as a "backup" or for
+cross-filing.
+
+ Do this to duplicate the Monthly Reports folder:
+
+  1. Select the Monthly Reports icon.
+
+  2. Choose Duplicate from the File/Print menu.
+
+  3. Move the blinking copy onto the desktop to complete
+     the duplication.
+
+@@ 441 F
+More Filing:
+Exercise 1 of 6
+
+@@ 442
+You understand how to duplicate, but you duplicated the
+document Annual Report instead of duplicating the folder
+Reports. Press the Practice button if you'd like to see
+the exercise with more detailed instructions.
+
+@@ 443
+You seemed to have trouble duplicating the folder. Press
+the Practice button if you'd like to see the exercise with
+more detailed instructions.
+
+@@ 444 F
+ Press a button to indicate what you want to do next;
+  Continue takes you to an exercise that shows another way
+  to rename an icon.
+
+@@ 445 F
+This is a demonstration of duplicating a folder.
+
+
+@@ 446 F
+2. We choose Duplicate from the File/Print menu.
+
+@@ 447 F
+3. We move the blinking duplicate to the desktop to
+   complete the duplication.
+
+@@ 448
+Press Practice or Back to retry the exercise on duplicating.
+
+@@ 449 F
+ Do this to duplicate the Monthly Reports folder:
+
+  1. Click in the Monthly Reports icon to select it.
+
+  2. Choose Duplicate from the File/Print menu. The
+     duplicate icon will appear near the original.
+     It will be flashing.
+
+  3. Move the blinking duplicate onto the dark gray
+     desktop to complete the duplication.
+
+@@ 450 F
+More Filing:
+Exercise 1 of 6 (practice)
+
+@@ 451 F
+It's often confusing to have icons with identical names.
+To avoid confusion, you can modify the duplicate's name.
+
+
+ Do this to insert "Dup" after the duplicate's name:
+
+  1. Select the duplicate's icon -- it's on the desktop.
+
+  2. Place the arrow-pointer after "s" of the icon's name.
+     Move the mouse gently to the left until the I-pointer
+     appears. Click to select an insertion point.
+
+  3. Type a space, then type this: Dup
+
+
+ Now file Monthly Reports Dup in the Personal folder:
+
+  4. Move the Monthly Reports Dup icon over the Personal
+     icon. When the Personal icon highlights, release.
+
+@@ 452 F
+More Filing:
+Exercise 2 of 6
+
+@@ 453
+You deleted the duplicate icon's name.  We've named the
+icon Monthly Reports Dup for you.
+
+@@ 454
+Fine! But you named the duplicate "
+
+@@ 455
+You didn't move the renamed duplicate to the Personal
+folder. Are you sure you understand how to file?
+
+@@ 456
+Fine, you correctly filed the duplicate! We'll go on.
+
+@@ 457
+Do you understand how to rename an icon?
+Press Practice for more detailed instructions.
+
+@@ 458 F
+ Press a button to indicate what you want to do next;
+  Continue takes you to an exercise on straightening
+  the desktop.
+
+@@ 459 F
+This is a demonstration of renaming and filing a duplicate.
+
+
+@@ 460 F
+2. We select an insertion point after its name.
+
+@@ 461 F
+3. We type to add to its name.
+
+@@ 462 F
+4. We file the newly named duplicate.
+
+@@ 463
+Press Practice or Back to retry the exercise on renaming and
+filing a duplicate.
+
+@@ 464 F
+ Insert "Dup" at the end of the duplicate's name:
+
+  1. Select the Monthly Reports folder icon you just
+     duplicated -- it's on the desktop.
+
+  2. Place the arrow-pointer just after the icon's name.
+     Wiggle the mouse until the I-shaped pointer appears.
+
+  3. Click to select an insertion point.
+
+  4. Type a space, then type "Dup" to add to its name.
+
+
+ File the duplicate folder in the Personal folder:
+
+  5. Move the Monthly Reports Dup icon over the Personal
+     icon. When the Personal icon highlights, release.
+
+@@ 465 F
+More Filing:
+Exercise 2 of 6 (practice)
+
+@@ 466 F
+ Follow these steps to prepare the desktop for the next
+  exercise:
+
+  1. Put away the Reports folder window.  (Notice the
+     tiny picture of a folder in the title bar? It shows
+     that Reports is a folder.)
+
+  2. Open the folder Personal and verify that the Monthly
+     Reports Dup folder is really there. You'll also see
+     your document My Memo, which will be used next.
+
+@@ 467 F
+More Filing:
+Exercise 3 of 6
+
+@@ 468
+You didn't put away the Reports window. Instead, you set it
+aside on the desktop. Do you understand how to use the Save
+& Put Away instruction to replace folders and documents in
+their filing homes?
+
+@@ 469
+You didn't put away the Reports window. Do you understand how
+to use the Save & Put Away instruction?
+
+@@ 470
+You didn't put away the Reports window, which is now probably
+hidden under the Personal window. Do you understand how
+to use the Save & Put Away instruction?
+
+@@ 471
+So far so good! You put away the Reports window. But you didn't
+open the Personal folder.
+
+@@ 472 F
+ Press a button to indicate what you want to do next;
+  Continue takes you to an exercise on making your own
+  stationery pad.
+
+@@ 473 F
+Don't touch the mouse as we demonstrate how to put away a
+window and then open an icon.
+
+
+@@ 474
+Press Practice or Back to retry the exercise on
+putting a window away and opening an icon.
+
+@@ 475 F
+ Do this to put away the folder Reports:
+
+  1. Click in the Reports window to activate it.
+
+  2. Choose Save & Put Away from the File/Print menu.
+
+
+ Do this to open the folder Personal:
+
+  3. Click in the Personal icon to select it.
+
+  4. Choose Open from the File/Print menu.
+
+@@ 476 F
+More Filing:
+Exercise 3 of 6 (practice)
+
+@@ 477 F
+You can create your own stationery pad from any closed
+document, and just tear off a copy when you want to use
+your personalized paper.  Stationery pads give you an
+endless supply of copies you can work with.
+
+ The My Memo document contains a memo form with your name.
+  Do this to turn My Memo into a personalized pad of memos:
+
+  1. Select the My Memo icon.
+
+  2. Choose Make Stationery Pad from the File/Print menu.
+     Notice that My Memo now looks like a pad of paper.
+
+  3. Type My Pad to rename it.  (You can type to rename an
+     icon whenever its picture and title are highlighted.)
+
+@@ 478 F
+More Filing:
+Exercise 4 of 6
+
+@@ 479
+You don't seem to have the idea yet. Are you
+sure you understand how to make a pad of stationery?
+
+@@ 480
+That's the idea! You created a pad, but you deleted its
+name.  We'll name the pad icon My Pad and go on.
+
+@@ 481
+That's right!  But you named the new
+pad "
+
+@@ 482
+You correctly turned My Memo into a stationery pad, but
+you seemed to have trouble renaming it. Are you sure you
+understand how to rename icons?
+
+@@ 483 F
+ Press a button to indicate what you want to do next;
+  Continue takes you to an exercise on discarding.
+
+@@ 484
+Next: Discarding
+
+@@ 485 F
+
+This is a demonstration of creating a stationery pad.
+
+
+@@ 486 F
+1. We select the basis for the pad, My Memo.
+
+@@ 487 F
+2. We choose Make Stationery Pad from the File/Print menu.
+
+@@ 488 F
+3. The pad is selected: We type to rename it My Pad.
+
+@@ 489
+Press Practice or Back to retry the exercise on creating
+a stationery pad.
+
+@@ 490 F
+
+To:
+From:
+
+@@ 491 F
+
+Date:
+Subject:
+
+@@ 492 F
+If you use letterheads or memo pads, you'll probably want
+to have comparable "stationery" on Lisa. A stationery pad
+has copies of any document you wish.
+
+ Do this to turn the My Memo document into a personalized
+  stationery pad with your name in it:
+
+  1. Select the My Memo icon.
+
+  2. Choose Make Stationery Pad from the File/Print menu.
+
+  3. Type My Pad to rename the icon.
+
+@@ 493 F
+More Filing:
+Exercise 4 of 6 (practice)
+
+@@ 494 F
+Now the Wastebasket is beside the Clipboard. Except when
+you're using LisaGuide, the Wastebasket and Clipboard are
+always on the desktop.
+
+ Do this to discard the Personal folder:
+
+  1. Close the Personal folder window: Use either Set
+     Aside or Save & Put Away, whichever you prefer.
+     (You can discard only an icon, not a window.)
+
+  2. Move the Personal folder icon over the Wastebasket
+     icon. Release when the Wastebasket icon highlights.
+
+@@ 495 F
+More Filing:
+Exercise 5 of 6
+
+@@ 496
+Personal is on the desktop, not in the Wastebasket.
+Can you see the Personal icon? If not, perhaps it's
+hidden under a window.
+
+@@ 497
+To discard something, you put it in the Wastebasket.
+Remember, the Wastebasket accepts only icons, not windows.
+
+@@ 498 F
+ Press a button to indicate what you want to do next;
+  Continue takes you to an exercise on retrieving from
+  the Wastebasket.
+
+@@ 499 F
+
+This is a demonstration of how to discard something.
+
+
+@@ 500 F
+1. We put away the folder we want to discard.
+
+@@ 501 F
+2. We press and hold as we move the folder icon over
+   the Wastebasket icon.
+
+@@ 502 F
+3. We release when the Wastebasket icon highlights.
+
+@@ 503
+Press Back or Practice to retry the exercise on discarding.
+
+@@ 504 F
+To discard a document or folder, close it then put it
+in the Wastebasket.
+
+ Do this to close the Personal window:
+
+  1. Click anywhere in the window to activate it.
+
+  2. Choose Save & Put Away from the File/Print menu.
+
+
+ Do this to put the folder Personal in the Wastebasket:
+
+  3. Press and hold over the Personal folder icon, and
+     move the pointer's tip over the Wastebasket icon.
+
+  4. When the Wastebasket icon highlights, release the
+     mouse button.
+
+@@ 505 F
+More Filing:
+Exercise 5 of 6 (practice)
+
+@@ 506 F
+You can always retrieve the last thing you've discarded:
+Just open the Wastebasket and move the discarded item out.
+
+ Do this to retrieve the Personal folder from the
+  Wastebasket:
+
+  1. Open the Wastebasket.  (Select the Wastebasket icon
+     then choose Open from the File/Print menu.)
+
+  2. Move the Personal folder out of the Wastebasket and
+     onto the desktop.
+
+  3. Set aside the Wastebasket window.
+
+@@ 507 F
+More Filing:
+Exercise 6 of 6
+
+@@ 508
+Right! You seem to understand how to retrieve from the
+Wastebasket. But you put the Personal folder in the
+Samples window instead of on the desktop.
+
+@@ 509
+You don't seem to have the idea yet. Are you
+sure you can retrieve things from the Wastebasket?
+
+@@ 510
+You correctly removed the Personal folder from
+the Wastebasket, but you forgot to set aside the Wastebasket.
+If you wish, just press Continue and we'll set
+aside the Wastebasket for you and go on.
+
+@@ 511 F
+
+This is a demonstration of retrieving from the Wastebasket.
+
+
+@@ 512 F
+1. We open the Wastebasket.
+
+@@ 513 F
+2. We move the item we want to retrieve onto the desktop.
+
+@@ 514 F
+3. We set aside the Wastebasket.
+
+@@ 515
+Press Practice or Back to retry the exercise on retrieving from
+the Wastebasket.
+
+@@ 516 F
+ To retrieve the Personal folder from the Wastebasket:
+
+  1. Select the Wastebasket.
+
+  2. Choose Open from the File/Print menu.
+
+  3. Remove the folder Personal from the Wastebasket:
+     Press and hold over the Personal folder icon and
+     move the icon onto the desktop, then release.
+
+  4. Activate the Wastebasket window with a click.
+
+  5. Choose Set Aside from the File/Print menu.
+
+@@ 517 F
+More Filing:
+Exercise 6 of 6 (practice)
+
+@@ 518 F
+ Summaries
+
+@@ 519 F
+Overview: Summaries
+
+@@ 520 F
+
+This topic contains the summaries you've
+seen throughout  LisaGuide. There are no
+tasks, you just get to read summaries.
+
+To stop LisaGuide now, choose Stopping
+LisaGuide from the Topics menu.
+
+To go to another topic, now or while
+reading the summaries, choose from the
+Topics menu.
+
+@@ 521 F
+Summaries:
+Overview
+
+@@ 522 F
+Of Mice & Menus Summary
+
+@@ 523 F
+
+The mouse moves a pointer on Lisa's DESKTOP, the dark gray part of
+the screen. Using the mouse, you press "buttons" on Lisa's screen
+and choose instructions to Lisa from MENUS. Menu names are shown
+in the white menu bar at the top of the screen.
+
+• Press a button, such as the Continue button:
+     Place the tip of the arrow-shaped pointer in the button.
+     Hold the mouse still.
+     Click: Press the mouse button then release it.
+
+• Choose from a menu:
+     Place the pointer's tip over the menu name.
+     Press and hold on the mouse button while you move the
+     pointer to the menu item you want to choose.
+     Release the mouse button when the item highlights
+     (turns dark).
+
+Can't do the numbered tasks in a LisaGuide exercise?  Press Continue
+to make the Practice and Demo buttons appear. Then press Practice
+to see the exercise restated, or press Demo to see a demonstration
+of how to do the exercise; usually you won't need a demonstration.
+
+@@ 524 F
+Summaries:
+Of Mice & Menus
+
+@@ 525
+Starting a Document Summary
+
+@@ 526 F
+
+Documents and folders are stored on DISKS. On Lisa's desktop, closed
+documents, folders, disks, etc are shown as ICONS, tiny pictures. The
+contents of open objects are shown in rectangular WINDOWS.
+
+• Tell Lisa what icon or window to work with, click in it:
+     A selected icon "highlights" -- turns dark.
+     The active window's title is highlighted, and gray bars
+     appear at its right and bottom edges.
+
+• Open an icon:
+     Select the icon.
+     Choose Open from the File/Print menu.
+
+• Create a document:
+     Select a stationery pad icon.
+     Choose Tear Off Stationery from the File/Print menu.
+
+• Rename an icon:
+     Select the icon.
+     Type the new name.
+
+@@ 527 F
+Summaries:
+Starting a Document
+
+@@ 528
+Editing a Document Summary
+
+@@ 529 F
+
+When working with text, you select the text to work with, then
+tell Lisa what to do.
+
+• Select (highlight) text:
+     Press and hold as you move the pointer through the text
+     you want to select.
+
+• Insert text:
+     Click to select an insertion point.
+     Type.
+
+• Replace text:
+     Select (highlight) text.
+     Type.
+
+• Cut text:
+     Select text.
+     Choose Cut from the Edit menu.
+
+To undo an action: Choose Undo Last Change from the Edit menu.
+To correct a mistake while typing, press the Backspace key.
+
+@@ 530 F
+Summaries:
+Editing a Document
+
+@@ 531
+Filing a Document Summary
+
+@@ 532 F
+
+Each document and folder has a filing home, where it's filed.
+
+• Change a filing home:
+     Move an icon to another folder or disk.
+
+• Replace an icon in its filing home, save changes:
+     Select the icon.
+     Choose Save & Put Away from the File/Print menu.
+
+• Close a window, replace in its filing home, save changes:
+     Activate the window.
+     Choose Save & Put Away.
+
+• Close a window, place on the desktop:
+     Activate the window.
+     Choose Set Aside from the File/Print menu.
+
+• Create a folder:
+     Select the Empty Folders stationery pad.
+     Choose Tear Off Stationery from the File/Print menu.
+
+@@ 533 F
+Summaries:
+Filing a Document
+
+@@ 534
+Viewing a Document Summary
+
+@@ 535 F
+
+• View a document in a window:
+     Activate the window so the gray scroll bars appear.
+     Click or press the arrows to scroll line-by-line.
+     Click or press the page-like view buttons to scroll
+     by windowfuls.
+     Move the plain box-like elevators to see any part
+     of a document.
+
+• Resize a window:
+     Activate the window.
+     Press and hold in its size control box at the window's
+     lower right corner, where its scroll bars intersect.
+
+• Move a window:
+     Press and hold in its title bar.
+
+@@ 536 F
+Summaries:
+Viewing a Document
+
+@@ 537
+More Editing Summary
+
+@@ 538 F
+
+• Quickly select a word:
+     Double-click in it.
+
+• Quickly select a group of words:
+     Double-click in the first word and hold down the mouse button
+     as you move the pointer throught the rest of the words.
+
+• Move text:
+     Select the text to be moved, choose Cut from the Edit menu.
+     Select the new location, choose Paste from the Edit menu.
+
+• Copy text:
+     Select the text to be copied, choose Copy from the Edit menu.
+     Select the new location, choose Paste from the Edit menu.
+
+@@ 539 F
+Summaries:
+More Editing
+
+@@ 540
+More Filing Summary
+
+@@ 541 F
+
+• Duplicate a closed document or folder and its contents:
+     Select the icon.
+     Choose Duplicate from the File/Print menu.
+     Move the blinking copy to complete the duplication.
+
+• Create a stationery pad:
+     Select a document icon.
+     Choose Make Stationery Pad from the File/Print menu.
+
+• Discard a closed folder or document:
+     Move the icon to the Wastebasket.
+
+• Retrieve an item from the Wastebasket:
+     Open the Wastebasket.
+     Move the icon out of the Wastebasket.
+
+@@ 542 F
+Summaries:
+More Filing
+
+@@ 543
+Stopping LisaGuide Summary
+
+@@ 544 F
+That completes the last LisaGuide topic. You can begin working with
+a specific kind of document: See the Getting Started section in one
+of these manuals:
+
+  • LisaGraph, to make graphs.
+  • LisaDraw, to draw pictures.
+  • LisaCalc, to calculate finances.
+  • LisaWrite, to write reports, etc.
+  • LisaList, to work with lists.
+  • LisaProject, to schedule projects.
+
+You can stop LisaGuide now and later review LisaGuide, if you wish.
+Section A of the Owner's Guide tells how to restart LisaGuide.
+
+
+ Choose what you want to do:
+  • To stop using LisaGuide: Hold down the Apple key to the
+    left of the space bar while you press the period key.
+  • To continue using LisaGuide: Choose from the Topics menu.
+
+@@ 545 F
+Summaries:
+Stopping LisaGuide
+

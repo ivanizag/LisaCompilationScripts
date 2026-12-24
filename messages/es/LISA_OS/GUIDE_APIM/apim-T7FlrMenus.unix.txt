@@ -1,0 +1,85 @@
+1
+Archivo/Imprimir
+Apartar todo
+Apartar
+-
+Guardar y retirar
+Abrir
+Duplicar/D
+Arrancar hoja
+Hacer bloc de hojas
+
+2
+Edición
+Deshacer el último cambio
+-
+Cortar/X
+Copiar/C
+Pegar/V
+-
+Seleccionar todos los iconos/A
+
+3
+Vista
+Con iconos
+Alfabética
+Cronológica
+
+4
+Disco
+Reparar
+Borrar
+
+5
+Special
+Trace All
+Trace Off
+Trace Events
+Trace FEntry
+Trace Catalog
+Trace FDocCtrl
+Trace FVolCtrl
+Trace Filer
+Print Docs
+Print Vols
+Print Tools
+Print Devs
+Set Time
+Check Heap
+Sound
+Window Sizing
+Boot Unmount
+Compact Icons
+Grid Icons
+Arrange Icons
+Quit
+
+6
+xtra
+Apartar
+Abrir
+Guardar y retirar
+Iconos
+Papelera
+Portapapeles
+Preferencias
+Disco
+Disquete
+Sin título
+Carpeta
+Herramienta
+Reloj
+Calculadora
+bloques libres de
+Copia de seguridad:
+nunca
+Título
+Tamaño
+Modificado
+Creado
+
+
+
+
+
+

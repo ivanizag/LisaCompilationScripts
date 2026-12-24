@@ -1,0 +1,46 @@
+; The names of LisaGuide's simulated Desktop, the texts its tests look for
+; in the sample documents, and the texts of its buttons, in the lessons'
+; commands: "English = Translation"; see scripts/host/lisaguide.py.
+; Menu items as in apim-T7FlrMenus and apim-t7TutorMenus, without the
+; shortcut.
+
+Samples = Muestras
+Supplies = Suministros
+Reports = Informes
+Memos = Notas
+Empty Folders = Carpetas vacías
+Wastebasket = Papelera
+Clipboard = Portapapeles
+Untitled = Sin título
+Annual Report = Informe anual
+Annual Report Dup = Informe anual Copia
+Monthly Reports = Informes mensuales
+Monthly Reports Dup = Informes mensuales Copia
+My Memo = Mi nota
+My Pad = Mi bloc
+Example = Ejemplo
+
+Set Aside Everything = Apartar todo
+Set Aside = Apartar
+Save & Put Away = Guardar y retirar
+Open = Abrir
+Duplicate = Duplicar
+Tear Off Stationery = Arrancar hoja
+Make Stationery Pad = Hacer bloc de hojas
+Undo Last Change = Deshacer el último cambio
+Cut = Cortar
+Copy = Copiar
+Paste = Pegar
+Select All Icons = Seleccionar todos los iconos
+
+YOUR NAME = SU NOMBRE
+From = De
+From: = De:
+To: = Para:
+DRAFT = BORRADOR
+PARTIAL DRAFT = BORRADOR PARCIAL
+Glade Inc. Annual Report = Glade Inc. Informe anual
+
+Back = Atrás
+Continue = Continuar
+Practice = Practicar

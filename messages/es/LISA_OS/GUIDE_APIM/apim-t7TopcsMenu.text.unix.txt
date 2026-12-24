@@ -1,0 +1,25 @@
+16
+Temas
+Ratones y menús
+Crear un documento
+Editar un documento
+Archivar un documento
+Ver un documento
+Salir de LisaGuide
+-
+Más edición - Opcional
+Más archivo - Opcional
+Resúmenes - Opcional
+
+16
+Topics
+M&M
+START
+EDIT1
+FILE1
+VIEW
+STOP
+-
+EDIT2
+FILE2
+SUMM

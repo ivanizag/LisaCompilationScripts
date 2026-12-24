@@ -1,0 +1,286 @@
+1
+?
+Espere
+Alto
+Nota
+Atención
+Cancelar
+OK
+
+1 note alert
+La alerta ^N no tiene entrada en el archivo de frases.^L
+La última orden fue ^C.
+
+2 stop alert
+Ha habido un problema al leer el disco de arranque.
+Conviene que guarde sus documentos cuanto antes.
+
+3 stop alert=1
+
+4 wait alert=1
+
+100 wait alert
+Moviendo ^1 a ^2.
+; Moving icon(s) to another disk.
+; 1) source object name, 2) destination object name.
+
+101 wait alert
+Duplicando ^1 en ^2.
+; Making a copy of a blinking duplicate on the same disk.
+; 1) object name,  2) user disk name
+
+
+103 stop alert
+La operación anterior no se puede deshacer.
+; The user selected "Undo Last Change" and the last operation can not be undone.
+
+
+106 wait alert
+Creando un documento nuevo a partir de ^1 en ^2.
+; Creating a new document
+; 1) name of pad, 2) user disk name
+
+107 wait alert
+Creando una carpeta nueva a partir de ^1 en ^2.
+; Creating a new folder
+; 1) name of pad, 2) user disk name
+
+
+114 note alert
+No se puede restaurar el estado del escritorio para el ^1.
+; Mounting a disk.  The system crashed while the disk was mounted or the
+; desktop state file is damaged.
+; 1) device name
+
+
+118 stop soft; soft; alert
+Se ha alcanzado la longitud máxima del nombre (^1 caracteres).
+; Typing exceeded the maximum name size
+
+119 stop soft; alert
+El nombre seleccionado no se puede cambiar.
+; Attempted to edit a non-editable name (currently only tool names).
+
+120 stop alert
+No hay texto seleccionado.
+; An editing was command given without a text selection
+
+121 stop alert
+Este tipo de recorte no se puede pegar en un nombre.
+; Attempted to paste non-text into name.
+
+122 stop soft; medium; alert
+Antes de escribir hay que seleccionar un icono o su nombre.
+; Attempted typing without a selected icon or text.
+
+
+124 note silent
+?
+; Parameter memory is good but snapshot on disk is bad.
+
+125 note silent
+?
+; Parameter memory is bad but snapshot on disk is good.
+
+
+127 note medium+alert
+Se ha desconectado el ratón.
+; The mouse was unplugged
+
+255 stop alert
+Operación cancelada a petición suya.
+; User responded with 'cancel' to a prior caution alert
+; References:
+;   FDocCtrl.TellUserWhy
+
+263 wait alert
+Cancelando la operación a petición suya.
+; User aborted operation via 'command.'
+; References:
+;
+
+; DISKS BY LOCATION
+
+400
+disquete superior
+; Drive 1
+
+401
+disquete inferior
+; Drive 2
+
+
+435
+No se pueden mostrar más documentos.
+; tooBusy - ?
+
+
+;
+;   string constants
+;
+
+700
+Title
+; List view column header
+
+701
+Size
+; List view column header
+
+702
+Modified
+; List view column header
+
+703
+Created
+; List view column header
+
+704
+blocks free out of
+;  Disk status panel
+
+705
+.   Backed up:
+; Disk status panel
+
+706
+never
+; Disk status panel if never backed up.
+
+707
+xAx x9x x$x x%x x.9 x.% 9,9 A'A
+; Field editor word selection table.
+
+708
+Untitled
+; Default name for new documents.
+
+;
+; ---  initial titles under system icons ---
+;
+
+710
+Diskette
+; Diskette icon name after initialization
+
+711
+Disk
+; Hard disk icon name after initialization
+
+712
+Configuration
+; Configuration tool (computer icon) initial name
+
+713
+Trash
+; Trash icon initial name
+
+714
+Clipping
+; The scrap icon initial name
+
+;
+; ---  window titles for unnamed icons ---
+;
+
+720
+Folder
+
+721
+Document
+
+722
+Trash
+
+723
+Calculator
+
+724
+Configuration
+
+725
+Clipping
+
+726
+Clock
+
+727
+Document Pad
+
+728
+Folder Pad
+
+729
+Tool
+
+730
+Diskette
+
+731
+Disk
+
+732
+Untitled
+
+750
+Document
+; Name used for a document found during recovery
+
+751
+Paper
+; used to form stationery name.  Concatenated with tool name.
+
+752
+Tools
+; name of folder which contains the tools
+
+753
+Empty Folders
+; name of folder pad
+
+;
+; --- 1000 to 2000 are for Tool Names ---
+;
+
+1000
+Unknown
+
+1001
+LisaWrite
+
+1002
+LisaGraph
+
+1003
+LisaCalc
+
+1004
+LisaDraw
+
+1005
+LisaList
+
+1006
+LisaBalls
+
+1007
+LisaGuide
+
+1008
+Lisa Project Manager
+
+1010
+LisaTerminal
+
+1011
+Configuration
+
+1012
+Calculator
+
+1013
+Clock
+
+0
+
+

@@ -83,11 +83,28 @@ As with the Office System, `make apptest_es` makes them with messages/es, into
 `out/disks/es/apps/`, and `make apptest_languages` with every folder of messages/. Only
 `apptext` and the steps after it run for each language. A few files from Apple's diskettes
 stay in English: LisaCalc's pictures (CIRCLEBOX, FINDBOX, FUNCHINTS, PRINTBOX, STATUSBOX)
-and its formula keywords (TABLES), and LisaWrite's SEARCH.LOTUS. LisaGuide is all in
-English: the source has only its program, so its lessons (the compressed script
-{T7}LGCSCRIPT.TEXT with its word list and map, the 36 recorded demonstrations and the
-lesson list) and its Filer menus come from Apple's LisaGuide 3.0 diskette, and its own
-message files aren't in messages/ yet.
+and its formula keywords (TABLES), and LisaWrite's SEARCH.LOTUS.
+
+LisaGuide's lessons aren't in the source, only its program: they come from Apple's
+LisaGuide 3.0 diskette, as a compressed script ({T7}LGCSCRIPT.TEXT) with its word list
+and map, the 42 recorded demonstrations and the lesson list. scripts/host/lisaguide.py
+turns the script's texts into messages/LANG/LISA_OS/GUIDE_APIM/lessons.txt
+(`lisaguide.py extract`), and back into the script with a new word list and map
+(`lisaguide.py build`, run by `appdisks`). Without a translation it gives Apple's files
+unchanged. Next to lessons.txt, a language has:
+- names.txt: the names the lessons' commands use for icons, documents, menu items, the
+  texts the exercises look for in the sample documents (From:, PARTIAL DRAFT...) and
+  the buttons, as "English = Translation". They must match what the user sees, as the
+  lessons find the menu items and names by their text.
+- apim-T7FlrMenus, apim-t7TopcsMenu and apim-t7TutorMenus: the simulated Desktop's
+  menus, and the Topics and Tutor menus.
+- apim-IMAlert and apim-t7FLRALERT: LisaGuide's alerts and the simulated Desktop's.
+
+The recorded demonstrations replay mouse positions, so they are the same for every
+language. A translated text should take no more lines than Apple's, as the lesson's
+window and buttons are laid out around it. The new word list leaves out the offsets
+whose codes start with * or <: LisaGuide would read (*... as a comment and (<... as a
+different kind of argument, miss the label in it, and run to the end of the script.
 
 The applications keep Apple's tool numbers (LisaWrite 1, LisaGraph 2, LisaCalc 3,
 LisaDraw 4, LisaList 5, LisaProject 8, LisaTerminal 10), so they get their icons from

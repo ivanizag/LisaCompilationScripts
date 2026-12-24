@@ -152,11 +152,12 @@ MESSAGES ?= us
 PROFILE_MB ?= 5
 MSG := $(R)/messages/$(MESSAGES)
 # A file that messages/$(MESSAGES) doesn't have comes from messages/us. The
-# files of the applications with diskettes of their own are for the apptext
-# step, the others for the text step
+# files of the applications with diskettes of their own and LisaGuide's are
+# for the apptext step, the others for the text step
 MSG_ALL := $(shell find $(MSG) $(R)/messages/us -type f 2>/dev/null)
 APP_MSG_FILES := $(foreach d,APLW APBG APLC APLD APLL APLP APLT,\
-  $(filter $(MSG)/APPS/$(d)/% $(R)/messages/us/APPS/$(d)/%,$(MSG_ALL)))
+  $(filter $(MSG)/APPS/$(d)/% $(R)/messages/us/APPS/$(d)/%,$(MSG_ALL))) \
+  $(filter $(MSG)/LISA_OS/GUIDE_APIM/% $(R)/messages/us/LISA_OS/GUIDE_APIM/%,$(MSG_ALL))
 MSG_FILES := $(filter-out $(APP_MSG_FILES),$(MSG_ALL))
 TEXT_EXEC := $(X)/text/LOS-TEXT.TEXT
 APPTEXT_EXEC := $(X)/apptext/LOS-APPTEXT.TEXT
@@ -213,7 +214,14 @@ APPDISK_MADE := $(if $(PATCHED),$(APPDISK_DIR)/.made)
 APP_DISKS := 1:LisaWrite 2:LisaGraph 3:LisaCalc 4:LisaDraw 5:LisaList \
   8:LisaProject 10:LisaTerminal
 ALL_DISKS := $(APP_DISKS) 7:LisaGuide
-GUIDE_COPIES := $(foreach f,$(GUIDE_DATA),$(GD1):{T7}$(f):APIM/{T7}$(f))
+# LisaGuide's lessons and simulated Desktop in the language of
+# messages/$(MESSAGES)/LISA_OS/GUIDE_APIM, made by scripts/host/lisaguide.py
+# from Apple's: these files of the diskette come from there
+GUIDE_MSG := $(MSG)/LISA_OS/GUIDE_APIM
+GUIDE_TEXT := $(V)/guide-$(MESSAGES)
+GUIDE_BUILT := FlrMenus.text LGCSCRIPT.TEXT LGCScriptMap LGCScriptWords
+GUIDE_COPIES := $(foreach f,$(GUIDE_DATA),$(GD1):{T7}$(f):APIM/{T7}$(f)$(if \
+  $(filter $(f),$(GUIDE_BUILT)),:$(GUIDE_TEXT)/$(f)))
 # the text, disks and test results of the messages used, and those of the
 # applications
 TEXT  := $(C)/text-$(MESSAGES).image
@@ -469,7 +477,13 @@ $(APPTEXT): $(C)/guide.image $(APP_MSG_FILES) $(MERGED_MADE) $(APPTEXT_EXEC) \
 # in the same language, initializes them first, as it does a blank diskette,
 # naming them AOS 3.0 as Apple's. The host writes the exec files that fill
 # them, and LisaGuide's lessons, on a copy of the apptext disk
+$(GUIDE_TEXT)/.made: $(GD1) $(filter $(GUIDE_MSG)/%,$(MSG_ALL)) $(T)/lisaguide.py \
+  $(VOLTOOLS)
+	python3 $(T)/lisaguide.py build $(GD1) $(GUIDE_MSG) $(GUIDE_TEXT)
+	touch $@
+
 $(AD)/.made: $(APPTEXT) $(DD)/installed-$(TAG)-$(PROFILE_MB)MB.image $(APPDISK_EXEC) $(APPDISK_MADE) $(GD1) \
+  $(GUIDE_TEXT)/.made \
   $(P)/appblanks.script $(P)/appdisks.script \
   $(T)/blankdc42.py $(T)/mkbuilddisk.py $(T)/checkdisk.py $(VOLTOOLS) \
   | $(ROM)

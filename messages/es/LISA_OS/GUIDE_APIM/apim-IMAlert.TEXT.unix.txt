@@ -1,0 +1,88 @@
+1
+?
+ESPERE
+ALTO
+NOTA
+ATENCION
+Cancelar
+OK
+
+1 note alert
+La alerta ^N no tiene entrada en el archivo de frases.^L
+La última orden fue ^C.
+
+2 stop alert
+Ha habido un problema al leer el disco de arranque.
+Conviene que guarde sus documentos cuanto antes.
+
+401 stop alert
+Copiar disco.  Si estuviera usando el sistema real en vez del tutorial, el
+contenido del disco "^1" se copiaría en el disco "^2".  Eso tardaría
+varios minutos.^L^LHaga clic en el botón Cancelar de la derecha para seguir
+sin copiar el disco.
+
+402 stop alert
+Borrar.  Si estuviera usando el sistema real en vez del tutorial,
+se borraría la información del disco "^1".  Eso tardaría
+varios minutos.^L^LHaga clic en el botón Cancelar de la derecha para seguir
+sin borrar el disco.
+
+403 stop alert
+Reparar.  Si estuviera usando el sistema real en vez del tutorial,
+el sistema revisaría la información del disco "^1".  Si encontrara
+incoherencias, cambiaría la información grabada para intentar
+eliminarlas.^L^LEl Lisa no puede reparar daños físicos del
+disco, como arañazos, agujeros, huellas, dobleces o superficies gastadas.^L^L
+Haga clic en el botón Cancelar de la derecha
+para seguir sin revisar ni reparar el disco.
+
+410 wait alert
+Pasando al tema ^1.
+; Skip to the topic named in 1).
+
+411 stop alert
+No se puede crear el catálogo de arranque.
+
+412 wait alert
+Iniciando LisaGuide ^L
+Aprendizaje interactivo del Lisa Office System.^L
+^L^2 1983, Apple Computer Inc.
+;  1) imVersion  2) copyright. 3) theApple;
+
+413 wait alert
+Creando el mapa de lecciones.
+^L Revisando ahora la lección número ^99.
+
+414 stop alert
+No se puede crear el mapa de lecciones.
+
+415 caution ok alert
+Para crear el mapa de lecciones
+hay que leer todo el guion de LisaGuide.
+; MakeLocMap
+
+416 caution ok alert
+Falta el mapa de lecciones o está dañado. ¿Lo reconstruyo?
+Tarda unos 7 minutos y hace que LisaGuide vaya más rápido.
+; FixLocMap
+
+417 caution ok alert
+El mapa de lecciones está incompleto. ¿Lo completo?
+Tarda unos 7 minutos y hace que LisaGuide vaya más rápido.
+; FixLocMap
+
+418 caution ok alert
+Va a volcar la sintaxis del archivo de guion. Tardará un rato
+y no se puede interrumpir. ¿Continuar?
+; DumpSyntax
+
+419 wait alert
+Creando el guion codificado de LisaGuide.
+^L Revisando ahora la lección número ^99.
+
+420 caution ok alert
+Escribiendo el guion codificado de LisaGuide en el archivo ^1^2^3^L
+Para ello hay que leer todo el guion de LisaGuide.
+; DumpCScript
+
+0

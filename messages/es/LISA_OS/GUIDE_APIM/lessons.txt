@@ -1,0 +1,3384 @@
+; LisaGuide's lessons in Spanish: each text under the number of the English
+; one in messages/us/LISA_OS/GUIDE_APIM/lessons.txt (see
+; scripts/host/lisaguide.py); a number missing here keeps the English text.
+
+@@ 1
+
+Para:
+
+@@ 2
+De:
+
+@@ 3
+Fecha:
+Asunto:
+
+@@ 4
+
+BORRADOR PARCIAL
+Para la junta anual de accionistas
+
+Ventas: +8%.  Beneficios: +6%.
+
+
+Glade Inc. Informe anual
+
+@@ 5
+
+EL PRINCIPIO
+
+
+El
+
+ascensor
+
+es el
+
+cuadro
+
+blanco
+
+de la
+
+barra.
+
+Cuando
+
+el texto
+
+se mueve,
+
+el
+
+ascensor
+
+también
+
+se mueve.
+
+
+
+
+EL MEDIO
+
+
+
+La
+
+posición
+
+del
+
+ascensor
+
+en
+
+su
+
+barra
+
+indica
+
+dónde
+
+está
+
+usted
+
+en
+
+el
+
+documento.
+
+
+
+EL FINAL
+
+@@ 6
+¡Bienvenido a LisaGuide!
+
+@@ 7
+LisaGuide le presenta funciones que se usan en todo el Lisa,
+entre ellas un dispositivo llamado "ratón". Cuesta un poco
+acostumbrarse, pero permite comunicarse con el Lisa con rapidez.
+
+ Ahora va a usar el ratón. No pulse su botón hasta que se le
+  indique. Haga cada tarea numerada:
+
+  1. Ponga el ratón a la izquierda o a la derecha del Lisa.
+     Despeje un espacio de unos 15 cm para moverlo.
+
+@@ 9
+
+  2. Sujete el ratón como se muestra. Muévalo por
+     la mesa y mire el puntero en la pantalla.
+     ¿Problemas? Levante el ratón y colóquelo de nuevo.
+
+  3. Mueva el ratón hasta que el puntero esté sobre el "botón"
+     Continuar, abajo a la derecha de LisaGuide. Bien colocado,
+     el puntero toma la forma de una flecha.
+
+  4. Con la punta de la flecha en el botón Continuar, HAGA CLIC
+     con el ratón: pulse el botón del ratón y suéltelo.
+
+@@ 10
+Ratones y menús:
+Introducción
+
+@@ 11
+¡Bien!
+
+@@ 12
+El ESCRITORIO del Lisa es la parte gris oscura de la pantalla,
+donde se colocan los documentos del Lisa, como LisaGuide. Al
+mover el ratón sobre SU mesa, el puntero se mueve por el LISA.
+
+ Haga cada tarea numerada. No pulse el botón del ratón hasta que
+  se le indique. ¿Está el ratón cerca del borde de la mesa o del
+  teclado? Levántelo y colóquelo de nuevo.
+
+  1. Lleve el puntero al escritorio gris oscuro y vuelva a
+     LisaGuide. Mire cómo el puntero pasa de flecha a una "I".
+
+  2. Mueva el ratón a la izquierda: el puntero va a la izquierda.
+
+  3. Aleje el ratón de usted. ¿Cómo se mueve el puntero?
+
+  4. Pulse Continuar cuando quiera seguir: ponga la punta del
+     puntero en el botón Continuar y haga clic una vez.
+
+@@ 13
+Ratones y menús:
+Ejercicio 1 de 5
+
+@@ 14
+¡Adelante!
+
+@@ 15
+  Para usar LisaGuide:
+
+@@ 16
+
+• Lea todo.
+• Haga cada tarea numerada.
+• Pulse el botón Continuar.
+
+@@ 17
+Los botones como Continuar le permiten controlar LisaGuide. Ahora,
+junto al botón Continuar hay otro llamado Atrás. Al pulsar el botón
+Atrás retrocede hacia el principio de LisaGuide.
+
+@@ 18
+
+ Haga cada tarea numerada:
+
+  1. Sin pulsar el botón del ratón, mueva el ratón en círculos,
+     grandes y pequeños. ¿Problemas? Levante el ratón y
+     colóquelo de nuevo.
+
+  2. Sin pulsar el botón del ratón, lleve el puntero a cada
+     una de las cuatro esquinas de LisaGuide.
+
+(Cuando haya hecho las dos tareas, pulse Continuar.)
+
+@@ 19
+Ratones y menús:
+Ejercicio 2 de 5
+
+@@ 20
+Cuando hace bien todas las tareas numeradas, solemos felicitarle
+y pasar al siguiente ejercicio. Pero cuesta acostumbrarse al
+ratón, así que aquí tiene los botones Demo y Practicar por si
+quiere practicar más con él.
+
+ Ahora pulse el botón que indique lo que quiere hacer:
+
+  • Demo ("Demostración"): Para ver el puntero ir a las cuatro
+          esquinas de LisaGuide. Púlselo solo si le costó
+          llevar el puntero a las cuatro esquinas.
+
+  • Practicar: El mismo ejercicio, con instrucciones más
+          detalladas para mover el ratón.
+
+  • Atrás: Para repetir el ejercicio que acaba de hacer.
+
+  • Continuar: Para hacer el siguiente ejercicio, sobre el ratón.
+
+@@ 21
+¡Sigamos!
+
+@@ 22
+
+ Haga cada actividad para ganar soltura con el ratón. Mire
+  el puntero en el escritorio del Lisa al mover el ratón. No
+  pulse el botón del ratón hasta que se le indique.
+
+  1. Mueva el ratón en círculos, primero grandes y luego pequeños.
+
+  2. Mueva el ratón hasta que toque el teclado: el puntero
+     ya no se moverá más. Levante el ratón y vuelva a
+     colocarlo en la mesa.
+
+  3. Ahora mueva el ratón para llevar el puntero lo más arriba,
+     abajo, a la izquierda y a la derecha que pueda.
+
+  4. Ahora haga que el puntero toque las cuatro esquinas.
+
+(Cuando acabe de practicar, pulse el botón Continuar.)
+
+@@ 23
+Ratones y menús:
+Ejercicio 2 de 5 (práctica)
+
+@@ 24
+                     ESTA ES LA DEMOSTRACIÓN.
+
+                        NO TOQUE EL RATÓN.
+
+@@ 25
+          Tocaremos las cuatro esquinas de LisaGuide.
+
+@@ 26
+Ahora puede elegir entre los mismos botones.
+
+@@ 27
+No toque el ratón.
+
+Así se pulsa cada botón de la manzana. Lo haremos despacio para
+que vea cada paso.
+
+@@ 28
+• Ponemos la punta del puntero en un botón de la manzana.
+
+@@ 29
+• Pulsamos el botón del ratón: el botón se invierte.
+
+@@ 30
+• Soltamos el botón del ratón con el puntero dentro
+  del botón de la manzana.
+
+@@ 31
+• Llevamos la punta del puntero al otro botón de la
+  manzana y repetimos.
+
+@@ 32
+Indique al Lisa lo que quiere hacer ahora.
+
+@@ 33
+Si no usa el Lisa durante unos minutos, la pantalla se oscurece
+para protegerse: basta con mover el ratón para que se ilumine.
+
+Para usar bien el ratón, ha de poder llevar el puntero a donde
+quiera con rapidez y facilidad: ahora va a pulsar los botones con
+la manzana que aparecen debajo de la tarea 2.
+
+ Haga cada tarea numerada:
+
+  1. Sin pulsar el botón del ratón, lleve la punta del puntero
+     a un botón de la manzana y luego al otro. Cuando lo haga
+     con soltura, pase a la tarea 2.
+
+  2. Pulse cada botón: haga clic en uno y luego en el otro.
+
+@@ 34
+
+(Después de hacer clic en los dos botones, pulse Continuar.)
+
+@@ 35
+Ratones y menús:
+Ejercicio 3 de 5
+
+@@ 36
+No es exactamente eso. ¿Quiere practicar con el ratón? Muchas de las
+cosas que tendrá que señalar con el puntero son aún más pequeñas
+que estos botones.
+
+@@ 37
+¡Muy bien! ¿Se maneja ya con el ratón? Si quiere practicar más,
+esta es su oportunidad.
+
+@@ 38
+
+ Pulse el botón que indique al Lisa lo que quiere hacer:
+
+  • Practicar: Para pulsar con el ratón botones más pequeños.
+
+  • Continuar: Para ir al siguiente ejercicio y conocer
+               los temas de LisaGuide.
+
+@@ 39
+ Pulse un botón:
+
+  • Demo: Para ver cómo se pulsan los botones que acaba de ver.
+
+  • Practicar: Para probar con botones más pequeños.
+
+  • Atrás: Para volver a pulsar los mismos botones.
+
+  • Continuar: Para seguir y conocer los temas de LisaGuide.
+
+@@ 40
+No toque el ratón.
+
+Así se pulsa cada botón de la manzana con rapidez.
+
+@@ 41
+
+ Aquí tiene una actividad parecida, pero uno de los botones es
+  más pequeño. Antes de pulsar el botón del ratón, quizá quiera
+  practicar a colocar con precisión la punta del puntero.
+
+  1. Pulse un botón y luego el otro, lo más rápido que pueda.
+
+
+@@ 42
+Ratones y menús:
+Ejercicio 3 de 5 (práctica 1)
+
+@@ 43
+No es exactamente eso. ¿Quiere practicar un poco más con el ratón?
+Muchas de las cosas que tendrá que señalar con el puntero son aún
+más pequeñas que estos botones.
+
+@@ 44
+¡Estupendo! Puede seguir o practicar un poco más con el ratón.
+
+@@ 45
+
+ Pulse un botón:
+
+  • Practicar: Para probar con botones más pequeños.
+
+  • Continuar: Para seguir y conocer los temas de LisaGuide.
+
+@@ 46
+ Pulse un botón:
+
+  • Demo: Para ver cómo se pulsan los botones que acaba de ver.
+
+  • Practicar: Para probar con botones más pequeños.
+
+  • Atrás: Para volver a pulsar los botones grandes.
+
+  • Continuar: Para seguir y conocer los temas de LisaGuide.
+
+@@ 47
+
+ Aquí tiene una actividad parecida, pero los botones son más
+  pequeños. Antes de pulsar el botón del ratón, quizá quiera
+  practicar a colocar con precisión la punta del puntero.
+
+  1. Pulse un botón y luego el otro, lo más rápido que pueda.
+
+
+@@ 48
+Ratones y menús:
+Ejercicio 3 de 5 (práctica 2)
+
+@@ 49
+No es exactamente eso. Muchas de las cosas que tendrá que señalar
+con el puntero son aún más pequeñas que estos botones.
+
+@@ 50
+¡Excelente! Seguimos.
+
+@@ 51
+ Pulse un botón:
+
+  • Demo: Para ver cómo se pulsan los botones que acaba de ver.
+
+  • Practicar: Para volver a hacer todos los ejercicios sobre
+               el uso del ratón.
+
+  • Atrás: Para volver a pulsar los botones grandes.
+
+  • Continuar: Para seguir y conocer los temas de LisaGuide.
+
+@@ 52
+Siguiente: Consejos para mover el ratón
+
+@@ 53
+Los ejercicios de LisaGuide tratan
+
+@@ 54
+Temas de LisaGuide:
+
+@@ 55
+que usará con el Lisa, sea cual sea          Ratones y menús
+el trabajo que haga. Los ejercicios          Crear un documento
+se agrupan en los temas que se ven           Editar un documento
+a la derecha. Le aconsejamos hacer           Archivar un documento
+de una vez los temas que están               Ver un documento
+encima de la raya.                           Salir de LisaGuide
+                                             ___________________
+Los temas de debajo de la raya son           Más edición
+opcionales. Puede hacerlos en                Más archivo
+cualquier momento.                           Resúmenes
+
+ Para saber dónde está, mire la esquina inferior izquierda:
+
+  1. Está en el tema Ratones y menús.
+
+  2. Está en el penúltimo ejercicio del tema, el 4 de 5.
+
+(Pulse Continuar cuando quiera seguir.)
+
+@@ 56
+Ratones y menús:
+Ejercicio 4 de 5
+
+@@ 57
+Mire arriba a la izquierda de la pantalla. ¿Ve
+
+@@ 59
+la palabra "Temas"? Temas es el nombre de un MENÚ.
+Los menús disponibles aparecen siempre en la BARRA DE
+MENÚS, la barra blanca de lo alto de la pantalla.
+
+Los menús contienen órdenes para el Lisa; el menú Temas
+contiene los temas de LisaGuide. Ahora el menú está plegado
+y no se ven sus órdenes. Con el ratón se despliega un menú
+para elegir uno de sus elementos.
+
+ Pulse un botón para indicar cómo quiere aprender los menús:
+
+  • Demo: Para ver una demostración de cómo se usan los menús.
+          (Cuando una imagen en movimiento vale más que mil
+          palabras, solemos ofrecer una al principio.)
+
+  • Continuar: Para usar un menú sin ver la demostración.
+
+@@ 60
+Ratones y menús:
+Ejercicio 5 de 5
+
+@@ 61
+Ahora va a elegir en el menú Temas. No tema equivocarse: por
+ahora solo puede elegir un elemento; los demás están atenuados.
+
+
+
+ Haga lo siguiente para elegir un elemento del menú Temas:
+
+  1. PONGA el puntero sobre la palabra "Temas" de la barra de
+     menús, la barra blanca encima del escritorio gris oscuro.
+
+  2. PULSE Y MANTENGA pulsado el botón: el menú se desplegará.
+
+  3. MUEVA el puntero hasta que su punta esté sobre Crear un
+     documento.
+
+  4. SUELTE el botón cuando Crear un documento se "resalte",
+     es decir, se oscurezca.
+
+(¿Dudas? Pulse Demo para ver cómo se elige en un menú.)
+
+@@ 62
+Ha pulsado bien el botón Continuar, pero ¿sabe elegir en un menú?
+Le aconsejamos pulsar el botón Practicar, salvo que sepa usar
+los menús.
+
+@@ 63
+ Pulse un botón para indicar lo que quiere hacer:
+
+  • Demo: Para ver una demostración de cómo se elige en un menú.
+
+  • Practicar: Para ver el ejercicio explicado de nuevo.
+
+  • Atrás: Para volver a empezar el ejercicio.
+
+  • Continuar: Para pasar a otro tema, Crear un documento.
+
+@@ 64
+Siguiente: Crear un documento
+
+@@ 66
+No toque el ratón mientras le mostramos
+cómo se elige Crear un documento en
+el menú Temas.
+
+
+@@ 67
+
+1. PONEMOS el puntero en el nombre del menú.
+
+@@ 68
+
+2. PULSAMOS Y MANTENEMOS el botón del ratón.
+
+@@ 69
+
+3. MOVEMOS el puntero hasta que su punta
+   esté sobre Crear un documento.
+
+@@ 70
+
+4. SOLTAMOS el botón cuando Crear un
+   documento se "resalta".
+
+@@ 71
+Así se elige en un menú. Elegir en un menú es una habilidad
+básica para usar el Lisa.
+
+@@ 72
+Elegir en un menú es una habilidad básica que usará muchísimo
+con el Lisa. La acción tiene básicamente 4 partes: PONER el
+puntero, PULSAR Y MANTENER, MOVER y SOLTAR.
+
+ Siga estos pasos para elegir Crear un documento en el menú
+  Temas. La explicación está a la derecha para que vea
+  todos los pasos cuando aparezca el menú.
+
+                           1. PONGA el puntero sobre Temas, en la
+                              barra de menús de lo alto.
+
+                           2. PULSE Y MANTENGA el botón del ratón.
+
+                           3. MUEVA la punta del puntero hacia
+                              abajo, sobre Crear un documento.
+
+                           4. SUELTE el botón cuando Crear un
+                              documento se "resalte" (oscurezca).
+
+@@ 73
+Ratones y menús:
+Ejercicio 5 de 5 (práctica)
+
+@@ 74
+Ratones y menús
+
+@@ 75
+ Crear un documento
+
+@@ 76
+Editar un documento
+
+@@ 77
+Archivar un documento
+
+@@ 78
+Ver un documento
+
+@@ 79
+Salir de LisaGuide
+
+@@ 80
+Más edición
+
+@@ 81
+Más archivo
+
+@@ 82
+Resúmenes
+
+@@ 83
+Introducción: Crear un documento
+
+@@ 84
+
+Con el Lisa, los documentos se manejan
+casi como en una oficina, pero carpetas
+y documentos se guardan en discos y no
+en archivadores. Los disquetes son como
+cajones pequeños. Los discos duros son
+como cajones grandes.
+
+   Los DISCOS tienen CARPETAS con DOCUMENTOS:
+
+@@ 86
+En este tema aprenderá a:
+• Abrir un disquete y una carpeta.
+• Crear un documento nuevo.
+• Poner nombre a su documento nuevo.
+
+Aprenderá a usar el menú Archivo/Imprimir,
+que ya está en la barra de menús. Le
+añadiremos elementos a medida que salgan.
+
+@@ 87
+Crear un documento:
+Introducción
+
+@@ 88
+El dibujo de abajo a la izquierda es un ICONO: el disquete
+Muestras. Puede abrirlo y ver sus carpetas y documentos.
+
+ El principio básico del Lisa es SELECCIONAR aquello con
+  lo que va a trabajar y luego OPERAR sobre la selección.
+  Abrir el icono del disquete Muestras lo ilustra:
+
+  1. SELECCIONE (resalte) el icono haciendo clic en el
+     dibujo del disquete llamado Muestras.
+
+  2. OPERE eligiendo Abrir en el menú Archivo/Imprimir, junto
+     a Temas en la barra de menús: pulse y mantenga sobre
+     Archivo/Imprimir, lleve la punta del puntero a Abrir y
+     suelte cuando Abrir se resalte. (Si Abrir está
+     atenuado, repita el paso 1.)
+
+(Cuando vea abajo a la derecha un rectángulo llamado Muestras,
+habrá abierto el icono: pulse Continuar.)
+
+@@ 89
+Crear un documento:
+Ejercicio 1 de 4
+
+@@ 90
+¡Ajá! Ha abierto Muestras con un doble clic.
+¿Sabe también usar el elemento Abrir del menú
+Archivo/Imprimir?
+
+@@ 91
+Ha seleccionado bien el icono del disquete Muestras, pero
+no ha elegido Abrir en el menú Archivo/Imprimir.
+
+Salvo que esté seguro de saber abrir objetos, le
+aconsejamos pulsar el botón Practicar: verá el ejercicio
+explicado de nuevo con instrucciones detalladas.
+
+@@ 92
+Parece que aún no sabe abrir objetos. Salvo que esté
+seguro de saber seleccionar un icono y elegir Abrir en
+el menú Archivo/Imprimir, le aconsejamos pulsar el botón
+Practicar: verá el ejercicio explicado de nuevo con
+instrucciones detalladas.
+
+@@ 93
+ Pulse un botón para indicar lo que quiere hacer;
+  Continuar le lleva a un ejercicio para abrir una carpeta.
+
+@@ 94
+Siguiente: Abrir una carpeta
+
+@@ 95
+No toque el ratón mientras le mostramos cómo
+se selecciona y se abre un icono.
+
+
+@@ 96
+1. Hacemos clic en el icono para seleccionarlo.
+
+@@ 97
+2. Elegimos Abrir en el menú Archivo/Imprimir.
+
+@@ 98
+Los botones Practicar y Atrás le llevan a una explicación
+de cómo abrir un icono.
+
+@@ 99
+ Haga esto para abrir el icono del disquete Muestras y
+  ver las carpetas y el documento que contiene:
+
+  1. Lleve la punta del puntero al icono del disquete
+     Muestras y haga clic.
+
+  2. Elija Abrir en el menú Archivo/Imprimir:
+                   PONGA el puntero sobre el nombre del menú.
+                   PULSE Y MANTENGA el botón del ratón.
+                   MUEVA el puntero hacia abajo hasta que
+                     su punta esté sobre Abrir.
+                   SUELTE cuando Abrir se resalte.
+
+@@ 100
+Crear un documento:
+Ejercicio 1 de 4 (práctica)
+
+@@ 101
+Ahora hay una VENTANA de Muestras abajo a la derecha del escritorio.
+En ella ve los iconos de dos carpetas y un documento que están en el
+disquete Muestras.
+
+@@ 102
+
+ Haga esto para abrir la carpeta Suministros y ver el
+  material necesario para crear un documento:
+
+  1. Indique al Lisa con qué va a trabajar: seleccione
+     (resalte) el icono de la carpeta Suministros con un clic.
+
+  2. Elija Abrir en el menú Archivo/Imprimir. (Si Abrir está
+     atenuado, repita el paso 1. ¿Ha olvidado cómo elegir en
+     un menú? Pulse y mantenga sobre el nombre del menú,
+     lleve el puntero a Abrir y suelte cuando se resalte.)
+
+@@ 103
+Crear un documento:
+Ejercicio 2 de 4
+
+@@ 104
+¡Eso es!
+
+@@ 105
+Ha seleccionado bien el icono de la carpeta Suministros, pero
+no ha elegido Abrir en el menú Archivo/Imprimir.
+
+Salvo que esté seguro de saber abrir objetos, le
+aconsejamos pulsar el botón Practicar: verá el ejercicio
+explicado de nuevo con instrucciones detalladas.
+
+@@ 106
+No ha abierto el icono Suministros. Salvo que esté seguro de
+saber seleccionar un icono y elegir Abrir en el menú
+Archivo/Imprimir, le aconsejamos pulsar el botón Practicar.
+
+@@ 107
+ Pulse un botón para indicar lo que quiere hacer;
+  Continuar le lleva a un ejercicio sobre los blocs de
+  hojas.
+
+@@ 108
+Siguiente: Blocs de hojas
+
+@@ 109
+No toque el ratón mientras le mostramos cómo se
+selecciona y se abre una carpeta.
+
+@@ 110
+1. Hacemos clic en un icono para seleccionarlo.
+
+@@ 111
+Los pasos para abrir la carpeta Suministros están a la derecha,
+para que los vea aunque el menú Archivo/Imprimir esté desplegado.
+
+ Haga esto para abrir el icono de la carpeta Suministros y
+  llegar al material que contiene:
+
+                  1. Seleccione (resalte) el icono
+                     Suministros: lleve la punta del
+                     puntero al icono y haga clic.
+
+                  2. Elija Abrir en Archivo/Imprimir:
+                     PULSE Y MANTENGA el botón del ratón
+                     sobre el nombre del menú.
+                     MUEVA el puntero a Abrir y SUELTE
+                     cuando Abrir se resalte.
+
+@@ 112
+Crear un documento:
+Ejercicio 2 de 4 (práctica)
+
+@@ 113
+La ventana Suministros tiene BLOCS DE HOJAS: Notas y Carpetas
+vacías. El bloc Notas tiene copias de un impreso de nota.
+
+@@ 114
+
+ Haga esto para arrancar un impreso de nota del bloc Notas:
+
+  1. Seleccione (resalte) el bloc Notas para indicar al
+     Lisa que quiere trabajar con un impreso de nota.
+
+  2. Elija Arrancar hoja en el menú Archivo/Imprimir.
+     (Recuerde: resalte el elemento antes de soltar.)
+     Lo habrá conseguido cuando aparezca el icono del
+     documento nuevo, Sin título, junto al bloc Notas.
+
+@@ 115
+Crear un documento:
+Ejercicio 3 de 4
+
+@@ 116
+¡Excelente!
+
+@@ 117
+Ha creado una carpeta nueva en vez de un documento nuevo.
+Le aconsejamos pulsar Practicar o Atrás y volver a intentarlo.
+
+@@ 118
+Parece que aún no lo ha entendido. ¿Seguro que sabe
+crear un documento nuevo?
+
+@@ 119
+ Pulse un botón para indicar lo que quiere hacer;
+  Continuar le lleva a un ejercicio para cambiar nombres.
+
+@@ 120
+Aún hay más...
+
+@@ 121
+
+No toque el ratón mientras le mostramos cómo se crea una nota.
+
+
+@@ 122
+1. Seleccionamos el bloc Notas.
+
+@@ 123
+2. Elegimos Arrancar hoja.
+
+@@ 124
+Los botones Practicar y Atrás le llevan a una explicación
+de cómo crear una nota.
+
+@@ 125
+Los iconos de la ventana Suministros representan blocs de hojas.
+Para crear una nota o una carpeta nueva, se selecciona un bloc y
+se arranca una hoja.
+
+@@ 126
+
+ Haga esto para crear una nota nueva:
+
+  1. Haga clic en el icono del bloc Notas para
+     seleccionar (resaltar) el bloc llamado Notas.
+
+  2. Elija Arrancar hoja en el menú Archivo/Imprimir.
+
+@@ 127
+Crear un documento:
+Ejercicio 3 de 4 (práctica)
+
+@@ 128
+Conviene cambiar el nombre de un documento nuevo. Si no, puede acabar
+con muchos documentos llamados "Sin título", y eso confunde.
+
+@@ 129
+
+ Siga estos pasos para cambiar el nombre de Sin título:
+
+  1. Seleccione (resalte) el icono Sin título.
+
+  2. Escriba esto: Mi nota
+     (¿Se equivoca al escribir? Pulse la tecla de retroceso,
+     arriba a la derecha del teclado principal.)
+
+@@ 130
+Crear un documento:
+Ejercicio 4 de 4
+
+@@ 131
+Ha arrancado bien una nota nueva, pero ha borrado su
+nombre. Hemos llamado Mi nota al icono.
+Ahora seguimos.
+
+@@ 132
+Siguiente: Editar un documento
+
+@@ 133
+¡Correcto! Pero ha llamado al documento
+nuevo "
+
+@@ 134
+¡Muy bien!
+
+@@ 135
+Parece que aún no lo ha entendido. ¿Seguro que sabe
+cambiar el nombre de un documento?
+
+@@ 136
+ Pulse un botón para indicar lo que quiere hacer;
+  Continuar le lleva a la siguiente lección.
+
+@@ 137
+
+Esta es una demostración de cómo cambiar el nombre de un icono.
+
+
+
+
+@@ 138
+1. Seleccionamos el icono.
+
+@@ 139
+2. Escribimos su nombre nuevo.
+
+@@ 140
+Los botones Practicar y Atrás le llevan a una explicación
+de cómo cambiar el nombre de un icono.
+
+@@ 141
+Al crear documentos, es importante cambiarles el nombre
+para poder distinguirlos.
+
+ Haga esto para cambiar el nombre del documento Sin título:
+
+  1. Seleccione (resalte) el icono Sin título.
+
+  2. Escriba esto: Mi nota
+     (Pulse la tecla de retroceso para corregir errores.)
+
+@@ 142
+Crear un documento:
+Ejercicio 4 de 4 (práctica)
+
+@@ 143
+Crear un documento
+
+@@ 144
+} Editar un documento
+
+@@ 145
+Introducción: Editar un documento
+
+@@ 146
+
+Este tema le enseña a:
+• Insertar texto.
+• Sustituir texto.
+• Cortar texto.
+• Apartar un documento.
+
+Usará un menú nuevo, el
+menú Edición, y un documento
+especial, el Portapapeles.
+
+@@ 147
+Editar un documento:
+Introducción
+
+@@ 148
+} Prepárese para editar el documento Mi nota:
+
+  1. Abra el icono del documento Mi nota. (Seleccione el
+     icono y elija Abrir en el menú Archivo/Imprimir.)
+
+
+} Haga esto para insertar su nombre en el documento Mi nota:
+
+  2. Elija un punto de inserción en la ventana Mi nota:
+     ponga el puntero en I después de "De:" y haga clic.
+     Verá un punto de inserción, una barra que parpadea.
+     (¿Se equivoca? Mueva el ratón para que reaparezca
+     el puntero y vuelva a intentarlo.)
+
+  3. Escriba un espacio y luego su nombre.
+     (¿Se equivoca al escribir? Pulse la tecla de
+     retroceso, arriba a la derecha del teclado principal.)
+
+@@ 149
+Editar un documento:
+Ejercicio 1 de 5
+
+@@ 150
+¿Sabe abrir el icono Mi nota? Antes de insertar texto tiene que
+abrir el icono para ver el documento. Pulse Practicar para ver
+instrucciones más detalladas sobre cómo insertar texto.
+
+@@ 151
+No ha insertado texto después de "De:". ¿Sabe insertar
+texto en un lugar preciso de un documento?
+
+@@ 152
+¡Lo ha entendido!
+
+@@ 153
+} Pulse un botón para indicar lo que quiere hacer;
+  Continuar le lleva a otro ejercicio para insertar texto.
+
+@@ 154
+
+Esta es una demostración de cómo insertar texto en un documento.
+
+
+@@ 155
+1. Abrimos el icono.
+
+@@ 156
+2. Hacemos clic para elegir un punto de inserción.
+
+@@ 157
+3. Escribimos.
+
+@@ 158
+4. Pulsamos la tecla de retroceso para corregir errores.
+
+@@ 159
+Ahora puede insertar texto en el documento Mi nota:
+pulse Practicar o Atrás para ver las instrucciones.
+
+@@ 160
+} Haga esto para insertar su nombre en el documento Mi nota:
+
+  1. Haga clic en el icono Mi nota para seleccionarlo.
+
+  2. Elija Abrir en el menú Archivo/Imprimir.
+
+  3. Ponga el puntero en I después de "De:" en la ventana
+     Mi nota y haga clic para elegir un punto de inserción.
+     (¿Se equivoca? Suelte el botón del ratón, mueva el
+     ratón para que reaparezca el puntero y repita.)
+
+  4. Escriba un espacio y luego su nombre.
+     (¿Se equivoca al escribir? Pulse la tecla de
+     retroceso, arriba a la derecha del teclado principal.)
+
+@@ 161
+Editar un documento:
+Ejercicio 1 de 5 (práctica)
+
+@@ 162
+Solo se puede insertar texto en la ventana ACTIVA, la que tiene
+el título resaltado arriba. La ventana activa también tiene
+barras grises en dos de sus lados.
+
+Para activar una ventana, haga clic en ella: así indica al Lisa
+que quiere trabajar con ella. Aparecerá encima de todas las
+demás ventanas del escritorio.
+
+} Haga esto para dirigir el documento Mi nota a Richard:
+
+  1. Haga clic en cualquier punto de la ventana Mi nota para
+     activarla. Fíjese en que pasa a primer plano y tapa
+     parte de la ventana de LisaGuide.
+
+  2. Inserte "Richard" después de "Para:" en la primera línea
+     de la ventana Mi nota. (Haga clic para elegir un punto
+     de inserción y escriba. ¿Se equivoca? Pulse retroceso.)
+
+@@ 163
+Editar un documento:
+Ejercicio 2 de 5
+
+@@ 164
+No ha insertado texto después de "Para:" en la ventana Mi nota.
+¿Sabe insertar texto en un documento?
+
+@@ 165
+¡Muy bien! Pero vamos a cambiar Rick por Richard para
+el siguiente ejercicio.
+
+@@ 166
+Ha elegido bien el punto de inserción, pero no ha escrito
+Richard como le sugerimos. ¿Sabe insertar texto en un
+documento?
+
+@@ 167
+} Pulse un botón para indicar lo que quiere hacer;
+  Continuar le lleva a un ejercicio para sustituir texto.
+
+@@ 168
+1. Hacemos clic para activar la ventana.
+
+@@ 169
+Ahora puede insertar "Richard" en el documento Mi nota.
+
+@@ 170
+} Haga esto para insertar "Richard" en el documento Mi nota:
+
+  1. La ventana Mi nota es el rectángulo llamado Mi nota
+     arriba a la derecha del escritorio. Haga clic en ella
+     para activarla: pasa a primer plano, tapa LisaGuide
+     y su título se resalta.
+
+  2. Ponga el puntero en I después de "Para:" en Mi nota.
+
+  3. Haga clic para elegir un punto de inserción.
+
+  4. Escriba un espacio y luego esto: Richard
+     (¿Se equivoca al escribir? Pulse retroceso.)
+
+@@ 171
+Editar un documento:
+Ejercicio 2 de 5 (práctica)
+
+@@ 172
+
+Para: Richard
+
+@@ 173
+Richard prefiere que le llamen Rick. Para hacer el cambio con
+eficacia, tiene que aprender a SUSTITUIR TEXTO.
+
+@@ 174
+} Pulse el botón que indique cómo quiere aprender a
+  sustituir texto:
+
+  • Demo: Para ver una demostración de cómo se sustituye.
+
+  • Continuar: Para sustituir texto sin ver una
+          demostración.
+
+@@ 175
+Editar un documento:
+Ejercicio 3 de 5
+
+@@ 176
+Para sustituir texto, SELECCIONE y luego ESCRIBA. Como
+siempre, active antes la ventana (resalte su título)
+para indicar al Lisa que quiere trabajar con ella.
+
+ Ahora cambie el nombre Richard por Rick. Haga esto
+  para sustituir "hard" por "k" en Mi nota:
+
+  1. Active la ventana Mi nota con un clic.
+
+  2. Haga esto para seleccionar "hard" en Richard:
+     PONGA el puntero en I entre la "c" y la "h".
+     MANTENGA pulsado el botón del ratón y MUEVA el
+     puntero por "hard".
+     SUELTE el botón cuando "hard" esté resaltado.
+     (¿No es la selección que quería? Repítala.)
+
+  3. Escriba esto: k
+     (¿Se equivoca? Pulse la tecla de retroceso.)
+
+@@ 177
+¡Bien! Sustituir solo "hard" también vale.
+
+@@ 178
+Ha insertado Rick en Mi nota, pero no como le sugerimos,
+sustituyendo texto. Necesitará sustituir texto para
+trabajar con eficacia con el Lisa.
+
+Pulse Practicar para ver de nuevo el ejercicio de sustituir texto.
+
+@@ 179
+No es exactamente eso. Sustituir texto es algo que hará a menudo
+cuando trabaje con el Lisa.
+
+@@ 180
+ Pulse un botón para indicar lo que quiere hacer;
+  Continuar le lleva a un ejercicio para cortar texto.
+
+@@ 181
+Allá vamos...
+
+@@ 182
+
+No toque el ratón mientras le mostramos cómo sustituir texto.
+
+
+@@ 183
+1. Activamos la ventana.
+
+@@ 184
+2. PULSAMOS y MOVEMOS el puntero por el texto.
+
+@@ 185
+3. SOLTAMOS cuando se resalta el texto que queremos.
+
+@@ 186
+4. Lo que escribimos sustituye al texto resaltado.
+
+@@ 187
+Ahora le toca sustituir texto.
+
+@@ 188
+Ahora puede probar a sustituir texto.
+
+@@ 189
+Sustituir texto es una forma eficaz de cambiar "Richard"
+por "Rick" en el documento Mi nota.
+
+ Haga esto para sustituir "hard" por "k" en Mi nota:
+
+  1. Active la ventana Mi nota haciendo clic en ella.
+
+  2. En Mi nota, seleccione "hard" de "Richard":
+     ponga el puntero entre la "c" y la "h" y
+     déjelo quieto.
+     Mantenga pulsado el botón del ratón mientras
+     mueve el puntero por "hard".
+     Suelte cuando "hard" esté resaltado.
+
+  3. Lo que escriba sustituirá al texto seleccionado.
+     Escriba esto: k
+
+@@ 190
+Editar un documento:
+Ejercicio 3 de 5 (práctica)
+
+@@ 191
+
+Para: Rick
+
+@@ 192
+Después de todo, ¡decide no enviar una nota a Rick! Con un
+menú nuevo, el menú Edición, puede cortar su nombre. El
+texto cortado va al Portapapeles, un documento especial.
+Hemos abierto el Portapapeles para que vea lo que corta.
+
+ Haga esto para cortar "Rick" de la ventana Mi nota:
+
+  1. Active la ventana Mi nota.
+
+  2. Seleccione (resalte) el nombre Rick. (Pulse antes de
+     la "R" y suelte después de la "k". ¿Problemas? Repita.)
+
+  3. Elija Cortar en el nuevo menú Edición. Como el
+     Portapapeles está abierto, verá lo que ha cortado.
+     (¿Ha cortado otra cosa por error? Elija Deshacer el
+     último cambio en el menú Edición y repita.)
+
+@@ 193
+Editar un documento:
+Ejercicio 4 de 5
+
+@@ 194
+¡Correcto!
+
+@@ 195
+Parece que entiende cómo cortar texto, aunque no ha cortado
+Rick.
+
+@@ 196
+No ha elegido Cortar en el menú Edición. Cortar texto es básico
+para trabajar con el Lisa. Pulse Practicar para ver
+instrucciones más detalladas sobre cómo cortar texto.
+
+@@ 197
+ Pulse un botón para indicar lo que quiere hacer;
+  Continuar le lleva a un ejercicio para apartar una
+  ventana.
+
+@@ 198
+No toque el ratón mientras le mostramos cómo cortar texto.
+
+
+@@ 199
+2. Seleccionamos el texto que se va a cortar y elegimos Cortar.
+
+@@ 200
+3. Si nos equivocamos, podemos elegir Deshacer el último
+   cambio en el menú Edición para deshacer lo último.
+
+@@ 201
+Practicar y Atrás le explican cómo cortar texto.
+
+@@ 202
+ Haga esto para cortar "Rick" de la ventana Mi nota:
+
+  1. Active la ventana Mi nota con un clic.
+
+  2. En la ventana Mi nota, ponga el puntero en I justo
+     antes de la "R" de Rick.
+
+  3. Pulse y mantenga mientras mueve el puntero por
+     "Rick" para seleccionar (resaltar) el texto.
+     (¿No es la selección que quería? Repítala.)
+
+  4. Elija Cortar en el menú Edición. El texto seleccionado
+     desaparece de Mi nota y aparece en el Portapapeles.
+
+@@ 203
+Editar un documento:
+Ejercicio 4 de 5 (práctica)
+
+@@ 204
+ Fíjese en cómo funciona el menú Archivo/Imprimir:
+
+  1. Seleccione con un clic el icono Ejemplo de la ventana
+     Muestras y mire lo que dice el menú Archivo/Imprimir.
+     No elija nada en el menú.
+
+  2. Active la ventana Portapapeles (donde está el texto
+     cortado) y mire lo que dice el menú Archivo/Imprimir.
+
+
+ Ahora haga que el Lisa cierre y aparte el Portapapeles
+  (puede seguir cortando texto con él cerrado):
+
+  3. Asegúrese de que la ventana Portapapeles está activa
+     y elija Apartar "Portapapeles" en Archivo/Imprimir.
+     (¿No dice Apartar "Portapapeles"? Repita el paso 2.)
+     Verá cerrarse la ventana Portapapeles y volver al
+     lugar que marca en el escritorio su sombra blanca.
+
+@@ 205
+Editar un documento:
+Ejercicio 5 de 5
+
+@@ 206
+¡Estupendo! ¡Ha apartado el Portapapeles con un doble clic!
+¿Sabe usar también Apartar del menú Archivo/Imprimir?
+
+@@ 207
+Parece que no lo ha entendido. ¿Seguro que sabe usar
+Apartar?
+
+@@ 208
+No toque el ratón: le mostramos cómo apartar el Portapapeles.
+
+
+@@ 209
+1. Hacemos clic en el Portapapeles para activar la ventana.
+
+@@ 210
+2. Elegimos Apartar en el menú Archivo/Imprimir.
+
+@@ 211
+Pulse Practicar o Atrás para probar a apartar el Portapapeles.
+
+@@ 212
+Los elementos de Archivo/Imprimir indican sobre qué ventana
+o icono actúan: léalos antes de elegir.
+
+
+ Mire cómo cambian los elementos del menú Archivo/Imprimir:
+
+  1. En la ventana Muestras, haga clic para seleccionar
+     (resaltar) el icono Ejemplo. Lea ahora los elementos
+     de Archivo/Imprimir sin elegir nada del menú.
+
+  2. Haga clic para activar el Portapapeles (donde está el
+     texto cortado) y mire el menú Archivo/Imprimir.
+
+
+ El Portapapeles no hará falta durante un rato. Haga
+  esto para apartar la ventana Portapapeles:
+
+  3. Asegúrese de que la ventana Portapapeles está activa
+     y elija Apartar "Portapapeles" en Archivo/Imprimir.
+
+@@ 213
+Editar un documento:
+Ejercicio 5 de 5 (práctica)
+
+@@ 214
+ Archivar un documento
+
+@@ 215
+Introducción: Archivar un documento
+
+@@ 216
+
+Este tema le enseña a:
+• Crear una carpeta nueva.
+• Archivar un documento en
+  su carpeta nueva.
+• Archivar la carpeta nueva
+  en un disquete.
+• Guardar y retirar documentos
+  y carpetas.
+
+@@ 217
+Archivar un documento:
+Introducción
+
+@@ 218
+Puede archivar en carpetas existentes o nuevas. Crear una
+carpeta nueva es como crear un documento nuevo.
+
+ Haga esto para crear una carpeta donde archivar Mi nota:
+
+  1. Seleccione el bloc Carpetas vacías, en Suministros.
+
+  2. Elija Arrancar hoja en el menú Archivo/Imprimir:
+     junto al bloc aparecerá una carpeta llamada Sin título.
+
+  3. Cambie el nombre de Sin título escribiendo esto:
+     Personal (Si un icono y su nombre están resaltados,
+     lo que escriba sustituye al nombre.)
+
+@@ 219
+Archivar un documento:
+Ejercicio 1 de 4
+
+@@ 220
+Parece que aún no lo ha entendido. ¿Sabe crear una carpeta
+nueva? Para ver instrucciones más detalladas, pulse el botón
+Practicar.
+
+@@ 221
+Ha arrancado bien una carpeta nueva, pero ha borrado su
+nombre. Hemos llamado Personal al icono. Ahora
+seguimos.
+
+@@ 222
+¡Muy bien! Ha llamado a la carpeta nueva "
+
+@@ 223
+Ah, ha ABIERTO la carpeta nueva. Tiene que estar cerrada
+(como icono) para cambiarle el nombre. Para volver a
+intentarlo con más detalle, pulse Practicar.
+
+@@ 224
+Ha arrancado bien una carpeta nueva, pero parece que le ha
+costado cambiarle el nombre. Para ver instrucciones más
+detalladas, pulse el botón Practicar.
+
+@@ 225
+ Pulse un botón para indicar lo que quiere hacer;
+  Continuar le lleva a un ejercicio para archivar.
+
+@@ 226
+
+Esta es una demostración de cómo crear una carpeta y darle nombre.
+
+
+@@ 227
+1. Seleccionamos el bloc Carpetas vacías y elegimos
+   Arrancar hoja.
+
+@@ 228
+2. Escribimos Personal para cambiar el nombre de la carpeta.
+
+@@ 229
+Para probar a crear una carpeta, pulse Practicar o Atrás.
+
+@@ 230
+ Haga esto para crear una carpeta vacía llamada Personal:
+
+  1. En la ventana Suministros, haga clic en el bloc
+     Carpetas vacías para seleccionarlo.
+
+  2. Elija Arrancar hoja en el menú Archivo/Imprimir.
+     Cuando aparezca el icono Sin título, pase al paso 3:
+     NO abra el icono.
+
+  3. Si el icono Sin título ya no está resaltado, haga clic
+     para seleccionarlo y escriba "Personal" para darle nombre.
+
+@@ 231
+Archivar un documento:
+Ejercicio 1 de 4 (práctica)
+
+@@ 232
+Dos elementos del menú Archivo/Imprimir cierran una ventana:
+• Guardar y retirar cierra la ventana y la devuelve al
+  lugar donde está archivada.
+• Apartar cierra la ventana y la deja en el escritorio.
+
+
+ Guarde y retire el documento Mi nota:
+
+  1. Active la ventana Mi nota (arriba a la derecha del
+     escritorio) haciendo clic en cualquier punto de ella.
+
+  2. Haga que la ventana se cierre y vuelva a su lugar en
+     la carpeta Suministros: elija Guardar y retirar en
+     el menú Archivo/Imprimir.
+
+@@ 233
+Archivar un documento:
+Ejercicio 2 de 4
+
+@@ 234
+Ah, ha elegido Apartar, así que el icono Mi nota está en el
+escritorio y no en la carpeta Suministros.
+
+¿Sabe usar también Guardar y retirar para devolver Mi nota a
+su lugar, la carpeta Suministros?
+
+@@ 235
+Vaya, ha retirado la ventana Suministros, no la ventana Mi nota.
+Lea lo que dice el menú Archivo/Imprimir antes de elegir, para
+asegurarse de retirar la ventana que quiere.
+
+@@ 236
+Parece que no lo ha entendido. ¿Sabe usar Guardar y
+retirar?
+
+@@ 237
+No toque el ratón mientras le mostramos cómo retirar una ventana.
+
+
+@@ 238
+1. Hacemos clic en la ventana para activarla.
+
+@@ 239
+2. Elegimos Guardar y retirar.
+
+@@ 240
+Para volver a retirar una ventana, pulse Practicar o Atrás.
+
+@@ 241
+El elemento Guardar y retirar de Archivo/Imprimir cierra la
+ventana activa y pone su icono en la carpeta o el disquete
+donde estaba archivado.
+
+ Haga esto para que el Lisa retire la ventana Mi nota:
+
+  1. Haga clic en la ventana Mi nota para activarla.
+
+  2. Elija Guardar y retirar en Archivo/Imprimir:
+     MANTENGA pulsado el botón del ratón sobre
+     Archivo/Imprimir, en la barra de menús.
+     MUEVA el puntero sobre Guardar y retirar.
+     SUELTE el botón cuando Guardar y retirar se resalte.
+
+@@ 242
+Archivar un documento:
+Ejercicio 2 de 4 (práctica)
+
+@@ 243
+Archivar en el Lisa es fácil: basta con mover un icono al
+disco o a la carpeta que quiera.
+
+
+ Archive el documento Mi nota en la carpeta Personal:
+
+  1. Pulse y mantenga sobre el icono Mi nota y muévalo
+     encima del icono de la carpeta Personal. Cuando el
+     icono Personal se resalte, suelte para dejarlo.
+
+
+ Ahora archive la carpeta Personal en el disquete Muestras:
+
+  2. Mueva el icono de la carpeta Personal a un sitio
+     libre de la ventana del disquete Muestras: el
+     rectángulo llamado "Muestras", abajo a la derecha.
+
+@@ 244
+Archivar un documento:
+Ejercicio 3 de 4
+
+@@ 245
+No ha movido el icono Mi nota al icono de la carpeta Personal.
+Archivar moviendo a un disco o a una carpeta es algo básico
+en el Lisa.
+
+@@ 246
+¡Buen trabajo!
+
+@@ 247
+¡Estupendo! Ha archivado bien el documento Mi nota en la carpeta
+Personal. ¿Sabe archivar también la carpeta Personal en el
+disquete Muestras? Solo tiene que mover el icono de la carpeta
+Personal a un sitio libre de la ventana Muestras.
+
+@@ 248
+ Pulse un botón para indicar lo que quiere hacer;
+  Continuar le lleva a un ejercicio para guardar y
+  retirar.
+
+@@ 249
+Siguiente: Guardar y retirar
+
+@@ 250
+
+Esta es una demostración de cómo archivar.
+
+
+@@ 251
+1. Movemos el icono de un documento al de una carpeta.
+   Cuando el icono de la carpeta se resalta, soltamos.
+
+@@ 252
+2. Movemos el icono de una carpeta a la ventana de un disquete.
+
+@@ 253
+Para volver a archivar, pulse Practicar o Atrás.
+
+@@ 254
+ Archive Mi nota moviéndola a la carpeta Personal:
+
+  1. Pulse y mantenga sobre el icono Mi nota y muévalo
+     al icono Personal, el dibujo blanco pequeño llamado
+     Personal.
+
+  2. Cuando el icono Personal se resalte, suelte.
+
+
+ Archive la carpeta Personal en el disquete Muestras:
+
+  3. Mueva el icono Personal (el dibujo blanco pequeño) a
+     la ventana Muestras, el rectángulo grande que dice
+     "Muestras" en lo alto.
+
+  4. Cuando el contorno de la carpeta esté debajo del
+     icono Informes, suelte.
+
+@@ 255
+Archivar un documento:
+Ejercicio 3 de 4 (práctica)
+
+@@ 256
+Puede abrir un icono (un dibujo pequeño) y ver su contenido
+en una ventana (un rectángulo grande). Al cerrar la ventana,
+vuelve a ver el icono.
+
+Dos elementos de Archivo/Imprimir cierran la ventana activa:
+• Apartar cierra la ventana y la deja en el escritorio.
+• Guardar y retirar cierra la ventana, la devuelve a su
+  lugar y guarda la última versión del documento o la
+  carpeta en su disco.
+
+
+ Ya no necesita Suministros: retírela.
+
+  1. Active la ventana y elija Guardar y retirar. Verá
+     cerrarse la ventana y volver a su lugar, el
+     disquete Muestras.
+
+@@ 257
+Archivar un documento:
+Ejercicio 4 de 4
+
+@@ 258
+Vaya, Suministros está en el escritorio y no archivada en
+Muestras. ¿Ha elegido Apartar en el menú Archivo/Imprimir?
+
+¿Sabe usar Guardar y retirar para devolver Suministros a su
+lugar, el disquete Muestras?
+
+@@ 259
+Parece que no lo ha entendido. Saber usar Guardar y retirar le
+asegura que no pierde nada de su trabajo.
+
+@@ 260
+Siguiente: Ver un documento
+
+@@ 261
+No toque el ratón mientras le mostramos cómo retirar
+la ventana Suministros.
+
+
+@@ 262
+Para volver a usar Guardar y retirar, pulse Practicar o Atrás.
+
+@@ 263
+ Haga esto para retirar la carpeta Suministros a su
+  lugar, el disquete Muestras:
+
+  1. Active la ventana Suministros con un clic. Sabrá
+     que está activa cuando su título se resalte.
+
+  2. Elija Guardar y retirar en Archivo/Imprimir.
+
+@@ 264
+Archivar un documento:
+Ejercicio 4 de 4 (práctica)
+
+@@ 265
+ Ver un documento
+
+@@ 266
+Introducción: Ver un documento
+
+@@ 267
+
+Este tema le enseña a:
+• "Desplazarse" a partes de
+  un documento que no se
+  ven en la ventana.
+• Agrandar o reducir una
+  ventana.
+• Mover una ventana.
+
+@@ 268
+Ver un documento:
+Introducción
+
+@@ 269
+Ahora LisaGuide es la ventana activa. ¿Ve las barras grises de
+sus bordes derecho e inferior? Son BARRAS DE DESPLAZAMIENTO.
+
+Casi todos los documentos son mayores que su ventana, así que
+solo se ve una parte. Con los símbolos de las barras puede
+"desplazarse" para ver las partes ocultas del documento.
+
+@@ 270
+
+ Abra Ejemplo, el documento en el que aprenderá a desplazarse:
+
+  1. En la ventana Muestras, seleccione el icono Ejemplo y
+     elija Abrir en el menú Archivo/Imprimir. (Si Abrir
+     está atenuado, no hay ningún icono resaltado.)
+
+@@ 271
+Ver un documento:
+Ejercicio 1 de 7
+
+@@ 272
+No es eso. Tiene que abrir el icono Ejemplo antes de practicar
+el desplazamiento.
+
+Pulse Practicar si quiere ver el ejercicio explicado de nuevo.
+
+@@ 273
+ Pulse un botón para indicar lo que quiere hacer;
+  Continuar le lleva a un ejercicio para desplazarse con
+  las flechas.
+
+@@ 274
+Esta es una demostración de cómo abrir el documento Ejemplo.
+
+@@ 275
+Pulse Practicar o Atrás para ver de nuevo el ejercicio.
+
+@@ 276
+ Haga esto para abrir Ejemplo, el documento en el que
+  aprenderá a desplazarse:
+
+  1. Seleccione (resalte) el icono Ejemplo: está en la
+     ventana Muestras, abajo a la derecha del escritorio.
+
+  2. Elija Abrir en el menú Archivo/Imprimir.
+
+@@ 277
+Ver un documento:
+Ejercicio 1 de 7 (práctica)
+
+@@ 278
+Las flechas de las barras de desplazamiento se llaman FLECHAS DE
+VISTA. Al hacer clic o pulsar en una, aparece texto nuevo línea a
+línea, desde el lado hacia el que apunta la flecha.
+
+@@ 279
+
+ Haga esto para recorrer línea a línea el texto de la
+  ventana Ejemplo:
+
+  1. Haga clic para activar la ventana Ejemplo (el
+     rectángulo llamado Ejemplo) y que salgan sus barras.
+
+  2. En la barra de la derecha, pulse y mantenga sobre la
+     flecha que apunta hacia abajo. Cuando vea "EL FINAL"
+     al final del documento, suelte.
+
+  3. Pulse y mantenga sobre la flecha que apunta hacia
+     arriba. Cuando vea "EL PRINCIPIO", suelte.
+
+@@ 280
+Ver un documento:
+Ejercicio 2 de 7
+
+@@ 281
+¡Bien!
+
+@@ 282
+Se ha desplazado con un ascensor, no con una flecha de vista.
+Desplazarse con las flechas de vista le será muy útil en el
+Lisa. Pulse Practicar si quiere ver de nuevo cómo se usa una
+flecha de vista.
+
+@@ 283
+Se ha desplazado con un botón de vista, no con una flecha de
+vista. Desplazarse con las flechas de vista es muy útil en el
+Lisa. Pulse Practicar si quiere ver de nuevo cómo se usa una
+flecha de vista.
+
+@@ 284
+No es eso. Desplazarse con las flechas de vista es muy útil en
+el Lisa. Pulse Practicar si quiere ver el ejercicio explicado
+de nuevo.
+
+@@ 285
+ Pulse un botón para indicar lo que quiere hacer;
+  Continuar le lleva a un ejercicio para desplazarse con
+  un ascensor.
+
+@@ 286
+Así se desplaza uno con las flechas de vista.
+
+@@ 287
+Pulse Practicar o Atrás para ver cómo se usan las flechas
+de vista.
+
+@@ 288
+ Haga esto para recorrer línea a línea el texto de la
+  ventana Ejemplo:
+
+  1. Haga clic para activar la ventana Ejemplo (a la
+     derecha) y que salgan sus barras de desplazamiento.
+
+  2. En la barra derecha de Ejemplo, pulse y mantenga sobre
+     la flecha que apunta abajo. Cuando vea "EL FINAL",
+     suelte: está al final del documento.
+
+  3. En la barra derecha de Ejemplo, pulse y mantenga sobre
+     la flecha que apunta arriba. Cuando vea "EL PRINCIPIO",
+     suelte: ha vuelto al principio.
+
+@@ 289
+Ver un documento:
+Ejercicio 2 de 7 (práctica)
+
+@@ 290
+Los cuadros blancos de las barras de desplazamiento se llaman
+ASCENSORES. Los ascensores indican dónde está en el documento.
+Por ejemplo, un ascensor en lo alto de la barra vertical indica
+que está al principio del documento.
+
+@@ 291
+
+ Ahora desplácese con un ascensor en la ventana Ejemplo:
+
+  1. Haga clic para activar la ventana Ejemplo.
+
+  2. En la barra de la derecha, pulse y mantenga sobre el
+     ascensor (el cuadro blanco). Bájelo un poco por la
+     barra y suelte. Repita hasta que vea "EL FINAL".
+
+  3. Lleve el ascensor de vuelta a lo alto de su barra y
+     suelte. (Al soltar, el desplazamiento se detiene.)
+     ¿Ve "EL PRINCIPIO"?
+
+@@ 292
+Ver un documento:
+Ejercicio 3 de 7
+
+@@ 293
+Se ha desplazado con una flecha de vista, no con un ascensor.
+Los ascensores son los cuadros blancos de las barras.
+
+Desplazarse con un ascensor le será muy útil en el Lisa.
+Pulse Practicar si quiere ver de nuevo cómo se usa.
+
+@@ 294
+Se ha desplazado con un botón de vista, no con un ascensor.
+Los ascensores son los cuadros blancos de las barras.
+
+Desplazarse con un ascensor le será muy útil en el Lisa.
+Pulse Practicar si quiere ver de nuevo cómo se usa.
+
+@@ 295
+No es eso. Desplazarse con un ascensor le será muy útil cuando
+trabaje con el Lisa. Pulse Practicar si quiere ver de nuevo cómo
+se usa un ascensor.
+
+@@ 296
+ Pulse un botón para indicar lo que quiere hacer;
+  Continuar le lleva a un ejercicio para desplazarse con
+  los botones de vista.
+
+@@ 297
+Esta es una demostración de cómo desplazarse con un ascensor.
+
+@@ 298
+Pulse Practicar o Atrás para ver cómo desplazarse con un
+ascensor.
+
+@@ 299
+Los ascensores son los cuadros blancos de las barras grises.
+Con un ascensor puede desplazarse deprisa.
+
+ Haga esto para desplazarse con un ascensor (cuadro blanco):
+
+  1. Haga clic para activar Ejemplo y que salgan sus
+     barras de desplazamiento.
+
+  2. En la barra de la derecha, pulse y mantenga sobre el
+     ascensor. Llévelo al fondo de su barra gris y
+     suelte. Verá "EL FINAL".
+
+  3. Pulse y mantenga sobre el ascensor y llévelo a lo
+     alto de su barra. Cuando vea "EL PRINCIPIO",
+     suelte.
+
+@@ 300
+Ver un documento:
+Ejercicio 3 de 7 (práctica)
+
+@@ 301
+En las barras, junto a las flechas de vista, hay cuatro
+símbolos como páginas con una esquina doblada: los BOTONES
+DE VISTA. Al hacer clic o pulsar en uno, aparece texto
+nuevo de ventana en ventana, como al pasar páginas.
+
+@@ 302
+
+ Haga esto para desplazarse de ventana en ventana:
+
+  1. Active la ventana Ejemplo.
+
+  2. En la barra derecha de la ventana Ejemplo, haga clic
+     en el botón de vista de abajo y luego en el de
+     arriba, hasta que vea cómo funcionan.
+
+
+ Ya no necesitará el documento Ejemplo:
+
+  3. Retire el documento Ejemplo. (Actívelo y elija
+     Guardar y retirar en el menú Archivo/Imprimir.)
+
+@@ 303
+Ver un documento:
+Ejercicio 4 de 7
+
+@@ 304
+Se ha desplazado con una flecha de vista, no con un botón de
+vista, que parece una página con una esquina doblada.
+
+Pulse Practicar si quiere ver de nuevo cómo se usa.
+
+@@ 305
+Se ha desplazado con un ascensor, no con un botón de vista,
+que parece una página con una esquina doblada.
+
+Pulse Practicar si quiere ver de nuevo cómo se usa.
+
+@@ 306
+No es eso. Desplazarse con los botones de vista es muy útil
+cuando trabaje con el Lisa. Pulse Practicar si quiere ver de
+nuevo cómo se usa un botón de vista.
+
+@@ 307
+¡Bien hecho!
+
+@@ 308
+¡Estupendo! Ha usado bien los botones de vista, pero ha olvidado
+retirar Ejemplo. Si quiere, pulse Continuar y lo retiraremos por
+usted y seguiremos.
+
+@@ 309
+ Pulse un botón para indicar lo que quiere hacer;
+  Continuar le lleva a un ejercicio para mover ventanas.
+
+@@ 310
+Esta es una demostración de los botones de vista.
+
+
+@@ 311
+1. Activamos la ventana en la que queremos desplazarnos.
+
+@@ 312
+2. Cada vez que hacemos clic en un botón de vista, el
+   texto avanza una ventana.
+
+@@ 313
+3. La ventana ya está activa, así que solo elegimos en
+   el menú Archivo/Imprimir para retirarla.
+
+@@ 314
+Pulse Practicar o Atrás para ver cómo desplazarse con los botones
+de vista.
+
+@@ 315
+ Haga esto para usar los botones de vista de Ejemplo:
+
+  1. Haga clic en cualquier punto de la ventana Ejemplo:
+     aparecen sus barras de desplazamiento.
+
+  2. Haga clic en el botón de vista justo encima de la
+     flecha que apunta abajo. Siga hasta ver "EL FINAL".
+
+  3. Haga clic en el botón de vista justo debajo de la
+     flecha que apunta arriba. Siga hasta ver "EL
+     PRINCIPIO".
+
+
+ Ya no necesita Ejemplo:
+
+  4. Retire la ventana Ejemplo. (Actívela y elija Guardar
+     y retirar en el menú Archivo/Imprimir.)
+
+@@ 316
+Ver un documento:
+Ejercicio 4 de 7 (práctica)
+
+@@ 317
+Ya ha visto cómo mover un icono: también puede mover una
+ventana a cualquier sitio del escritorio.
+
+ Haga esto para mover la ventana Muestras:
+
+  1. Ponga la punta del puntero en la barra de título, en
+     lo alto de la ventana Muestras.
+
+  2. Pulse y mantenga mientras mueve el puntero a la
+     izquierda, en línea recta por el escritorio.
+
+  3. Cuando el contorno parpadeante esté en la esquina
+     inferior izquierda, suelte el botón. (¿Atascado? Pulse
+     Continuar y luego Practicar cuando aparezca.)
+
+@@ 318
+Ver un documento:
+Ejercicio 5 de 7
+
+@@ 319
+¿Sabe mover una ventana? Pulse Practicar si quiere
+ver de nuevo cómo se mueve una ventana.
+
+@@ 320
+¡Estupendo!
+
+@@ 321
+¡Bien! No ha llevado la ventana exactamente al sitio pedido,
+pero parece que sabe mover una ventana. Pulse Continuar y
+colocaremos la ventana
+
+@@ 322
+ Pulse un botón para indicar lo que quiere hacer;
+  Continuar le lleva a un ejercicio para cambiar el tamaño.
+
+@@ 323
+Así se mueve la ventana Muestras a la esquina inferior izquierda
+del escritorio.
+
+@@ 324
+Para ver cómo se mueve una ventana, pulse Practicar o
+Atrás.
+
+@@ 325
+Puede mover las ventanas para colocarlas como quiera.
+
+ Haga esto para llevar la ventana Muestras abajo a la
+  izquierda, donde tapará parte de la ventana LisaGuide:
+
+  1. Ponga el puntero en la barra de título de Muestras,
+     en lo alto de la ventana Muestras.
+
+  2. Pulse y mantenga mientras mueve el puntero a la
+     izquierda. Deje el borde inferior de Muestras justo
+     encima del borde inferior del escritorio.
+
+  3. Pulse y mantenga mientras mueve el puntero hasta que
+     el borde izquierdo de Muestras coincida con el de
+     LisaGuide.
+
+  4. Suelte.
+
+@@ 326
+Ver un documento:
+Ejercicio 5 de 7 (práctica)
+
+@@ 327
+Puede cambiar el tamaño y la forma de una ventana con el
+CUADRO DE TAMAÑO de su esquina inferior derecha.
+
+ Haga la ventana Muestras tan ancha como el escritorio:
+
+  1. Ahora la ventana Muestras está en parte debajo de
+     LisaGuide: haga clic en ella para activarla.
+
+  2. Pulse y mantenga sobre el cuadro de tamaño de
+     Muestras, donde se cruzan las barras.
+
+  3. Mueva el puntero a la derecha: suelte cuando el borde
+     derecho del contorno esté en el del escritorio.
+
+(Para pulsar Continuar, active la ventana LisaGuide para
+que pase a primer plano y vea el botón Continuar.)
+
+@@ 328
+Ver un documento:
+Ejercicio 6 de 7
+
+@@ 329
+¡Lo ha conseguido!
+
+@@ 330
+¡Vaya, ha cambiado el tamaño de LisaGuide! Había que cambiar
+el de MUESTRAS. Hemos devuelto LisaGuide a su tamaño.
+
+@@ 331
+Muestras sigue con el mismo tamaño. ¿Sabe hacer la ventana
+Muestras tan ancha como el escritorio? Pulse Practicar o
+Atrás para ver cómo cambiar el tamaño.
+
+@@ 332
+Ah, ha hecho la ventana Muestras tan ancha como LisaGuide, en vez
+de tan ancha como el escritorio. Pero parece que sabe cambiar el
+tamaño.
+
+@@ 333
+¿Sabe cambiar el tamaño de una ventana?
+
+@@ 334
+ Pulse un botón para indicar lo que quiere hacer;
+  Continuar le lleva a un ejercicio que le enseña a
+  cambiar la vista del contenido de una ventana.
+
+@@ 335
+Siguiente: Mover y cambiar el tamaño de un documento
+
+@@ 336
+No toque el ratón mientras le mostramos cómo hacer la
+ventana Muestras tan ancha que cubra el escritorio.
+
+@@ 337
+1. Activamos Muestras: aparece su cuadro de tamaño.
+
+@@ 338
+2. Ponemos el puntero sobre el cuadro de tamaño.
+
+@@ 339
+3. Mantenemos pulsado el botón y movemos el puntero. Cuando
+   el contorno es tan ancho como el escritorio, soltamos.
+
+@@ 340
+Para cambiar el tamaño de Muestras, pulse Practicar o Atrás.
+
+@@ 341
+ Ahora haga la ventana Muestras tan ancha como el escritorio:
+
+  1. Active Muestras haciendo clic en ella. La ventana pasa
+     a primer plano y aparece su cuadro de tamaño.
+
+  2. Ponga el puntero en el cuadro de tamaño de la esquina
+     inferior derecha de Muestras.
+
+  3. Mantenga pulsado el botón del ratón mientras mueve el
+     puntero hacia el borde derecho del escritorio.
+
+  4. Suelte el botón cuando el contorno parpadeante sea
+     tan ancho como el escritorio.
+
+ (Para pulsar Continuar, active la ventana LisaGuide para
+ que pase a primer plano y vea el botón Continuar.)
+
+@@ 342
+Ver un documento:
+Ejercicio 6 de 7 (práctica)
+
+@@ 343
+Con varias ventanas, puede cambiar su tamaño y moverlas para
+que se solapen tanto o tan poco como quiera. Nota: si mueve
+una ventana hasta que sus barras choquen con el borde del
+escritorio, "encogerá" y quizá tenga que cambiarle el tamaño.
+
+@@ 344
+
+ Cambie el tamaño de la ventana Muestras y muévala:
+
+  1. Haga la ventana Muestras justo lo bastante ancha
+     para que se vean sus iconos. Antes tendrá que
+     activarla para que aparezca su cuadro de tamaño.
+     (¿Atascado? Pulse Continuar y luego el botón
+     Practicar cuando aparezca.)
+
+  2. Después, lleve la ventana Muestras a la esquina
+     inferior derecha del escritorio: debe caber justa.
+
+@@ 345
+Ver un documento:
+Ejercicio 7 de 7
+
+@@ 346
+Parece que aún no lo ha entendido. Se trata de cambiar el tamaño
+de la ventana Muestras y llevarla a la esquina inferior derecha.
+
+@@ 347
+¡Estupendo!
+
+@@ 348
+Ha cambiado bien el tamaño de la ventana Muestras, pero parece que
+le ha costado llevarla a la esquina inferior derecha.
+
+@@ 349
+Esta es una demostración de cómo cambiar el tamaño de la ventana
+Muestras y moverla para que quepa entre la ventana LisaGuide y
+la esquina inferior derecha del escritorio.
+
+@@ 350
+Para repetir el ejercicio de cambiar el tamaño y mover la
+ventana Muestras, pulse Practicar o Atrás.
+
+@@ 351
+ Haga esto para que la ventana Muestras quepa justa entre
+  LisaGuide y la esquina inferior derecha del escritorio:
+
+  1. Active la ventana Muestras con un clic.
+
+  2. PONGA el puntero en el cuadro de tamaño, abajo a
+     la derecha de la ventana Muestras.
+     PULSE Y MANTENGA mientras mueve el puntero a la izquierda.
+     SUELTE cuando el contorno sea lo bastante grande
+     para que se vean todos los iconos.
+
+  3. PULSE Y MANTENGA con el puntero en la barra de título
+     de la ventana Muestras, en lo alto de la ventana.
+     MUEVA el puntero a la derecha.
+     SUELTE el botón cuando la ventana esté en la esquina
+     inferior derecha del escritorio.
+
+@@ 352
+Ver un documento:
+Ejercicio 7 de 7 (práctica)
+
+@@ 353
+ Salir de LisaGuide
+
+@@ 354
+Más edición - Opcional
+
+@@ 355
+Más archivo - Opcional
+
+@@ 356
+Resúmenes - Opcional
+
+@@ 357
+Introducción: Salir de LisaGuide
+
+@@ 358
+
+¡Ya conoce lo básico del Lisa!
+
+Este tema le explica cómo:
+• Salir de LisaGuide, y qué
+  hacer si aún no quiere
+  salir.
+• Aprender a usar tipos
+  concretos de documentos.
+
+Si sale de LisaGuide, siempre
+podrá volver a usarlo: la
+sección A del Manual del
+usuario explica cómo.
+
+@@ 359
+Salir de LisaGuide:
+Introducción
+
+@@ 360
+ Elija qué hacer ahora:
+  • Para salir: mantenga pulsada la tecla Apple (a la izquierda
+           de la barra espaciadora) y pulse la tecla del punto.
+  • Para seguir: pulse Continuar para empezar el siguiente
+           tema, Más edición, o elija en el menú Temas.
+  • Para aprender un tipo concreto de documento, consulte
+          "Primeros pasos" en el manual correspondiente:
+
+Hacer dibujos:       Hacer gráficos:  Hacer cálculos:
+
+@@ 361
+   LisaDraw           LisaGraph           LisaCalc
+
+@@ 363
+Hacer listas:        Redactar textos:  Planificar proyectos:
+
+@@ 366
+Salir de LisaGuide:
+Resumen
+
+@@ 367
+ Más edición
+
+@@ 368
+Introducción: Más edición
+
+@@ 369
+
+En este tema aprenderá a:
+• Seleccionar con rapidez una
+  o más palabras.
+• Mover texto.
+• Copiar texto.
+
+@@ 370
+Más edición:
+Introducción
+
+@@ 371
+En la carpeta Informes está Informe anual, un borrador de
+las ventas y beneficios de una empresa imaginaria, Glade
+Inc. Aprenderá a mover y copiar texto en este documento.
+
+@@ 372
+
+ Haga esto para sacar Informe anual:
+
+  1. Abra la carpeta Informes.
+     (Seleccione el icono y elija Abrir.)
+
+  2. Abra el documento Informe anual. (¿Atascado? Pulse
+     Continuar y luego el botón Practicar cuando
+     aparezca.)
+
+@@ 373
+Más edición:
+Ejercicio 1 de 5
+
+@@ 374
+¿Algún problema? Tiene que sacar el documento Informe
+anual al escritorio antes de editarlo.
+
+@@ 375
+Ha abierto bien la carpeta Informes, pero no ha
+abierto el documento Informe anual.
+
+@@ 376
+ Pulse un botón para indicar lo que quiere hacer;
+  Continuar le lleva a un ejercicio para seleccionar
+  palabras con rapidez.
+
+@@ 377
+Siguiente: Seleccionar palabras
+
+@@ 378
+No toque el ratón mientras le mostramos cómo sacar el
+documento Informe anual al escritorio.
+
+
+@@ 379
+Pulse Practicar o Atrás para volver a sacar Informe anual.
+
+@@ 380
+ Haga esto para abrir una carpeta y luego un documento
+  de esa carpeta:
+
+  1. Haga clic en el icono Informes para seleccionarlo
+     y elija Abrir en el menú Archivo/Imprimir.
+
+  2. La ventana de la carpeta Informes contiene el
+     documento Informe anual. Seleccione el icono del
+     documento Informe anual y elija Abrir.
+
+@@ 381
+Más edición:
+Ejercicio 1 de 5 (práctica)
+
+@@ 382
+Hay que modificar el documento Informe anual: va a mover y
+copiar texto. Como siempre, SELECCIONAR es el primer
+paso.
+
+
+ Estas son formas rápidas de seleccionar una o más palabras:
+
+  1. Active la ventana Informe anual. (Haga clic en la
+     ventana para que pase a primer plano.)
+
+  2. En la ventana Informe anual, ponga el puntero de texto
+     sobre la palabra BORRADOR y haga doble clic: dos clics
+     rápidos y suaves. (¿No se selecciona? Deje el puntero
+     quieto sobre la palabra y vuelva a hacer doble clic.)
+
+  3. Seleccione todas las palabras de la última línea:
+     haga doble clic en Glade, mantenga el botón y
+     muévase hasta la última palabra.
+
+@@ 383
+Más edición:
+Ejercicio 2 de 5
+
+@@ 384
+¡Nada mal! Desde luego recuerda cómo seleccionar
+texto pulsando y manteniendo mientras se mueve
+por el texto.
+
+Pero en este ejercicio se trata de usar el doble
+clic para seleccionar palabras con rapidez. Si
+quiere volver a probar el doble clic, pulse el
+botón Practicar.
+
+@@ 385
+No es exactamente eso. Seleccionar palabras con doble clic no es
+ imprescindible para usar el Lisa, pero ayuda.
+
+@@ 386
+Ha hecho bien doble clic en una palabra, pero le ha costado
+hacer doble clic y moverse para seleccionar varias.
+
+@@ 387
+ Pulse un botón para indicar lo que quiere hacer;
+  Continuar le lleva a un ejercicio para mover texto.
+
+@@ 388
+
+No toque el ratón mientras le mostramos cómo
+hacer "doble clic" para seleccionar una palabra y
+luego un grupo de palabras de Informe anual.
+
+
+@@ 389
+2. Hacemos doble clic en una palabra para seleccionarla.
+
+@@ 390
+3. Hacemos doble clic, mantenemos el botón y nos
+   movemos para seleccionar un grupo de palabras.
+
+@@ 391
+Pulse Practicar o Atrás si quiere repetir el ejercicio de
+seleccionar con rapidez una palabra y un grupo de palabras.
+
+@@ 392
+ Haga doble clic para seleccionar una palabra:
+
+  1. Haga clic para activar la ventana Informe anual.
+
+  2. Haga dos clics, rápidos y suaves, con el
+     puntero de texto sobre la palabra BORRADOR
+     en la primera línea de Informe anual.
+     (¿Se equivoca? Repita. Deje el puntero
+     quieto sobre la palabra y haga doble clic.)
+
+
+ Haga esto para seleccionar todas las palabras de una línea:
+
+  3. En la última línea de Informe anual, haga doble clic
+     en Glade y mantenga el botón mientras mueve el puntero
+     hasta la última palabra de la línea, anual.
+
+@@ 393
+Más edición:
+Ejercicio 2 de 5 (práctica)
+
+@@ 394
+Una forma de mover texto en papel es cortar y pegar con
+tijeras y pegamento. El Lisa le deja mover texto en sus
+documentos de forma parecida: cortando y pegando.
+
+ Haga esto para mover una línea de texto de Informe anual:
+
+  1. Active la ventana Informe anual.
+
+  2. En la ventana Informe anual, seleccione la
+     línea "Para la junta anual de accionistas".
+
+  3. Elija Cortar en el menú Edición. (Si quiere
+     ver el texto cortado, abra el Portapapeles.)
+
+  4. Indique al Lisa dónde poner el texto: elija un
+     punto de inserción en la línea en blanco encima
+     de la que empieza por "Glade Inc."
+
+  5. Elija Pegar en el menú Edición.
+
+@@ 395
+Más edición:
+Ejercicio 3 de 5
+
+@@ 396
+Parece que le ha costado mover el texto. La idea es:
+• Seleccionar el texto que se va a mover.
+• Elegir Cortar.
+• Seleccionar el nuevo sitio del texto.
+• Elegir Pegar.
+
+@@ 397
+Ha cortado bien el texto que había que mover, pero parece
+que le ha costado pegarlo en su nuevo sitio.
+
+@@ 398
+ Pulse un botón para indicar lo que quiere hacer;
+  Continuar le lleva a un ejercicio para copiar texto.
+
+@@ 399
+Esta demostración muestra cómo cortar y pegar para mover texto.
+
+
+@@ 400
+2. Seleccionamos el texto que queremos mover.
+
+@@ 401
+3. Elegimos Cortar en el menú Edición.
+
+@@ 402
+4. Seleccionamos el nuevo sitio del texto cortado.
+
+@@ 403
+5. Elegimos Pegar en el menú Edición.
+
+@@ 404
+Pulse Practicar o Atrás para repetir el ejercicio.
+
+@@ 405
+ Haga esto para mover la línea de la junta de accionistas
+  justo encima de la última línea:
+
+  1. Active la ventana Informe anual con un clic.
+
+  2. Seleccione todas las palabras de la línea
+     que empieza por "Para la junta".
+
+  3. Elija Cortar en el menú Edición.
+
+  4. Elija un punto de inserción haciendo clic
+     en la línea en blanco encima de la que
+     empieza por "Glade Inc."
+
+  5. Elija Pegar en el menú Edición.
+
+@@ 406
+Más edición:
+Ejercicio 3 de 5 (práctica)
+
+@@ 407
+
+BORRADOR PARCIAL
+
+
+Ventas: +8%.  Beneficios: +6%.
+
+Para la junta anual de accionistas
+Glade Inc. Informe anual
+
+@@ 408
+Para COPIAR texto y ponerlo en otro sitio, se usa Copiar
+y Pegar en vez de Cortar y Pegar.
+
+ Haga esto para copiar la última línea de Informe anual
+  y pegarla sobre "BORRADOR PARCIAL" en la ventana:
+
+  1. Haga clic para activar la ventana Informe anual.
+
+  2. Seleccione la última línea de Informe anual,
+     la que empieza por "Glade Inc."
+
+  3. Elija Copiar en el menú Edición.
+
+  4. Seleccione la línea "BORRADOR PARCIAL" de Informe anual.
+
+  5. Elija Pegar en el menú Edición.
+
+@@ 409
+Más edición:
+Ejercicio 4 de 5
+
+@@ 410
+¡Vaya, ha elegido CORTAR, no COPIAR! La idea es buena,
+pero la orden no.
+
+Le aconsejamos pulsar Practicar, salvo que esté seguro
+de saber copiar texto.
+
+@@ 411
+No es exactamente eso. Si tiene problemas, le aconsejamos
+pulsar Practicar.
+
+@@ 412
+Ha copiado bien el texto, pero parece que le ha costado pegarlo
+en su sitio. Si tiene problemas, le aconsejamos pulsar
+Practicar.
+
+@@ 413
+ Pulse un botón para indicar lo que quiere hacer;
+  Continuar le lleva a un ejercicio que le muestra
+  dónde está archivado un documento.
+
+@@ 414
+Siguiente: Sombras
+
+@@ 415
+Esta es una demostración de cómo copiar texto.
+
+
+@@ 416
+2. Seleccionamos lo que queremos copiar.
+
+@@ 417
+3. Elegimos Copiar en el menú Edición.
+
+@@ 418
+4. Seleccionamos dónde queremos que aparezca la copia.
+
+@@ 419
+Pulse Practicar o Atrás para repetir el ejercicio.
+
+@@ 420
+Para copiar texto:
+• Seleccione el texto que quiere copiar y elija Copiar.
+• Seleccione dónde quiere la copia y elija Pegar.
+
+
+ Copie la última línea de Informe anual:
+
+  1. Haga clic para activar la ventana Informe anual.
+
+  2. Seleccione "Glade Inc. Informe anual".
+
+  3. Elija Copiar en el menú Edición.
+
+
+ Pegue el texto copiado sobre la primera línea:
+
+  4. Seleccione "BORRADOR PARCIAL" en Informe anual.
+
+  5. Elija Pegar en el menú Edición.
+
+@@ 421
+Más edición:
+Ejercicio 4 de 5 (práctica)
+
+@@ 422
+
+Glade Inc. Informe anual
+
+
+Ventas: +8%.  Beneficios: +6%.
+
+Para la junta anual de accionistas
+Glade Inc. Informe anual
+
+@@ 423
+Una "sombra" gris de icono marca el lugar de una ventana en
+una carpeta o un disquete. Si abre un icono que está en el
+escritorio, una sombra blanca marca su sitio en el escritorio.
+
+ Haga esto para preparar el escritorio para el siguiente tema:
+
+  1. Retire el documento Informe anual. Verá cerrarse la
+     ventana y volver a su sombra gris en su lugar, la
+     carpeta Informes.
+
+     (Pista: si duda qué hacer, haga clic en el objeto
+     nombrado y abra el menú Archivo/Imprimir para ver
+     si alguno de sus elementos hace lo que quiere.)
+
+@@ 424
+
+  2. No necesitará el Portapapeles: apártelo. Verá
+     cerrarse la ventana y volver a su sombra blanca en
+     el escritorio.
+
+@@ 425
+Más edición:
+Ejercicio 5 de 5
+
+@@ 426
+Vaya, ha MOVIDO Informe anual a Informes. ¿Sabe usar también
+Guardar y retirar para que el Lisa retire el icono por
+usted?
+
+@@ 427
+Ah, Informe anual está en el escritorio. Se le pedía que lo
+retirara. ¿Sabe usar Guardar y retirar?
+
+@@ 428
+
+Si no ve el icono Informe anual, quizá esté debajo de
+la ventana Portapapeles.
+
+@@ 429
+No ha retirado Informe anual. ¿Sabe usar Guardar y retirar
+del menú Archivo/Imprimir?
+
+@@ 430
+No ha apartado el Portapapeles. ¿Sabe activar una ventana
+y luego elegir Apartar?
+
+@@ 431
+No toque el ratón mientras le mostramos cómo retirar
+Informe anual.
+
+
+@@ 432
+Pulse Practicar o Atrás si quiere repetir el ejercicio de usar
+Guardar y retirar.
+
+@@ 433
+¿Ve la sombra gris de icono llamada Informe anual en la
+ventana Informes? Marca el lugar de Informe anual.
+
+ Haga esto para retirar el documento Informe anual:
+
+  1. Haga clic en la ventana Informe anual para activarla.
+
+  2. Elija Guardar y retirar en el menú
+     Archivo/Imprimir. Verá cerrarse la ventana
+     y volver a su lugar en Informes.
+
+@@ 434
+
+
+ Devuelva el Portapapeles abierto a su sitio en el escritorio:
+
+  3. Haga clic en la ventana Portapapeles para activarla.
+
+  4. Elija Apartar en el menú Archivo/Imprimir. Verá
+     cerrarse la ventana y volver a su sombra blanca,
+     abajo a la izquierda del escritorio.
+
+@@ 435
+Más edición:
+Ejercicio 5 de 5 (práctica)
+
+@@ 436
+ Más archivo
+
+@@ 437
+Introducción: Más archivo
+
+@@ 438
+
+En este tema aprenderá tres
+cosas sin relación entre sí,
+útiles en muchas situaciones
+cuando trabaje con el Lisa:
+• Duplicar un icono.
+• Hacer un bloc de hojas a
+  partir de un documento.
+• Tirar una carpeta o un
+  documento a la Papelera.
+  Recuperarlo de la Papelera.
+
+@@ 439
+Más archivo:
+Introducción
+
+@@ 440
+Puede duplicar un documento o una carpeta cerrados, con su
+contenido, para tener una copia de "seguridad" o para
+archivarla en otro sitio.
+
+ Haga esto para duplicar la carpeta Informes mensuales:
+
+  1. Seleccione el icono Informes mensuales.
+
+  2. Elija Duplicar en el menú Archivo/Imprimir.
+
+  3. Lleve la copia que parpadea al escritorio para
+     completar la duplicación.
+
+@@ 441
+Más archivo:
+Ejercicio 1 de 6
+
+@@ 442
+Sabe cómo duplicar, pero ha duplicado el documento Informe
+anual en vez de la carpeta Informes. Pulse el botón
+Practicar si quiere ver el ejercicio con instrucciones
+más detalladas.
+
+@@ 443
+Parece que le ha costado duplicar la carpeta. Pulse el botón
+Practicar si quiere ver el ejercicio con instrucciones más
+detalladas.
+
+@@ 444
+ Pulse un botón para indicar lo que quiere hacer;
+  Continuar le lleva a un ejercicio que muestra otra
+  forma de cambiar el nombre de un icono.
+
+@@ 445
+Esta es una demostración de cómo duplicar una carpeta.
+
+
+@@ 446
+2. Elegimos Duplicar en el menú Archivo/Imprimir.
+
+@@ 447
+3. Llevamos el duplicado que parpadea al escritorio para
+   completar la duplicación.
+
+@@ 448
+Pulse Practicar o Atrás para repetir el ejercicio de duplicar.
+
+@@ 449
+ Haga esto para duplicar la carpeta Informes mensuales:
+
+  1. Haga clic en el icono Informes mensuales para
+     seleccionarlo.
+
+  2. Elija Duplicar en el menú Archivo/Imprimir. El icono
+     duplicado aparecerá junto al original, parpadeando.
+
+  3. Lleve el duplicado que parpadea al escritorio gris
+     oscuro para completar la duplicación.
+
+@@ 450
+Más archivo:
+Ejercicio 1 de 6 (práctica)
+
+@@ 451
+Tener iconos con el mismo nombre se presta a confusión.
+Para evitarlo, puede cambiar el nombre del duplicado.
+
+
+ Haga esto para añadir "Copia" al nombre del duplicado:
+
+  1. Seleccione el icono del duplicado: está en el escritorio.
+
+  2. Ponga la flecha después de la "s" del nombre del icono.
+     Mueva el ratón a la izquierda hasta que aparezca el
+     puntero en I. Haga clic para elegir el punto de inserción.
+
+  3. Escriba un espacio y luego esto: Copia
+
+
+ Ahora archive Informes mensuales Copia en la carpeta Personal:
+
+  4. Lleve el icono Informes mensuales Copia sobre el icono
+     Personal. Cuando el icono Personal se resalte, suelte.
+
+@@ 452
+Más archivo:
+Ejercicio 2 de 6
+
+@@ 453
+Ha borrado el nombre del icono duplicado. Le hemos puesto
+el nombre Informes mensuales Copia.
+
+@@ 454
+¡Bien! Pero ha llamado al duplicado "
+
+@@ 455
+No ha llevado el duplicado con el nombre nuevo a la carpeta
+Personal. ¿Seguro que sabe archivar?
+
+@@ 456
+¡Bien, ha archivado el duplicado correctamente! Seguimos.
+
+@@ 457
+¿Sabe cambiar el nombre de un icono?
+Pulse Practicar para ver instrucciones más detalladas.
+
+@@ 458
+ Pulse un botón para indicar lo que quiere hacer;
+  Continuar le lleva a un ejercicio para ordenar el
+  escritorio.
+
+@@ 459
+Así se cambia el nombre de un duplicado y se archiva.
+
+
+@@ 460
+2. Elegimos un punto de inserción después de su nombre.
+
+@@ 461
+3. Escribimos para añadir algo a su nombre.
+
+@@ 462
+4. Archivamos el duplicado con su nombre nuevo.
+
+@@ 463
+Pulse Practicar o Atrás para repetir el ejercicio de cambiar el
+nombre de un duplicado y archivarlo.
+
+@@ 464
+ Añada "Copia" al final del nombre del duplicado:
+
+  1. Seleccione el icono de la carpeta Informes mensuales
+     que acaba de duplicar: está en el escritorio.
+
+  2. Ponga la flecha justo después del nombre del icono.
+     Mueva un poco el ratón hasta que salga el puntero en I.
+
+  3. Haga clic para elegir un punto de inserción.
+
+  4. Escriba un espacio y luego "Copia" para añadirlo.
+
+
+ Archive la carpeta duplicada en la carpeta Personal:
+
+  5. Lleve el icono Informes mensuales Copia sobre el icono
+     Personal. Cuando el icono Personal se resalte, suelte.
+
+@@ 465
+Más archivo:
+Ejercicio 2 de 6 (práctica)
+
+@@ 466
+ Siga estos pasos para preparar el escritorio para el
+  siguiente ejercicio:
+
+  1. Retire la ventana de la carpeta Informes. (¿Ve el
+     dibujo de una carpeta en la barra de título? Indica
+     que Informes es una carpeta.)
+
+  2. Abra la carpeta Personal y compruebe que la carpeta
+     Informes mensuales Copia está ahí. También verá su
+     documento Mi nota, que usaremos a continuación.
+
+@@ 467
+Más archivo:
+Ejercicio 3 de 6
+
+@@ 468
+No ha retirado la ventana Informes, sino que la ha apartado
+en el escritorio. ¿Sabe usar la orden Guardar y retirar
+para devolver carpetas y documentos a su lugar?
+
+@@ 469
+No ha retirado la ventana Informes. ¿Sabe usar la orden
+Guardar y retirar?
+
+@@ 470
+No ha retirado la ventana Informes, que ahora estará
+seguramente debajo de la ventana Personal. ¿Sabe usar la
+orden Guardar y retirar?
+
+@@ 471
+¡Por ahora, bien! Ha retirado la ventana Informes, pero no ha
+abierto la carpeta Personal.
+
+@@ 472
+ Pulse un botón para indicar lo que quiere hacer;
+  Continuar le lleva a un ejercicio para hacer su
+  propio bloc de hojas.
+
+@@ 473
+No toque el ratón mientras le mostramos cómo retirar una
+ventana y luego abrir un icono.
+
+
+@@ 474
+Pulse Practicar o Atrás para repetir el ejercicio de
+retirar una ventana y abrir un icono.
+
+@@ 475
+ Haga esto para retirar la carpeta Informes:
+
+  1. Haga clic en la ventana Informes para activarla.
+
+  2. Elija Guardar y retirar en el menú Archivo/Imprimir.
+
+
+ Haga esto para abrir la carpeta Personal:
+
+  3. Haga clic en el icono Personal para seleccionarlo.
+
+  4. Elija Abrir en el menú Archivo/Imprimir.
+
+@@ 476
+Más archivo:
+Ejercicio 3 de 6 (práctica)
+
+@@ 477
+Puede crear su propio bloc de hojas a partir de cualquier
+documento cerrado y arrancar una copia cuando quiera usar
+su papel personalizado: tendrá copias sin fin.
+
+ El documento Mi nota es un impreso de nota con su nombre.
+  Haga esto para convertir Mi nota en un bloc de notas suyo:
+
+  1. Seleccione el icono Mi nota.
+
+  2. Elija Hacer bloc de hojas en el menú Archivo/Imprimir.
+     Fíjese en que Mi nota parece ahora un bloc de papel.
+
+  3. Escriba Mi bloc para cambiarle el nombre. (Puede
+     escribir el nombre de un icono siempre que su dibujo
+     y su nombre estén resaltados.)
+
+@@ 478
+Más archivo:
+Ejercicio 4 de 6
+
+@@ 479
+Parece que aún no lo ha entendido. ¿Seguro que sabe
+hacer un bloc de hojas?
+
+@@ 480
+¡Esa es la idea! Ha creado un bloc, pero ha borrado su
+nombre. Llamaremos Mi bloc al icono y seguiremos.
+
+@@ 481
+¡Correcto! Pero ha llamado al bloc
+nuevo "
+
+@@ 482
+Ha convertido bien Mi nota en un bloc de hojas, pero
+parece que le ha costado cambiarle el nombre. ¿Seguro
+que sabe cambiar el nombre de un icono?
+
+@@ 483
+ Pulse un botón para indicar lo que quiere hacer;
+  Continuar le lleva a un ejercicio para tirar cosas.
+
+@@ 484
+Siguiente: Tirar a la Papelera
+
+@@ 485
+
+Esta es una demostración de cómo crear un bloc de hojas.
+
+
+@@ 486
+1. Seleccionamos la base del bloc, Mi nota.
+
+@@ 487
+2. Elegimos Hacer bloc de hojas en Archivo/Imprimir.
+
+@@ 488
+3. El bloc está seleccionado: escribimos Mi bloc.
+
+@@ 489
+Pulse Practicar o Atrás para repetir el ejercicio de crear
+un bloc de hojas.
+
+@@ 490
+
+Para:
+De:
+
+@@ 491
+
+Fecha:
+Asunto:
+
+@@ 492
+Si usa papel con membrete o blocs de notas, seguramente
+querrá tener un "papel" parecido en el Lisa. Un bloc de
+hojas tiene copias del documento que quiera.
+
+ Haga esto para convertir el documento Mi nota en un
+  bloc de hojas personalizado con su nombre:
+
+  1. Seleccione el icono Mi nota.
+
+  2. Elija Hacer bloc de hojas en el menú Archivo/Imprimir.
+
+  3. Escriba Mi bloc para cambiar el nombre del icono.
+
+@@ 493
+Más archivo:
+Ejercicio 4 de 6 (práctica)
+
+@@ 494
+Ahora la Papelera está junto al Portapapeles. Salvo cuando
+usa LisaGuide, la Papelera y el Portapapeles están siempre
+en el escritorio.
+
+ Haga esto para tirar la carpeta Personal:
+
+  1. Cierre la ventana de la carpeta Personal: use Apartar
+     o Guardar y retirar, como prefiera.
+     (Solo se puede tirar un icono, no una ventana.)
+
+  2. Lleve el icono de la carpeta Personal sobre el icono
+     Papelera. Suelte cuando la Papelera se resalte.
+
+@@ 495
+Más archivo:
+Ejercicio 5 de 6
+
+@@ 496
+Personal está en el escritorio, no en la Papelera.
+¿Ve el icono Personal? Si no, quizá esté oculto
+debajo de una ventana.
+
+@@ 497
+Para tirar algo, se pone en la Papelera. Recuerde que
+la Papelera solo admite iconos, no ventanas.
+
+@@ 498
+ Pulse un botón para indicar lo que quiere hacer;
+  Continuar le lleva a un ejercicio para recuperar
+  cosas de la Papelera.
+
+@@ 499
+
+Esta es una demostración de cómo tirar algo.
+
+
+@@ 500
+1. Retiramos la carpeta que queremos tirar.
+
+@@ 501
+2. Pulsamos y mantenemos mientras llevamos el icono
+   de la carpeta sobre el icono Papelera.
+
+@@ 502
+3. Soltamos cuando el icono Papelera se resalta.
+
+@@ 503
+Pulse Atrás o Practicar para repetir el ejercicio de tirar.
+
+@@ 504
+Para tirar un documento o una carpeta, ciérrelo y
+póngalo en la Papelera.
+
+ Haga esto para cerrar la ventana Personal:
+
+  1. Haga clic en cualquier punto de la ventana para activarla.
+
+  2. Elija Guardar y retirar en el menú Archivo/Imprimir.
+
+
+ Haga esto para poner la carpeta Personal en la Papelera:
+
+  3. Pulse y mantenga sobre el icono de la carpeta Personal
+     y lleve la punta del puntero sobre el icono Papelera.
+
+  4. Cuando el icono Papelera se resalte, suelte el
+     botón del ratón.
+
+@@ 505
+Más archivo:
+Ejercicio 5 de 6 (práctica)
+
+@@ 506
+Siempre puede recuperar lo último que haya tirado: basta
+con abrir la Papelera y sacar el elemento tirado.
+
+ Haga esto para recuperar la carpeta Personal de la
+  Papelera:
+
+  1. Abra la Papelera. (Seleccione el icono Papelera y
+     elija Abrir en el menú Archivo/Imprimir.)
+
+  2. Saque la carpeta Personal de la Papelera y llévela
+     al escritorio.
+
+  3. Aparte la ventana Papelera.
+
+@@ 507
+Más archivo:
+Ejercicio 6 de 6
+
+@@ 508
+¡Correcto! Parece que sabe recuperar cosas de la Papelera.
+Pero ha puesto la carpeta Personal en la ventana Muestras y
+no en el escritorio.
+
+@@ 509
+Parece que aún no lo ha entendido. ¿Seguro que sabe
+recuperar cosas de la Papelera?
+
+@@ 510
+Ha sacado bien la carpeta Personal de la Papelera, pero
+ha olvidado apartar la Papelera. Si quiere, pulse
+Continuar y apartaremos la Papelera por usted y
+seguiremos.
+
+@@ 511
+
+Esta es una demostración de cómo recuperar algo de la Papelera.
+
+
+@@ 512
+1. Abrimos la Papelera.
+
+@@ 513
+2. Llevamos al escritorio el elemento que queremos recuperar.
+
+@@ 514
+3. Apartamos la Papelera.
+
+@@ 515
+Pulse Practicar o Atrás para repetir el ejercicio de recuperar
+cosas de la Papelera.
+
+@@ 516
+ Para recuperar la carpeta Personal de la Papelera:
+
+  1. Seleccione la Papelera.
+
+  2. Elija Abrir en el menú Archivo/Imprimir.
+
+  3. Saque la carpeta Personal de la Papelera: pulse y
+     mantenga sobre el icono de la carpeta Personal,
+     llévelo al escritorio y suelte.
+
+  4. Active la ventana Papelera con un clic.
+
+  5. Elija Apartar en el menú Archivo/Imprimir.
+
+@@ 517
+Más archivo:
+Ejercicio 6 de 6 (práctica)
+
+@@ 518
+ Resúmenes
+
+@@ 519
+Introducción: Resúmenes
+
+@@ 520
+
+Este tema contiene los resúmenes que ha
+visto a lo largo de LisaGuide. No hay
+ejercicios: solo tiene que leerlos.
+
+Para salir ahora de LisaGuide, elija Salir
+de LisaGuide en el menú Temas.
+
+Para ir a otro tema, ahora o mientras
+lee los resúmenes, elija en el menú
+Temas.
+
+@@ 521
+Resúmenes:
+Introducción
+
+@@ 522
+Resumen de Ratones y menús
+
+@@ 523
+
+El ratón mueve un puntero por el ESCRITORIO del Lisa, la parte gris
+oscura de la pantalla. Con el ratón pulsa "botones" en la pantalla
+y elige órdenes en los MENÚS. Los nombres de los menús están en la
+barra de menús blanca, en lo alto de la pantalla.
+
+• Pulsar un botón, como el botón Continuar:
+     Ponga la punta del puntero en forma de flecha en el botón.
+     Deje quieto el ratón.
+     Haga clic: pulse el botón del ratón y suéltelo.
+
+• Elegir en un menú:
+     Ponga la punta del puntero sobre el nombre del menú.
+     Mantenga pulsado el botón del ratón mientras lleva el
+     puntero al elemento del menú que quiere elegir.
+     Suelte el botón cuando el elemento se resalte
+     (se oscurezca).
+
+¿No consigue hacer los pasos de un ejercicio? Pulse Continuar
+para que aparezcan los botones Practicar y Demo. Pulse Practicar
+para ver el ejercicio explicado de nuevo, o Demo para ver una
+demostración; normalmente no la necesitará.
+
+@@ 524
+Resúmenes:
+Ratones y menús
+
+@@ 525
+Resumen de Crear un documento
+
+@@ 526
+
+Los documentos y las carpetas se guardan en DISCOS. En el escritorio,
+los documentos, carpetas, discos, etc. cerrados se muestran como
+ICONOS, dibujos pequeños; el contenido de lo abierto, en VENTANAS.
+
+• Indicar al Lisa con qué icono o ventana trabajar: haga clic en él.
+     Un icono seleccionado se "resalta": se oscurece.
+     El título de la ventana activa se resalta y aparecen
+     barras grises en sus bordes derecho e inferior.
+
+• Abrir un icono:
+     Seleccione el icono.
+     Elija Abrir en el menú Archivo/Imprimir.
+
+• Crear un documento:
+     Seleccione el icono de un bloc de hojas.
+     Elija Arrancar hoja en el menú Archivo/Imprimir.
+
+• Cambiar el nombre de un icono:
+     Seleccione el icono.
+     Escriba el nombre nuevo.
+
+@@ 527
+Resúmenes:
+Crear un documento
+
+@@ 528
+Resumen de Editar un documento
+
+@@ 529
+
+Para trabajar con texto, se selecciona el texto y luego se
+indica al Lisa qué hacer.
+
+• Seleccionar (resaltar) texto:
+     Pulse y mantenga mientras mueve el puntero por el
+     texto que quiere seleccionar.
+
+• Insertar texto:
+     Haga clic para elegir un punto de inserción.
+     Escriba.
+
+• Sustituir texto:
+     Seleccione (resalte) el texto.
+     Escriba.
+
+• Cortar texto:
+     Seleccione el texto.
+     Elija Cortar en el menú Edición.
+
+Para deshacer algo: elija Deshacer el último cambio en Edición.
+Para corregir al escribir, pulse la tecla de retroceso.
+
+@@ 530
+Resúmenes:
+Editar un documento
+
+@@ 531
+Resumen de Archivar un documento
+
+@@ 532
+
+Cada documento y carpeta tiene un lugar donde está archivado.
+
+• Cambiar ese lugar:
+     Lleve el icono a otra carpeta o a otro disco.
+
+• Devolver un icono a su lugar y guardar los cambios:
+     Seleccione el icono.
+     Elija Guardar y retirar en el menú Archivo/Imprimir.
+
+• Cerrar una ventana, devolverla a su lugar y guardar:
+     Active la ventana.
+     Elija Guardar y retirar.
+
+• Cerrar una ventana y dejarla en el escritorio:
+     Active la ventana.
+     Elija Apartar en el menú Archivo/Imprimir.
+
+• Crear una carpeta:
+     Seleccione el bloc Carpetas vacías.
+     Elija Arrancar hoja en el menú Archivo/Imprimir.
+
+@@ 533
+Resúmenes:
+Archivar un documento
+
+@@ 534
+Resumen de Ver un documento
+
+@@ 535
+
+• Ver un documento en una ventana:
+     Active la ventana para que salgan las barras grises.
+     Haga clic o pulse en las flechas para avanzar línea a línea.
+     Haga clic o pulse en los botones de vista para
+     avanzar de ventana en ventana.
+     Mueva los ascensores (cuadros blancos) para ver
+     cualquier parte del documento.
+
+• Cambiar el tamaño de una ventana:
+     Active la ventana.
+     Pulse y mantenga en su cuadro de tamaño, en la esquina
+     inferior derecha, donde se cruzan las barras.
+
+• Mover una ventana:
+     Pulse y mantenga en su barra de título.
+
+@@ 536
+Resúmenes:
+Ver un documento
+
+@@ 537
+Resumen de Más edición
+
+@@ 538
+
+• Seleccionar con rapidez una palabra:
+     Haga doble clic en ella.
+
+• Seleccionar con rapidez un grupo de palabras:
+     Haga doble clic en la primera y mantenga el botón
+     mientras mueve el puntero por las demás palabras.
+
+• Mover texto:
+     Seleccione el texto y elija Cortar en el menú Edición.
+     Seleccione el sitio nuevo y elija Pegar en Edición.
+
+• Copiar texto:
+     Seleccione el texto y elija Copiar en el menú Edición.
+     Seleccione el sitio nuevo y elija Pegar en Edición.
+
+@@ 539
+Resúmenes:
+Más edición
+
+@@ 540
+Resumen de Más archivo
+
+@@ 541
+
+• Duplicar un documento o una carpeta cerrados y su contenido:
+     Seleccione el icono.
+     Elija Duplicar en el menú Archivo/Imprimir.
+     Lleve la copia que parpadea para completar la duplicación.
+
+• Crear un bloc de hojas:
+     Seleccione el icono de un documento.
+     Elija Hacer bloc de hojas en el menú Archivo/Imprimir.
+
+• Tirar una carpeta o un documento cerrados:
+     Lleve el icono a la Papelera.
+
+• Recuperar algo de la Papelera:
+     Abra la Papelera.
+     Saque el icono de la Papelera.
+
+@@ 542
+Resúmenes:
+Más archivo
+
+@@ 543
+Resumen de Salir de LisaGuide
+
+@@ 544
+Con esto termina el último tema de LisaGuide. Ya puede empezar a
+trabajar con un tipo concreto de documento: consulte la sección
+Primeros pasos de uno de estos manuales:
+
+  • LisaGraph, para hacer gráficos.
+  • LisaDraw, para hacer dibujos.
+  • LisaCalc, para hacer cálculos.
+  • LisaWrite, para redactar textos.
+  • LisaList, para trabajar con listas.
+  • LisaProject, para planificar proyectos.
+
+Puede salir ahora de LisaGuide y repasarlo más tarde si quiere.
+La sección A del Manual del usuario explica cómo volver a usarlo.
+
+
+ Elija qué quiere hacer:
+  • Para dejar LisaGuide: mantenga pulsada la tecla Apple, a
+    la izquierda de la barra espaciadora, y pulse el punto.
+  • Para seguir con LisaGuide: elija en el menú Temas.
+
+@@ 545
+Resúmenes:
+Salir de LisaGuide
+
