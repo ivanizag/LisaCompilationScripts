@@ -2,24 +2,24 @@
 3
 1900
 ?
-Wait
-Stop
-Note
-Caution
-Cancel
-OK
+Espere
+Alto
+Nota
+Atención
+Cancelar
+Aceptar
 
 1 note alert
-The Clock could not find the message that should appear here.  If you are unable to proceed,
-contact a qualified service representative, and mention the number ^N.
+El Reloj no ha encontrado el mensaje que debería aparecer aquí.  Si no puede continuar,
+póngase en contacto con un técnico de servicio autorizado e indique el número ^N.
 ; no match for alert N in phrase file
 
 2 stop alert
-The Lisa is having technical difficulties accessing the startup disk.  Put away
-your documents one at a time or push the Lisa on-off button to save them all.
+El Lisa tiene dificultades técnicas para acceder al disco de arranque.  Retire
+los documentos uno a uno o pulse el botón de encendido del Lisa para guardarlos todos.
 ^L^L
-If the problem recurs, refer to the Lisa Office System manual,
-Appendix A, Office System Error Messages, under Difficulty Accessing Disk.
+Si el problema se repite, consulte el manual del Lisa Office System,
+Apéndice A, Mensajes de error del Office System, en «Dificultad para acceder al disco».
 
 3 stop alert=1
 
@@ -27,55 +27,55 @@ Appendix A, Office System Error Messages, under Difficulty Accessing Disk.
 
 ; ********************************************* THIS IS NEW SINCE RELEASE 1.0 *****************************
 99 stop soft; medium alert
-The hour must be a number between 0 and 23.
+La hora debe ser un número entre 0 y 23.
 ^L^L
-The last keystroke was discarded.
+Se ha descartado la última pulsación.
 ; _________________________________________________________________________________________________________
 
 100 stop soft; medium alert
-The hour must be a number between 1 and 12.
+La hora debe ser un número entre 1 y 12.
 ^L^L
-The last keystroke was discarded.
+Se ha descartado la última pulsación.
 
 101 stop soft; medium alert
-The minute must be a number between 0 and 59.
+Los minutos deben ser un número entre 0 y 59.
 ^L^L
-The last keystroke was discarded.
+Se ha descartado la última pulsación.
 
 102 stop soft; medium alert
-The am/pm setting is limited to am and pm.
+El ajuste am/pm solo admite am y pm.
 ^L^L
-The last keystroke was discarded.
+Se ha descartado la última pulsación.
 
 103 stop soft; medium alert
-The month must be a number between 1 and 12.
+El mes debe ser un número entre 1 y 12.
 ^L^L
-The last keystroke was discarded.
+Se ha descartado la última pulsación.
 
 104 stop soft; medium alert
-The day must be a number between 1 and 28, 29, 30, or 31,
-depending on the month.
+El día debe ser un número entre 1 y 28, 29, 30 o 31,
+según el mes.
 ^L^L
-The last keystroke was discarded.
+Se ha descartado la última pulsación.
 
 105 stop soft; medium alert
-The year must be a number between 81 and 95.
+El año debe ser un número entre 81 y 95.
 ^L^L
-The last keystroke was discarded.
+Se ha descartado la última pulsación.
 
 106 stop soft; medium alert
 ; *************************************************************  THIS HAS CHANGED SINCE RELEASE 1.0  *********
 ;
-The Tab and Enter keys will advance the selection to the next field.
+Las teclas Tab e Intro llevan la selección al campo siguiente.
 ; ____________________________________________________________________________________________________________
 ;
-The Backspace key will move the selection to the preceding field.  The
-Return key will move the selection to the hour field.
+La tecla de retroceso lleva la selección al campo anterior.  La
+tecla Retorno lleva la selección al campo de la hora.
 ^L^L
-The last keystroke was discarded.
+Se ha descartado la última pulsación.
 
 107 stop alert
-The Clock could not be set as you requested.
+No se ha podido poner el Reloj en hora como ha pedido.
 ; Bail out. Looks like we missed an edit check.
 
 ; *********************************************************** THIS IS NEW SINCE RELEASE 1.0 *****************
@@ -98,7 +98,7 @@ The Clock could not be set as you requested.
 ;
 ; Now it's getting serious:
 ;
-/://am/pm/12
+/:////24
 
 110
 ;
@@ -143,21 +143,21 @@ The Clock could not be set as you requested.
 ;
 ; Here it comes:
 ;
-mdy0/
+dmy0/
 ; __________________________________________________________________________________________________________
 
 0
 
 1
-File/Print
-Set Aside Everything
-Set Aside "Clock"
+Archivo/Imprimir
+Apartar todo
+Apartar «Reloj»
 -
-Save & Put Away
-Save & Continue
-Revert to Previous Version
+Guardar y retirar
+Guardar y seguir
+Volver a la versión anterior
 -
-Monitor the Printer ...
+Controlar la impresora ...
 
 0
 

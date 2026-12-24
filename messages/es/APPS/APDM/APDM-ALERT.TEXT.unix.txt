@@ -1,30 +1,30 @@
 2
 5
-4300
+4800
 ?
-Wait
-Stop
-Note
-Caution
-Cancel
-OK
+Espere
+Alto
+Nota
+Atención
+Cancelar
+Aceptar
 
 ;
 ;            Copyright 1983, 1984 Apple Computer, Inc.
 ;
 
 1 note alert
-The Desktop Manager could not find the message that should appear here.  If you
-are unable to proceed, contact a qualified service representative, and mention
-the number ^N.
+El Gestor del Escritorio no ha encontrado el mensaje que debería aparecer aquí.  Si
+no puede continuar, póngase en contacto con un técnico de servicio autorizado e indique
+el número ^N.
 
 
 2 stop alert
-The Lisa is having technical difficulties accessing the startup disk.^L^L
-Put away your documents one at a time or push the on-off button to save them all.
+El Lisa tiene dificultades técnicas para acceder al disco de arranque.^L^L
+Retire los documentos uno a uno o pulse el botón de encendido para guardarlos todos.
 ^L^L
-If the problem recurs, refer to the Lisa Office System manual, Appendix A, Office System Error Messages,
-under Difficulty Accessing Disk.
+Si el problema se repite, consulte el manual del Lisa Office System, Apéndice A, Mensajes de error del Office System,
+en «Dificultad para acceder al disco».
 
 
 3 stop alert=1
@@ -52,7 +52,7 @@ under Difficulty Accessing Disk.
 ;
 ; Now it's getting serious:
 ;
-/://am/pm/12
+/:////24
 
 
 
@@ -99,214 +99,214 @@ under Difficulty Accessing Disk.
 ;
 ; Here it comes:
 ;
-mdy0/
+dmy0/
 ; __________________________________________________________________________________________________________
 
 50 note alert
-The Lisa is having technical difficulties.
+El Lisa tiene dificultades técnicas.
 ^L^L
-If the problem recurs, refer to the Lisa Office System manual, Appendix A, Office System Error Messages,
-under System Restart.
+Si el problema se repite, consulte el manual del Lisa Office System, Apéndice A, Mensajes de error del Office System,
+en «Reinicio del sistema».
 ^L^L
-If you report this difficulty, please mention the number ^1^2.
+Si informa de este problema, indique el número ^1^2.
 ;  An unknown error has been detected
 
 
 51 stop alert
-The Lisa cannot recover from this problem; the system will restart.
+El Lisa no puede recuperarse de este problema; el sistema se reiniciará.
 ; Message above has just been given and we cannot continue.
 
 
 52 ask alert
-You may continue at your own risk by clicking Continue.  To restart The Lisa,
-click Restart.
-^!Restart^?Continue
+Puede continuar por su cuenta y riesgo haciendo clic en Continuar.  Para reiniciar el Lisa,
+haga clic en Reiniciar.
+^!Reiniciar^?Continuar
 ; An error message has just been given, user now has choice of continuing or not.
 
 
 60 note alert
-The Lisa is having technical difficulty accessing work on ^3, the ^4.  The disk itself
-might be damaged, or the drive might not be working.  Refer to the Lisa Office
-System manual, Appendix A, Office System Error Messages, under Damaged Disk.
+El Lisa tiene dificultades técnicas para acceder al trabajo de ^3 (^4).  Puede que el propio disco
+esté dañado o que la unidad no funcione.  Consulte el manual del Lisa Office
+System, Apéndice A, Mensajes de error del Office System, en «Disco dañado».
 ^L^L
-If you report this difficulty, please mention the number ^1^2.
+Si informa de este problema, indique el número ^1^2.
 ; General error message for I/O errors.
 ; 1) name of volume, 2) device name, 3) disk name, 4)  device name
 
 61 note alert
-There is either no space left or too many documents on ^3, the ^4.  Refer to the
-Lisa Office System manual, Appendix A, Office System Error Messages, under Insufficient Room on Disk.
+No queda espacio o hay demasiados documentos en ^3 (^4).  Consulte el
+manual del Lisa Office System, Apéndice A, Mensajes de error del Office System, en «Espacio insuficiente en el disco».
 ^L^L
-If you report this difficulty, please mention the number ^1^2.
+Si informa de este problema, indique el número ^1^2.
 ; General error message for insufficient disk space.
 ; 1) name of volume, 2) device name
 
 
 100 wait alert
-The Lisa is moving ^1 to ^2.
+El Lisa está moviendo ^1 a ^2.
 ^L^L
-To terminate the operation, hold down the Apple key while you type a period.
+Para detener la operación, mantenga pulsada la tecla Apple mientras escribe un punto.
 ; Moving icon(s) to another icon or window on another disk.
 ; 1) source object name, 2) destination object name.
 
 
 101 wait alert
-The Lisa is placing a duplicate of ^1 in ^2.
+El Lisa está poniendo un duplicado de ^1 en ^2.
 ^L^L
-To terminate the operation, hold down the Apple key while you type a period.
+Para detener la operación, mantenga pulsada la tecla Apple mientras escribe un punto.
 ; Making a copy of a blinking duplicate on the same disk.
 ; 1) object name,  2) user disk/folder name
 
 
 102 stop alert
-The Lisa cannot make this duplicate because there is not enough room left on ^1.
+El Lisa no puede hacer este duplicado porque no queda espacio suficiente en ^1.
 ^L^L
-You may be able to make a duplicate on a different disk or to make more room
-on ^1.  Refer to the Lisa Office System manual, Appendix A,
-Office System Error Messages, under Insufficient Room on Disk.
+Quizá pueda hacer el duplicado en otro disco o dejar más espacio
+en ^1.  Consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Espacio insuficiente en el disco».
 ; Moved blinking duplicates to a container.  Insufficient space.
 ; 1) user disk name
 
 
 103 stop alert
-The Lisa cannot undo the last operation.
+El Lisa no puede deshacer la última operación.
 ; The user selected "Undo Last Change" and the last operation can not be undone.
 
 
 104 ask medium+alert
-The startup disk was in use when the Lisa failed.  You can check the disk for damage by
-turning off the Lisa, restarting with the Office System 1 diskette, and clicking Repair.
+El disco de arranque estaba en uso cuando falló el Lisa.  Puede comprobar si el disco está dañado
+apagando el Lisa, arrancando con el disquete Office System 1 y haciendo clic en Reparar.
 ^L^L
-Refer to the Lisa Office System manual, Chapter 8, Troubleshooting, under Disk Repair.
-^?Don't Check^?Power Off
+Consulte el manual del Lisa Office System, capítulo 8, Solución de problemas, en «Reparación del disco».
+^?No comprobar^?Apagar
 ; The O/S crashed the last time up.  Should scavenge the startup disk.
 
 
 105 stop alert
-The Lisa cannot move the selected objects because there is not enough room
-left on ^1.
+El Lisa no puede mover los objetos seleccionados porque no queda espacio suficiente
+en ^1.
 ^L^L
-You may be able to make more room on the disk; otherwise, use a different disk.
+Quizá pueda dejar más espacio en el disco; si no, use otro disco.
 ^L^L
-Refer to the Lisa Office System manual, Appendix A, Office System Error Messages,
-under Insufficient Room on Disk.
+Consulte el manual del Lisa Office System, Apéndice A, Mensajes de error del Office System,
+en «Espacio insuficiente en el disco».
 ; Moving one or more documents.  Insufficient space on destination disk.
 ; 1) user disk name
 
 
 106 wait alert
-The Lisa is creating a new document from ^1 on ^2.
+El Lisa está creando un documento nuevo a partir de ^1 en ^2.
 ^L^L
-To terminate the operation, hold down the Apple key while you type a period.
+Para detener la operación, mantenga pulsada la tecla Apple mientras escribe un punto.
 ; Creating a new document from a stationery pad.
 ; 1) name of pad, 2) user disk name
 
 
 107 wait alert
-The Lisa is creating a new folder from ^1 on ^2.
+El Lisa está creando una carpeta nueva a partir de ^1 en ^2.
 ^L^L
-To terminate the operation, hold down the Apple key while you type a period.
+Para detener la operación, mantenga pulsada la tecla Apple mientras escribe un punto.
 ; Creating a new folder from a folder pad.
 ; 1) name of pad, 2) user disk name
 
 
 108 wait alert
-The Lisa is creating a new envelope from ^1 on ^2.
+El Lisa está creando un sobre nuevo a partir de ^1 en ^2.
 ^L^L
-To terminate the operation, hold down the Apple key while you type a period.
+Para detener la operación, mantenga pulsada la tecla Apple mientras escribe un punto.
 ; Creating a new envelope from a stationery pad.  (Network release)
 ; 1) name of pad, 2) user disk name
 
 
 109 stop alert
-The Lisa cannot complete this operation because either there is not enough memory
-or there is not enough room on the startup disk.
+El Lisa no puede terminar esta operación porque no hay memoria suficiente
+o no hay espacio suficiente en el disco de arranque.
 ^L^L
-You may be able to make more room on the startup disk.
-Refer to the Lisa Office System manual, Appendix A,
-Office System Error Messages, under Insufficient Room on Disk.
+Quizá pueda dejar más espacio en el disco de arranque.
+Consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Espacio insuficiente en el disco».
 
 110 stop alert
-The Lisa cannot complete this operation because there is not enough
-room left on ^1.
+El Lisa no puede terminar esta operación porque no queda espacio
+suficiente en ^1.
 ^L^L
-You may be able to make more room on ^1; otherwise, use a different disk.
+Quizá pueda dejar más espacio en ^1; si no, use otro disco.
 ^L^L
-Refer to the Lisa Office System manual, Appendix A,
-Office System Error Messages, under Insufficient Room on Disk.
+Consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Espacio insuficiente en el disco».
 ; Insufficient disk space to create the new document(s) or folder(s) from pads.
 ; 1) user disk name
 
 
 112 stop alert
-You cannot erase the ^1 while it is being used as the startup disk.  If you want to
-erase and reinitialize the startup disk, refer to the Lisa Office System manual,
-Chapter 6, Setting Up Your System, under Installing the Office System Software.
+No puede borrar el ^1 mientras se está usando como disco de arranque.  Si desea
+borrar y volver a inicializar el disco de arranque, consulte el manual del Lisa Office System,
+capítulo 6, Instalación del sistema, en «Instalación del software del Office System».
 ; Selected "erase" when the boot disk was selected.
 ; 1) device name
 
 
 113 stop alert
-You cannot repair the ^1 using the Repair menu item while it is being used as the startup
-disk.  Use the Office System 1 diskette to repair the disk being used to start the Lisa.
+No puede reparar el ^1 con el elemento Reparar del menú mientras se está usando como disco
+de arranque.  Use el disquete Office System 1 para reparar el disco desde el que arranca el Lisa.
 ^L^L
-Refer to the Lisa Office System manual, Chapter 8, Troubleshooting, under Disk Repair.
+Consulte el manual del Lisa Office System, capítulo 8, Solución de problemas, en «Reparación del disco».
 ; Selected "repair" when the boot disk was selected.
 ; 1) device name
 
 
 114 note alert
-The Lisa was unable to restore the most recent locations of your icons for the ^1.
+El Lisa no ha podido restaurar las últimas posiciones de los iconos del ^1.
 ^L^L
-Beware: Some icons may have returned to their former locations.
+Atención: puede que algunos iconos hayan vuelto a sus posiciones anteriores.
 ^L^L
-If this problem recurs, refer to the Lisa Office System manual,
-Appendix A, Office System Error Messages, under Desktop State.
+Si el problema se repite, consulte el manual del Lisa Office System,
+Apéndice A, Mensajes de error del Office System, en «Estado del Escritorio».
 ; Mounting a disk.  Either the system crashed while the disk was mounted or the
 ; desktop state file is damaged.
 ; 1) device name
 
 
 115 note alert
-The Lisa tried to record the locations of your icons for the ^1 but was unable to
-record all of them.  When they reappear, some may be in the wrong place.
+El Lisa ha intentado guardar las posiciones de los iconos del ^1, pero no ha podido
+guardarlas todas.  Cuando vuelvan a aparecer, puede que algunos estén en un lugar equivocado.
 ^L^L
-If this problem recurs, refer to the Lisa Office System manual,
-Appendix A, Office System Error Messages, under Desktop State.
+Si el problema se repite, consulte el manual del Lisa Office System,
+Apéndice A, Mensajes de error del Office System, en «Estado del Escritorio».
 ; Unmounting a disk (or power down).  O/S error saving the desktop state.
 ; 1) device name
 
 
 116 stop soft; alert
-The Apple-key combination you just typed is not associated with an available
-menu item at this time.
+La combinación con la tecla Apple que acaba de escribir no corresponde a ningún
+elemento de menú disponible en este momento.
 ; Typed a command key which is unused or currently disabled.
 
 
 117 stop alert
-You cannot edit what is on the Clipboard.
+No puede modificar el contenido del Portapapeles.
 ; Clicked inside the clipboard window or typed while clipboard was active
 
 
 118 stop soft; soft; alert
-You cannot use more than ^1 characters in an icon's name.
+El nombre de un icono no puede tener más de ^1 caracteres.
 ; Typing into an icon name exceeded the maximum name size.
 
 
 119 stop soft; alert
-The selected name cannot be changed.
+No se puede cambiar el nombre seleccionado.
 ; Attempted to edit a non-editable name (currently only tool names).
 
 
 122 stop soft; medium; alert
-Before typing, select an icon or its title.
+Antes de escribir, seleccione un icono o su título.
 ; Attempted typing without a selected icon or text.
 
 
 123 wait alert
-The Lisa is emptying the wastebasket of all discarded documents on the ^1.
+El Lisa está vaciando la papelera de todos los documentos tirados en el ^1.
 ^L^L
-To terminate the operation, hold down the Apple key while you type a period.
+Para detener la operación, mantenga pulsada la tecla Apple mientras escribe un punto.
 ; The user put something in the wastebasket.  The previous contents on the same
 ; disk are deleted first.
 ; 1) device name
@@ -323,86 +323,86 @@ To terminate the operation, hold down the Apple key while you type a period.
 
 
 126 note medium+alert
-The Preferences have been forgotten.  Open the Preferences icon to reset them.
+Se han perdido las Preferencias.  Abra el icono Preferencias para volver a fijarlas.
 ; Parameter memory and snapshot on disk are bad at startup.
 
 
 127 note medium+alert
-The mouse seems to be unplugged.  If it is attached, check the connection.
+Parece que el ratón está desenchufado.  Si está conectado, compruebe la conexión.
 ^L^L
-If this message recurs, call a qualified service representative.
+Si este mensaje se repite, llame a un técnico de servicio autorizado.
 ; The mouse was unplugged
 
 
 128 ask alert
-Do you want ^1 to be saved and put away in ^2 or do you want it to be quickly
-set aside on the desktop?
-^!Leave Open^?Set Aside^?Put Away
+¿Desea guardar ^1 y retirarlo a ^2, o prefiere apartarlo
+rápidamente en el Escritorio?
+^!Dejar abierto^?Apartar^?Retirar
 ; User doubled clicked icon in title bar of document opened from its container.
 ; 1) name of document or tool
 
 
 130 ask alert
-If you want to finish this duplication, you must move the duplicate before you
-do anything else.
+Si quiere terminar este duplicado, debe mover el duplicado antes de
+hacer ninguna otra cosa.
 ^L^L
-Click Cancel to terminate the duplication.
-^?Cancel^?Continue
+Haga clic en Cancelar para detener el duplicado.
+^?Cancelar^?Continuar
 ; User was in copy mode (blinking duplicates) and did something other than
 ;   move the duplicates.
 
 
 131 wait alert
-The Lisa is putting everything away on the ^1 before ejecting it.
+El Lisa está retirando todo lo que hay en el ^1 antes de expulsarlo.
 ^L^L
-To terminate the operation, hold down the Apple key while you type a period.
+Para detener la operación, mantenga pulsada la tecla Apple mientras escribe un punto.
 ; user pressed the disk eject button
 ; 1) device name
 
 
 133 wait alert
-Saving ^1.
+Guardando ^1.
 ; The user did some action requiring the document to be written to disk.
 
 
 134 stop alert
-^1 cannot be made into a stationery pad because it contains a copy of
-^2.  Stationery pads cannot contain tools.
+No se puede convertir ^1 en un bloc de hojas porque contiene una copia de
+^2.  Los blocs de hojas no pueden contener herramientas.
 ; Tried to make a pad from a folder which contains 1 or more tools.
 ; 1) name of folder, 2) name of 1st tool found.
 
 
 135 ask medium+alert
-This is the master copy of ^1.  Do you really want to discard it?
-^!Keep^?Discard
+Este es el original de ^1.  ¿Seguro que desea tirarlo?
+^!Conservar^?Tirar
 ; Tried to move a master copy of a tool into the wastebasket.
 ; 1) name of the tool
 
 
 136 ask medium+alert
-^1 contains the master copy of ^2.  Do you really want to discard it?
-^!Keep^?Discard
+^1 contiene el original de ^2.  ¿Seguro que desea tirarlo?
+^!Conservar^?Tirar
 ; Tried to move a folder into the wastebasket which contained a master tool.
 ; 1) name of the folder
 
 
 137 ask alert
-^1 contains a copy of ^2.  Do you really want to discard it?
-^!Keep^?Discard
+^1 contiene una copia de ^2.  ¿Seguro que desea tirarlo?
+^!Conservar^?Tirar
 ; Tried to move a folder into the wastebasket which contained a non-master tool.
 ; 1) folder name, 2) tool name
 
 
 138 stop alert
-The Lisa Office System software is having difficulty monitoring the printer.
+El software del Lisa Office System tiene dificultades para controlar la impresora.
 ^L^L
-Refer to the Lisa Office System manual, Appendix A, Office System Error Messages, under Tool Failure.
+Consulte el manual del Lisa Office System, Apéndice A, Mensajes de error del Office System, en «Fallo de una herramienta».
 
 
 139 wait alert
-The Lisa is putting everything away before turning off.
+El Lisa está retirando todo antes de apagarse.
 ^L^L
-To terminate the operation, hold down the Apple key while you type a period.
+Para detener la operación, mantenga pulsada la tecla Apple mientras escribe un punto.
 ^L^L
 ^1
 ; User pressed the power button
@@ -410,14 +410,14 @@ To terminate the operation, hold down the Apple key while you type a period.
 
 
 140 wait alert
-The Lisa is putting everything away before returning to the Environments window.
+El Lisa está retirando todo antes de volver a la ventana Entornos.
 ^L^L
-To terminate the operation, hold down the Apple key while you type a period.
+Para detener la operación, mantenga pulsada la tecla Apple mientras escribe un punto.
 ; User pressed the power button while holding down the apple key
 
 
 141 wait alert
-The Lisa is turning off.
+El Lisa se está apagando.
 ^L^L
 ^1
 ; User pushed the power off button. Filer is shutting down the system.
@@ -425,46 +425,46 @@ The Lisa is turning off.
 
 
 142 wait alert
-The Lisa is returning to the Environments window.
+El Lisa está volviendo a la ventana Entornos.
 ; User pressed the power button while holding down the apple key
 
 
 143 stop alert
-This is the master copy of ^1.  It cannot be moved to a different disk.
+Este es el original de ^1.  No se puede mover a otro disco.
 ; Tried to move a master copy of a tool to a different disk.
 ; 1) name of the tool
 
 
 144 stop alert
-^1 contains the master copy of ^2.  It cannot be moved to a different disk.
+^1 contiene el original de ^2.  No se puede mover a otro disco.
 ; Tried to move a folder which contained a master tool to a different disk.
 ; 1) name of the folder
 
 
 145 note medium+alert
-The Lisa clock/calendar is not set properly.  Open the Clock to set the
-correct date and time.
+El reloj y el calendario del Lisa no están bien puestos.  Abra el Reloj para poner
+la fecha y la hora correctas.
 ; The clock had an invalid date/time at startup.
 
 
 146 ask alert
-Do you want the Lisa to continue repairing the disk?
-^?Cancel^?Continue
+¿Desea que el Lisa siga reparando el disco?
+^?Cancelar^?Continuar
 ; An error was encountered while repairing a disk.  The error message has
 ; already been given.  The user now must decide if we should continue.
 
 147
-WARNING: If you intend to turn the disk off, wait until the light in the Lisa's on-off button goes off.
+ATENCION: si va a apagar el disco, espere a que se apague la luz del botón de encendido del Lisa.
 ; Fill-in the balnk text for msgs 139 and 141.
 
 148 stop alert
-The Lisa is having technical difficulties with the printing software.
-You will not be able to print until the problem is corrected.
+El Lisa tiene dificultades técnicas con el software de impresión.
+No podrá imprimir hasta que se resuelva el problema.
 ^L^L
-Refer to the Lisa Office System manual, Appendix A, Office System Error Messages,
-under Difficulty Printing.
+Consulte el manual del Lisa Office System, Apéndice A, Mensajes de error del Office System,
+en «Dificultades al imprimir».
 ^L^L
-If you report this difficulty, please mention the number ^1.
+Si informa de este problema, indique el número ^1.
 ;Error with starting up the background printing process.
 ;Reference 1) Apdm/Desk.initialize 2)Apdm/globals.makeprintprocess
 ;          3) Apdm/doc.sonTerminated
@@ -474,85 +474,85 @@ If you report this difficulty, please mention the number ^1.
 ;
 
 150 stop alert
-^1 is a partial document and cannot be made into a stationery pad.
+^1 es un documento parcial y no se puede convertir en un bloc de hojas.
 ^L^L
-You can reconstruct the document by moving or duplicating the first part of the
-document to a disk large enough to hold the entire document and then inserting the
-diskettes with the other parts when requested.
+Puede reconstruir el documento moviendo o duplicando la primera parte del
+documento a un disco con espacio para el documento entero e introduciendo después
+los disquetes con las demás partes cuando se le pidan.
 ^L^L
-Refer to the Lisa Office System manual, Appendix A, Office System Error Messages, under Partial Documents.
+Consulte el manual del Lisa Office System, Apéndice A, Mensajes de error del Office System, en «Documentos parciales».
 ; User has tried to make a stationery pad from a large doc split across diskettes.
 
 151 stop alert
-^1 is a partial document and cannot be opened for viewing until it is reconstructed.
+^1 es un documento parcial y no se puede abrir para verlo hasta que se reconstruya.
 ^L^L
-You can reconstruct the document by moving or duplicating the first part of the
-document to a disk large enough to hold the entire document and then inserting the
-diskettes with the other parts when requested.
+Puede reconstruir el documento moviendo o duplicando la primera parte del
+documento a un disco con espacio para el documento entero e introduciendo después
+los disquetes con las demás partes cuando se le pidan.
 ^L^L
-Refer to the Lisa Office System manual, Appendix A, Office System Error Messages, under Partial Documents.
+Consulte el manual del Lisa Office System, Apéndice A, Mensajes de error del Office System, en «Documentos parciales».
 ; User has tried to open a large doc which is split across diskettes.
 
 152 stop alert
-^1 is a partial document and cannot be moved or duplicated to another disk.
+^1 es un documento parcial y no se puede mover ni duplicar a otro disco.
 ^L^L
-You can reconstruct the document by moving or duplicating the first part of the
-document to a disk large enough to hold the entire document and then inserting the
-diskettes with the other parts when requested.
+Puede reconstruir el documento moviendo o duplicando la primera parte del
+documento a un disco con espacio para el documento entero e introduciendo después
+los disquetes con las demás partes cuando se le pidan.
 ^L^L
-Refer to the Lisa Office System manual, Appendix A, Office System Error Messages, under Partial Documents.
+Consulte el manual del Lisa Office System, Apéndice A, Mensajes de error del Office System, en «Documentos parciales».
 ; User has tried to move/dup a portion of a large doc split across diskettes.
 
 153 ask alert
-^1 is too large to fit on a single diskette. It can, however, be split into pieces
-and put on multiple diskettes.
+^1 es demasiado grande para caber en un solo disquete, pero se puede dividir en partes
+y repartir en varios disquetes.
 ^L^L
-If you want to copy the first piece to this diskette, click Copy.  You will
-have to insert additional diskettes as needed.  WARNING: the Lisa will
-immediately erase each of the additional diskettes as they are inserted!
+Si quiere copiar la primera parte en este disquete, haga clic en Copiar.  Tendrá
+que introducir más disquetes según haga falta.  ATENCION: ¡el Lisa borrará
+inmediatamente cada disquete adicional en cuanto lo introduzca!
 ^L^L
-If you don't want to split ^1 now, click Cancel.
-^!Cancel^?Copy
+Si no quiere dividir ^1 ahora, haga clic en Cancelar.
+^!Cancelar^?Copiar
 
 154 stop alert
-^1 free blocks are needed to reconstruct ^2.  ^3 does not have enough room.
+Se necesitan ^1 bloques libres para reconstruir ^2.  ^3 no tiene espacio suficiente.
 ^L^L
-Refer to the Lisa Office System manual, Appendix A, Office System Error Messages,
-under Insufficient Room on Disk.
+Consulte el manual del Lisa Office System, Apéndice A, Mensajes de error del Office System,
+en «Espacio insuficiente en el disco».
 ; User tried to move the first part of a split object to another disk
 ; 1) required number of free blocks, 2) object name, 3) disk name
 
 155 ask alert
-Would you like to continue pasting any remaining icons?
-^?Cancel^!Continue
+¿Desea seguir pegando los iconos que quedan?
+^?Cancelar^!Continuar
 
 156 ask alert
-^1 cannot be password protected on ^2, the ^3, because the disk was initialized by
-an earlier version of the Lisa Office System that did not support passwords.
+No se puede proteger ^1 con contraseña en ^2 (^3) porque el disco se inicializó con
+una versión anterior del Lisa Office System que no admitía contraseñas.
 ^L^L
-Do you wish to continue?
+¿Desea continuar?
 ^L^L
-Refer to the Lisa Office System manual, Appendix A, Office System Error Messages, under Incompatible Versions.
-^!Cancel^?Continue
+Consulte el manual del Lisa Office System, Apéndice A, Mensajes de error del Office System, en «Versiones incompatibles».
+^!Cancelar^?Continuar
 ; User is moving a protected object to an old file system that doesn't support passwords
 ; 1) icon name, 2) disk icon name, 3) disk device name
 
 157 stop alert
-^1 cannot be used to make a stationery pad because it is password protected.
+No se puede usar ^1 para hacer un bloc de hojas porque está protegido con contraseña.
 ; User chose 'Make Stationery Pad' from the File/Print menu.  One of the selected
 ; objects is password protected.
 ; 1) icon name
 
 158 stop alert
-The paste cannot be done because the tool that was used to place the icon reference
-on the clipboard is no longer available.
+No se puede pegar porque la herramienta con la que se puso la referencia al icono
+en el Portapapeles ya no está disponible.
 ; User chose 'Paste' and non-filer references are on the clipboard.
 
 159 stop alert
-The group of icons you have selected cannot be moved together because a portion of one of the icons,
-^1, is on another disk.  Move it by itself after you move the others.
+El grupo de iconos seleccionado no se puede mover junto porque una parte de uno de los iconos,
+^1, está en otro disco.  Muévalo por separado después de mover los demás.
 ^L^L
-Refer to the Lisa Office System manual, Appendix A, Office System Error Messages, under Partial Documents.
+Consulte el manual del Lisa Office System, Apéndice A, Mensajes de error del Office System, en «Documentos parciales».
 ; User tried to move several icons, one of which is split across multiple diskettes.
 ; 1) name of split icon.
 
@@ -565,23 +565,23 @@ $ApDm/Alert2
 ;
 
 700
-Title
+Título
 ; List view column header
 
 701
-Size
+Tamaño
 ; List view column header
 
 702
-Modified
+Modificado
 ; List view column header
 
 703
-Created
+Creado
 ; List view column header
 
 706
-never backed up
+sin copia de seguridad
 ; attributes value if disk never backed up
 
 707
@@ -593,27 +593,27 @@ xAx x9x x$x x%x x.9 x.% 9,9 A'A
 ;
 
 710
-Diskette
+Disquete
 ; Diskette icon name after initialization
 
 711
-Disk
+Disco
 ; Hard disk icon name after initialization
 
 712
-Preferences
+Preferencias
 ; Configuration tool (computer icon) initial name
 
 713
-Wastebasket
+Papelera
 ; Trash icon initial name
 
 714
-Clipboard
+Portapapeles
 ; The scrap icon initial name
 
 715
-Internal Hard Disk
+Disco duro interno
 ; Internal hard disk name after initialization
 
 ;
@@ -621,78 +621,78 @@ Internal Hard Disk
 ;
 
 720
-Folder
+Carpeta
 
 721
-Document
+Documento
 
 722
-Wastebasket
+Papelera
 
 723
-Calculator
+Calculadora
 
 724
-Preferences
+Preferencias
 
 725
-Clipboard
+Portapapeles
 
 726
-Clock
+Reloj
 
 727
-Document Pad
+Bloc de documentos
 
 728
-Folder Pad
+Bloc de carpetas
 
 729
-Tool
+Herramienta
 
 730
-Diskette
+Disquete
 
 731
-Disk
+Disco
 
 732
-In Basket
+Bandeja de entrada
 
 733
-Out Basket
+Bandeja de salida
 
 734
-Envelope
+Sobre
 
 735
-Internal Hard Disk
+Disco duro interno
 
 749
-Untitled
+Sin título
 
 750
-Document
+Documento
 ; Name used for a document found during recovery
 
 751
-Paper
+Papel
 ; used to form stationery name.  Concatenated with tool name.
 
 752
-Tools
+Herramientas
 ; name of folder which contains the tools
 
 753
-Empty Folders
+Carpetas vacías
 ; name of folder pad
 
 754
-Empty Envelopes
+Sobres vacíos
 ; name of envelope pad (Network release only)
 
 755
-Unknown
+Desconocido
 ; name used when the actual name cannot be read from the disk
 
 ; 756
@@ -700,203 +700,203 @@ Unknown
 ;name given to a foreign diskette
 
 757
-Folder
+Carpeta
 ; name for folder found during recovery
 
 
 ; --- More string constants ---
 
 800
-Disk
+Disco
 
 801
-Startup disk
+Disco de arranque
 
 ; --- string constants for attributes ---
 
 900
-in
+en
 
 901
-(split)
+(dividido)
 
 902
-is the
+es el
 ; 'is the' disk attached... (not the startup disk)
 
 903
-is a folder.
+es una carpeta.
 
 904
-is a folder pad.
+es un bloc de carpetas.
 
 905
-is the WasteBasket.
+es la Papelera.
 
 906
-is the ClipBoard.
+es el Portapapeles.
 
 907
-is the Calculator.
+es la Calculadora.
 
 908
-is the Clock.
+es el Reloj.
 
 909
-is the Preferences tool.
+es la herramienta Preferencias.
 
 910
- tool.
+ (herramienta).
 
 911
- document.
+.
 
 912
- stationery pad.
+.
 
 913
-Free blocks :
+Bloques libres:
 
 914
-Total blocks :
+Bloques totales:
 
 915
-File system version :
+Versión del sistema de archivos:
 
 916
-Backed up :
+Copia de seguridad:
 
 918
-No information
+Sin información
 
 919
-Created :
+Creado:
 
 920
-Version :
+Versión:
 
 921
-Modified :
+Modificado:
 
 922
-Piece size :
+Tamaño de la parte:
 
 923
-Size :
+Tamaño:
 
 924
-blocks
+bloques
 
 925
-Total size :
+Tamaño total:
 
 926
-Piece number :
+Número de parte:
 
 927
-(last piece)
+(última parte)
 
 928
-Office System software version :
+Versión del software del Office System:
 
 929
-Pre-Release
+Preliminar
 
 930
-Information
+Información
 
 931
-cannot be protected.
+no se puede proteger.
 
 932
-cannot currently be
+no se puede proteger
 
 933
-protected.  You must first use the
+por ahora.  Antes debe usar
 
 934
-document before setting a password
+el documento y luego ponerle
 
 935
-on it.
+una contraseña.
 
 936
-is protected.
+tiene contraseña.
 
 937
-is unprotected.
+no tiene contraseña.
 
 938
-To change, enter the current password.
+Para cambiarla, escriba la contraseña actual.
 
 939
-Enter the new password.
+Escriba la contraseña nueva.
 
 940
-is a
+es un documento de
 ; 'is a' xxxxx document
 
 941
-To protect, enter the new password.
+Escriba la contraseña nueva.
 
 942
-Enter
+Aceptar
 
 943
-Cancel
+Cancelar
 
 944
-No Password
+Sin contraseña
 
 945
-Protection
+Protección
 
 946
-Stored on
+Guardado en
 
 947
-Done
+Hecho
 
 948
-Enter Password
+Escribir contraseña
 
 949
-is the startup
+es el disco de arranque:
 ; 'is the startup' disk attatched to ...
 
 950
-(old)
+(antiguo)
 
 951
-Lisa serial number :
+Número de serie del Lisa:
 
 952
-protected, as it is stored on an old
+por estar en un disco de formato
 
 953
-format disk.  Only objects stored on
+antiguo.  Solo se pueden proteger
 
 954
-version 17 disks may be protected.
+objetos de discos de la versión 17.
 
 955
-The document must be saved and put
+Debe guardar y retirar el
 
 956
-away before the protection state
+documento antes de cambiar
 
 957
-can be changed.
+su protección.
 
 958
-folder before setting a password
+la carpeta y luego ponerle
 
 959
-is a
+es un bloc de hojas de
 ; 'is a' xxxxxx stationary pad.
 
 960
-is the
+es el
 ; 'is the' xxx tool.
 
 ;
@@ -904,7 +904,7 @@ is the
 ;
 
 1000
-Tool
+Herramienta
 
 1001
 LisaWrite
@@ -934,115 +934,115 @@ LisaProject
 LisaTerminal
 
 1011
-Preferences
+Preferencias
 
 1012
-Calculator
+Calculadora
 
 1013
-Clock
+Reloj
 
 0
 
 1
-File/Print
-Set Aside Everything
-Set Aside
+Archivo/Imprimir
+Apartar todo
+Apartar
 -
-Save & Put Away
-Open
-Duplicate/D
-Attributes of ...
-Tear Off Stationery
-Make Stationery Pad
+Guardar y retirar
+Abrir
+Duplicar/D
+Atributos de ...
+Arrancar hoja
+Hacer bloc de hojas
 -
-Monitor the Printer ...
+Controlar la impresora ...
 
 2
-Edit
-Undo Last Change
+Edición
+Deshacer el último cambio
 -
-Cut/X
-Copy/C
-Copy Reference
-Paste/V
+Cortar/X
+Copiar/C
+Copiar referencia
+Pegar/V
 -
-Select All Icons/A
+Seleccionar todos los iconos/A
 
 3
-Housekeeping
-Eject Micro Diskette/E
+Mantenimiento
+Expulsar microdisquete/E
 -
-Pictorial View
-Alphabetical View
-Chronological View
-Straighten up Icons
+Vista con iconos
+Vista alfabética
+Vista cronológica
+Ordenar los iconos
 -
-Repair
-Erase
+Reparar
+Borrar
 -
-Empty
+Vaciar
 
 4
-File/Print
-Set Aside Everything
-Set Aside
+Archivo/Imprimir
+Apartar todo
+Apartar
 -
-Monitor the Printer ...
+Controlar la impresora ...
 
 5
-Debug
-Trace All
-Trace Off
-Trace WM Events
-Trace Entry
-Trace Catalog
-Trace Doc
-Trace Vol
-Trace Desk
-Trace Dialog
-Trace Attributes
-Print Docs
-Print Vols
-Print Tools
-Print Devs
-Split Object
-Quit
+Depurar
+Seguir todo
+Dejar de seguir
+Seguir sucesos WM
+Seguir entradas
+Seguir catálogo
+Seguir documentos
+Seguir volúmenes
+Seguir escritorio
+Seguir diálogos
+Seguir atributos
+Imprimir documentos
+Imprimir volúmenes
+Imprimir herramientas
+Imprimir dispositivos
+Dividir objeto
+Salir
 
 6
-Stress
-Fake IO errors
-Fake heap full
-Check Heap
-Check WM Heap
-Check FM Heap
-Scramble Heap
-Scramble WM Heap
-Scramble FM Heap
-Flushing
-Trace Calls
+Pruebas
+Simular errores de disco
+Simular montón lleno
+Comprobar el montón
+Comprobar el montón WM
+Comprobar el montón FM
+Desordenar el montón
+Desordenar el montón WM
+Desordenar el montón FM
+Vaciado
+Seguir llamadas
 
 7
 xtra
-Set Aside
-Open
-Save & Put Away
-Icons
-Eject
-Repair
-Erase
-Empty
-Disk
-Diskette
-Attributes of
-Duplicate/D
-Tear Off Stationery
-Make Stationery Pad
-Monitor the Printer ...
+Apartar
+Abrir
+Guardar y retirar
+Iconos
+Expulsar
+Reparar
+Borrar
+Vaciar
+Disco
+Disquete
+Atributos de
+Duplicar/D
+Arrancar hoja
+Hacer bloc de hojas
+Controlar la impresora ...
 
 8
-Desk
-item 1
+Escritorio
+elemento 1
 
 0
 

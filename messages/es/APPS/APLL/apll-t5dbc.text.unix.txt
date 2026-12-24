@@ -550,7 +550,7 @@ am/pm
 (999) 999-9999
 
 1035
--99.999,00 Pts
+-99.999,00 EUR
 ;{A6.5} default edit check for money  (should agree with the decimal/separator customization in alert 1022)
 
 1036

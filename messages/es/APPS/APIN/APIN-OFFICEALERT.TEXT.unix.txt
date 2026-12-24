@@ -1,11 +1,11 @@
 1
 ?
-Wait
-Stop
-Note
-Caution
-Cancel
-OK
+Espere
+Alto
+Nota
+Atención
+Cancelar
+Aceptar
 
 ;
 ;            Copyright 1983,1984 Apple Computer, Inc.
@@ -20,15 +20,15 @@ OK
 ;
 
 1 note alert
-The Lisa could not find the message that should appear here.  If you are
-unable to proceed, contact a qualified service representative, and mention
-the number ^N.
+El Lisa no ha encontrado el mensaje que debería aparecer aquí.  Si no
+puede continuar, póngase en contacto con un técnico de servicio autorizado e indique
+el número ^N.
 ; no matching alert number in the phrase file
 
 2 stop alert
-The Lisa is having technical difficulties accessing the startup disk.
+El Lisa tiene dificultades técnicas para acceder al disco de arranque.
 ^L^L
-Call a qualified service representative.
+Llame a un técnico de servicio autorizado.
 ;Swan song alert for the alert manager, should never be called...
 
 3 stop alert=1
@@ -36,45 +36,45 @@ Call a qualified service representative.
 4 wait alert=1
 
 50 note alert
-The Lisa is having technical difficulties.
+El Lisa tiene dificultades técnicas.
 ^L^L
-If the problem recurs, refer to the Lisa Office System manual,
-Appendix A, Office System Error Messages, under System Restart.
+Si el problema se repite, consulte el manual del Lisa Office System,
+Apéndice A, Mensajes de error del Office System, en «Reinicio del sistema».
 ^L^L
-If you report this difficulty, please mention the number ^1^2.
+Si informa de este problema, indique el número ^1^2.
 ;  An unknown error has been detected
 
 
 51 stop alert
-The Lisa cannot recover from this problem; the system will restart.
+El Lisa no puede recuperarse de este problema; el sistema se reiniciará.
 ; Message above has just been given and we cannot continue.
 
 
 52 ask alert
-You may continue at your own risk by clicking Continue.  To restart the Lisa,
-click Restart.
-^!Restart^?Continue
+Puede continuar por su cuenta y riesgo haciendo clic en Continuar.  Para reiniciar el Lisa,
+haga clic en Reiniciar.
+^!Reiniciar^?Continuar
 ; An error message has just been given, user now has choice of continuing or not.
 
 
 60 note alert
-The Lisa is having technical difficulty accessing ^3.  The disk itself
-might be damaged, or the drive might not be working.
+El Lisa tiene dificultades técnicas para acceder a ^3.  Puede que el propio disco
+esté dañado o que la unidad no funcione.
 ^L^L
-If the problem recurs, refer to the Lisa Office System manual, Appendix A,
-Office System Error Messages, under Damaged Disk.
+Si el problema se repite, consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Disco dañado».
 ^L^L
-If you report this difficulty, please mention the number ^1^2.
+Si informa de este problema, indique el número ^1^2.
 ; General error message for I/O errors.
 ; 3) name of volume
 
 61 note alert
-There seems to be no room left on ^3.
+Parece que no queda espacio en ^3.
 ^L^L
-Refer to the Lisa Office System manual, Appendix A, Office System Error Messages,
-under Insufficient Room on Disk.
+Consulte el manual del Lisa Office System, Apéndice A, Mensajes de error del Office System,
+en «Espacio insuficiente en el disco».
 ^L^L
-If you report this difficulty, please mention the number ^1^2.
+Si informa de este problema, indique el número ^1^2.
 ; General error message for insufficient disk space.
 ; 3) name of volume
 
@@ -83,611 +83,611 @@ If you report this difficulty, please mention the number ^1^2.
 ^LOffice System ^2
 ^L^31983, 1984 ^4apple computer, inc.
 ^L^L
-This micro diskette is used to repair the Lisa Office System startup disk
-and to install the startup software.  The startup disk is ^5.
+Este microdisquete sirve para reparar el disco de arranque del Lisa Office System
+y para instalar el software de arranque.  Disco de arranque: ^5.
 ^L^L
-Click Finished if you are finished.
+Haga clic en Terminado si ha terminado.
 ^L^L
-Click Repair to fix a damaged disk.
+Para arreglar un disco dañado, use Reparar.
 ^L^L
-Click Install to put new startup software on the disk.
+Haga clic en Instalar para poner software de arranque nuevo en el disco.
 ^L^L
-Click Restore to restore the disk from backup diskettes or archive tapes.
-^?Finished^?Repair^?Install^?Restore
+Haga clic en Restaurar para restaurar el disco desde copias de seguridad.
+^?Terminado^?Reparar^?Instalar^?Restaurar
 ;An initialized disk was mounted.  What does the user want to do?
 
 102 ask alert
-The disk is either damaged or has not yet been initialized.  Before installing
-the Lisa Office System software, the Lisa will erase and initialize the disk.
+El disco está dañado o todavía no se ha inicializado.  Antes de instalar
+el software del Lisa Office System, el Lisa borrará e inicializará el disco.
 ^L^L
-If you choose to Continue, all files on the disk will be erased before the Lisa
-Office System software is installed.  Click Cancel if you do not want the disk
-to be erased.
-^!Cancel^?Continue
+Si decide continuar, se borrarán todos los archivos del disco antes de instalar
+el software del Lisa Office System.  Haga clic en Cancelar si no quiere que se
+borre el disco.
+^!Cancelar^?Continuar
 ;An uninitialized disk was mounted and the user wants to do an Install
 
 103 stop alert
-The Lisa could not repair the disk.
+El Lisa no ha podido reparar el disco.
 ^L^L
-If the problem recurs, see the Lisa Office System manual, Appendix A,
-Office System Error Messages, under Damaged Disk.
+Si el problema se repite, consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Disco dañado».
 ^L^L
-If you report this difficulty, please mention the number ^1^2.
+Si informa de este problema, indique el número ^1^2.
 ; Repair failed.
 
 104 stop alert
-The Lisa Office System startup software could not be installed because
-the Lisa could not write to the disk.  Call a qualified service representative
-for help.
+No se ha podido instalar el software de arranque del Lisa Office System porque
+el Lisa no puede escribir en el disco.  Llame a un técnico de servicio autorizado
+para que le ayude.
 ; Initialization failed.
 
 106 ask alert
-Do you want the disk erased?
+¿Desea borrar el disco?
 ^L^L
-Click Erase only if you are starting new work and want to destroy
-all information now on the disk.
-^!Don't Erase^?Erase
+Haga clic en Borrar solo si va a empezar un trabajo nuevo y quiere destruir
+toda la información que hay ahora en el disco.
+^!No borrar^?Borrar
 ; Initializing a disk that has information on it.
 
 108 wait alert
-The Lisa is installing startup software version ^1.
+El Lisa está instalando la versión ^1 del software de arranque.
 ; User clicked Install or finishing initialization.
 ; ^1) version number
 
 109 stop alert
-The Lisa Office System startup software could not be installed because there is
-not enough room on the disk.
+No se ha podido instalar el software de arranque del Lisa Office System porque no hay
+espacio suficiente en el disco.
 ^L^L
-Refer to the Lisa Office System manual, Appendix A, Office System Error Messages,
-under Insufficient Room on Disk.
+Consulte el manual del Lisa Office System, Apéndice A, Mensajes de error del Office System,
+en «Espacio insuficiente en el disco».
 ; Installed failed, no disk space left.
 
 110 stop alert = 104
 ; Install failed, disk i/o problems.
 
 111 stop alert
-The Lisa Office System startup software could not be installed because of
-difficulties reading the Office System 1 micro diskette.
+No se ha podido instalar el software de arranque del Lisa Office System por
+dificultades al leer el microdisquete Office System 1.
 ^L^L
-If another Office System is in place, try repairing the Office System 1 micro
-diskette.  See the Lisa Office System manual, Chapter 8, Troubleshooting,
-under Disk Repair.  If you can't repair the micro diskette, try using another
-set of Office System micro diskettes.  If another set is not available, call
-a qualified service representative.
+Si tiene otro Office System instalado, pruebe a reparar el microdisquete
+Office System 1.  Consulte el manual del Lisa Office System, capítulo 8, Solución de problemas,
+en «Reparación del disco».  Si no puede reparar el microdisquete, pruebe con otro
+juego de microdisquetes del Office System.  Si no dispone de otro juego, llame
+a un técnico de servicio autorizado.
 ; Install failed, master diskette i/o problems.
 
 113 wait alert
-Starting up from the disk.
+Arrancando desde el disco.
 ; Rebooting from the 'new' disk
 
 114 wait alert
-The Lisa is checking the disk for damage.
+El Lisa está comprobando si el disco está dañado.
 ; User clicked repair.
 
 115 stop alert
-The Lisa terminated the operation because you typed Apple-period.
+El Lisa ha interrumpido la operación porque ha pulsado Apple-punto.
 ; User aborted operation.
 
 116 wait alert
-The Lisa is restarting.
+El Lisa se está reiniciando.
 ^L^L
-Please reinsert the micro diskette when it is released.
-After inserting the micro diskette, wait until you hear a click.  Then
-hold down the Apple key and press the 2 on the
-main keyboard (not the 2 on the numeric keypad).
+Vuelva a introducir el microdisquete cuando se expulse.
+Después de introducirlo, espere hasta oír un clic.  Luego
+mantenga pulsada la tecla Apple y pulse el 2 del
+teclado principal (no el 2 del teclado numérico).
 ; User has attached a disk or is trying to run when the Widget is ready.
 ; The system has to be rebooted to make it visible to the OS.
 
 117 ask alert
-Please insert the Lisa Office System ^1 micro diskette into the micro
-disk drive.
+Introduzca el microdisquete ^1 del Lisa Office System en la unidad de
+microdisquetes.
 ^L^L
-Click Cancel to cancel installation.
-^?Cancel^!Continue
+Haga clic en Cancelar para cancelar la instalación.
+^?Cancelar^!Continuar
 ; Need diskette n of the system software.
 
 118 note alert
-The micro diskette just inserted does not appear to be a Lisa
-Office System diskette.   Please insert the next Office System diskette.
+El microdisquete que acaba de introducir no parece ser un disquete
+del Lisa Office System.   Introduzca el siguiente disquete del Office System.
 ; User inserted diskette in response to alert 117.  Diskette is not an
 ; Office System diskette.
 
 119 wait alert
-The Lisa is erasing and initializing the disk as a shared Lisa/MacWorks disk.
+El Lisa está borrando e inicializando el disco como disco compartido Lisa/MacWorks.
 ; InitNewDisk, user opted for using part of the disk w/MacWorks.
 
 120 note alert
-The Lisa Office System micro diskette just inserted has a different version
-number from the Office System 1 micro diskette.
+El microdisquete del Lisa Office System que acaba de introducir tiene un número de versión
+distinto del microdisquete Office System 1.
 ^L^L
-Refer to the Lisa Office System manual, Appendix A, under Incompatible Version.
+Consulte el manual del Lisa Office System, Apéndice A, en «Versión incompatible».
 ; User inserted diskette in response to alert 117.  Different version number.
 
 121 ask alert
-If you are repairing the disk because it wouldn't start up the Lisa,
-there may also be damaged Office System software on the disk.  Click Install
-if you want to replace the system software.
+Si está reparando el disco porque el Lisa no arrancaba desde él,
+puede que también haya software del Office System dañado en el disco.  Haga clic en Instalar
+si desea sustituir el software del sistema.
 ^L^L
-Note that Install does not replace damaged tools, such as LisaWrite,
+Tenga en cuenta que Instalar no sustituye las herramientas dañadas, como LisaWrite,
 LisaDraw, etc.
-^!Don't Install^?Install
+^!No instalar^?Instalar
 ; Alerts called from Filer modules
 
 122 wait alert
-The Lisa is erasing and initializing the disk.
+El Lisa está borrando e inicializando el disco.
 ; InitnewProfile..user is about to initialize the disk...may be up for too short a time.
 
 123 note alert
-You inserted an Office System diskette out of sequence.
+Ha introducido un disquete del Office System fuera de orden.
 ^L^L
-The correct diskette to insert at this time is the Lisa Office System ^1.
+El disquete que debe introducir ahora es el ^1 del Lisa Office System.
 ^L^L
-The Install will continue.
+La instalación continuará.
 ;User inserted an office system diskette out of sequence.
 
 124 ask alert
-Should the Lisa turn off or start up from the disk?
-^?Off^?Start Up
+¿Debe el Lisa apagarse o arrancar desde el disco?
+^?Apagar^?Arrancar
 ;Quit...what to do now
 
 125 caution cancel alert
-The disk will be erased.  Is it OK to continue?
+Se borrará el disco.  ¿Desea continuar?
 ; Restoring a disk that has information on it.
 
 126 note alert
-The Lisa could not repair the disk.
+El Lisa no ha podido reparar el disco.
 ; Couldn't repair after failure to make #Catalog on disk.
 
 128 note alert
-The Lisa Office System software has been installed.
+Se ha instalado el software del Lisa Office System.
 ;All the Office System n diskettes have been loaded
 
 130 wait alert
-The Lisa is turning off.  Wait until the light in the Lisa on-off button
-goes off before disconnecting or turning off any attached disks.
+El Lisa se está apagando.  Espere a que se apague la luz del botón de encendido
+del Lisa antes de desconectar o apagar los discos conectados.
 ; User clicked Turn-off in finished alert...
 
 133 stop alert
-The complete contents of the micro diskette could not be copied.
+No se ha podido copiar todo el contenido del microdisquete.
 ; Install/Restore.  Error during copy of a diskette
 
 137 note alert
-The disk has been repaired.
+Se ha reparado el disco.
 ; Operation completed.
 
 138 stop alert
-The contents of the LisaGuide diskette can't be installed on the disk.
+No se puede instalar en el disco el contenido del disquete de LisaGuide.
 ^L^L
-Refer to the Lisa Office System manual, Chapter 1, LisaGuide.
+Consulte el manual del Lisa Office System, capítulo 1, LisaGuide.
 
 139 stop alert
-The Lisa cannot use the diskette.  If it is an Office System diskette,
-either the disk drive might be at fault or the diskette might be damaged.
+El Lisa no puede usar el disquete.  Si es un disquete del Office System,
+puede que falle la unidad de disco o que el disquete esté dañado.
 ; User inserted diskette in response to alert 122/123.  Mount failed.
 
 141 ask alert
-The current startup disk is ^1.
+El disco de arranque actual es ^1.
 ^L^L
-Click OK to continue to use this disk.
+Haga clic en Aceptar para seguir usando este disco.
 ^L^L
-Click New Disk to select a different disk.
-^!OK^?New Disk
+Haga clic en Otro disco para elegir un disco distinto.
+^!Aceptar^?Otro disco
 ; REF: Call to MountInit, diskSet = TRUE
 ; ARG1 = 'the disk attached to the upper connector, expansion slot 3'
 
 142 stop alert
-The Lisa cannot write to the disk.  Call a qualified service representative
-for help.
+El Lisa no puede escribir en el disco.  Llame a un técnico de servicio autorizado
+para que le ayude.
 ; fceCantWrite error returned during InitNewDisk/Install/Restore.
 
 143 stop alert
-The entire contents of the micro diskette could not be copied
-because there is not enough room on the disk.  If possible, you should
-start up the Lisa Office System and discard any unneeded items stored on
-the startup disk.  Then the rest of this micro diskette's contents can
-be copied to the disk manually. See the Lisa Office System manual,
-Appendix A, Office System Error Messages, under Insufficient Room on Disk.
+No se ha podido copiar todo el contenido del microdisquete
+porque no hay espacio suficiente en el disco.  Si es posible,
+arranque el Lisa Office System y tire los elementos que no necesite del
+disco de arranque.  Después podrá copiar a mano en el disco el resto del
+contenido de este microdisquete. Consulte el manual del Lisa Office System,
+Apéndice A, Mensajes de error del Office System, en «Espacio insuficiente en el disco».
 ^L^L
-Install will be stopped.
+Se detendrá la instalación.
 ; Out of disk space
 ; References
 ;   Install
 
 144 stop alert
-The Lisa cannot read some of the information on the micro diskette.  Either the
-micro diskette or the micro disk drive may be damaged.  Refer to the Lisa
-Office System manual, Appendix A, Office System Error Messages, under
-Damaged Disk and Disk Drive Problems.
+El Lisa no puede leer parte de la información del microdisquete.  Puede que el
+microdisquete o la unidad de microdisquetes estén dañados.  Consulte el manual del Lisa
+Office System, Apéndice A, Mensajes de error del Office System, en
+«Disco dañado» y «Problemas con la unidad de disco».
 ; fceCantRead returned by Copyalldiskfiles during Install/Restore
 
 145 note alert
-The Lisa Office System software was installed.  However, the disk needs
-some repair.
+Se ha instalado el software del Lisa Office System, pero el disco necesita
+alguna reparación.
 ^L^L
-The Lisa will attempt to repair the disk now.
+El Lisa intentará reparar el disco ahora.
 ; The master.shell program couldn't create a #Catalog entry on the disk
 
 146 note alert
-The Lisa Office System software has been installed, but there is not enough
-room on the disk for Install to finish.  Repair the disk and perform the
-Install again.
+Se ha instalado el software del Lisa Office System, pero no hay espacio
+suficiente en el disco para terminar la instalación.  Repare el disco y vuelva a
+hacer la instalación.
 ; Not enough room on the disk for the #Catalog entry.
 
 147 note alert
-The Lisa Office System software was not installed.
+No se ha instalado el software del Lisa Office System.
 ;Not all the office system diskettes were successfully copied.
 
 148 ask alert
-The disk does not have a working set of Lisa Office System software
-installed on it.  To be able to start up from the disk, you must
-reinstall all of the Office System software.
+El disco no tiene instalado un juego completo del software del Lisa Office
+System.  Para poder arrancar desde el disco, debe
+volver a instalar todo el software del Office System.
 ^L^L
-Note:  All the Lisa Office System micro diskettes must be loaded
-correctly during an Install if the disk is to contain a working
-set of Office System software.
+Nota:  Durante la instalación deben cargarse correctamente todos los microdisquetes
+del Lisa Office System para que el disco contenga un juego completo
+del software del Office System.
 ^L^L
-Should the Lisa turn off or go back to the main menu?
-^?Turn off^?Main Menu
+¿Debe el Lisa apagarse o volver al menú principal?
+^?Apagar^?Menú principal
 ;Install apparently failed, as no 'system.shell' file on disk
 
 160 ask alert
-Do you want to use ^1?
+¿Desea usar ^1?
 ^L^L
-Click Cancel if you do not want to specify any disk to use at this time.
+Haga clic en Cancelar si no quiere indicar ahora ningún disco.
 ^L^L
-Click OK if you want to select this disk.
+Haga clic en Aceptar si quiere elegir este disco.
 ^L^L
-Click More if you want to select a different disk.
-^?Cancel^?OK^?More
+Haga clic en Más si quiere elegir otro disco.
+^?Cancelar^?Aceptar^?Más
 ; What does the user want to do when presented with a possible disk?
 ; REF MountInit, called in main mount loop
 ; 1) 'the disk attached to the upper connector, expansion slot 3'
 ; (from diskString)
 
 161 ask alert
-There are no more disks attached to the Lisa.
+No hay más discos conectados al Lisa.
 ^L^L
-If you want another chance to select a disk to use, click Retry;  if
-you wish to return to the main menu, click Main Menu.
-^?Retry^?Main Menu
+Si quiere volver a intentar elegir un disco, haga clic en Reintentar;  si
+desea volver al menú principal, haga clic en Menú principal.
+^?Reintentar^?Menú principal
 ; user kept clicking on 'More' for alert 160, finally ran out
 ; of disks
 ; REF MountInit, called if all entries in devList[] are tried.
 
 162 ask alert
-There are no usable disks attached to the Lisa.  If there is a disk
-connected to the Lisa, verify that it is connected properly and that the
-disk is turned on.  If you want to restart the Lisa, click Restart.
+No hay discos utilizables conectados al Lisa.  Si hay un disco
+conectado al Lisa, compruebe que está bien conectado y que está
+encendido.  Si quiere reiniciar el Lisa, haga clic en Reiniciar.
 ^L^L
-Click Off to turn the Lisa off.
-^?Restart^?Off
+Haga clic en Apagar para apagar el Lisa.
+^?Reiniciar^?Apagar
 ; no usable disks were found connected to the Lisa
 ; REF MountInit, flag foundOne is FALSE
 
 163 wait alert
-The Lisa is locating any attached disks.
+El Lisa está buscando los discos conectados.
 ; REF MountInit, while spinning sony for system.cd_xxx files, etc.
 
 164 ask alert
-The Lisa was unable to locate a usable disk; there appears to be a
-problem with the internal disk.  The problem may have been that the
-internal disk was not ready in time to be used.  Try starting up again
-from the Office System 1 diskette.  If you want to restart the Lisa,
-click Restart.
+El Lisa no ha encontrado ningún disco utilizable; parece que hay un
+problema con el disco interno.  Puede que el disco interno no estuviera
+listo a tiempo.  Pruebe a arrancar de nuevo
+desde el disquete Office System 1.  Si quiere reiniciar el Lisa,
+haga clic en Reiniciar.
 ^L^L
-Click Off to turn the Lisa off.
+Haga clic en Apagar para apagar el Lisa.
 ^L^L
-If this problem recurs, contact a qualified service representative.
-^?Restart^?Off
+Si el problema se repite, póngase en contacto con un técnico de servicio autorizado.
+^?Reiniciar^?Apagar
 ; no usable disks were found connected to the Lisa, and it has an internal disk
 ; REF MountInit, flag foundOne is FALSE, machinetype.io_board = IOPepsi
 
 165 ask alert
-Do you wish to use part of the specified disk with MacWorks?
+¿Desea usar parte del disco indicado con MacWorks?
 ^L^L
-Click Don't Share if you do not wish to split the disk between the
-Lisa Office System and MacWorks.
+Haga clic en No compartir si no desea repartir el disco entre el
+Lisa Office System y MacWorks.
 ^L^L
-Click Share if you want to be able to use part of the disk with MacWorks.
-^!Don't Share^?Share
+Haga clic en Compartir si quiere poder usar parte del disco con MacWorks.
+^!No compartir^?Compartir
 ; REF InitNewDisk, ask about initializing only part of the disk
 
 166 ask alert
-The specified disk has a total size of 9690 blocks.  Do you want to use 2000
-blocks with MacWorks?
+El disco indicado tiene un tamaño total de 9690 bloques.  ¿Desea usar 2000
+bloques con MacWorks?
 ^L^L
-Click Don't Share if you do not wish to share the disk with MacWorks.
+Haga clic en No compartir si no desea compartir el disco con MacWorks.
 ^L^L
-Note that disk blocks used by MacWorks cannot be used by the Lisa Office System.
-^!Don't Share^?2000
+Los bloques del disco usados por MacWorks no los puede usar el Lisa Office System.
+^!No compartir^?2000
 ; REF InitNewDisk, with a Profile, how many blocks to use w/MacWorks
 
 167 ask alert
-The specified disk has a total size of 19448 blocks.  How many blocks do you wish
-to use with MacWorks?
+El disco indicado tiene un tamaño total de 19448 bloques.  ¿Cuántos bloques desea
+usar con MacWorks?
 ^L^L
-Click Don't Share if you do not wish to share the disk with MacWorks.
+Haga clic en No compartir si no desea compartir el disco con MacWorks.
 ^L^L
-Note that disk blocks used by MacWorks cannot be used by the Lisa Office System.
-^!Don't Share^?2000^?6000^?10000
+Los bloques del disco usados por MacWorks no los puede usar el Lisa Office System.
+^!No compartir^?2000^?6000^?10000
 ; REF InitNewDisk, with a Widget (internal), how many blocks to use w/MacWorks
 
 200 stop alert
-The Lisa Office System 1 micro diskette is having technical difficulties.
-Lisa will restart.
+El microdisquete Lisa Office System 1 tiene dificultades técnicas.
+El Lisa se reiniciará.
 ^L^L
-If the problem recurs, refer to the Lisa Office System manual, Appendix A,
-Office System Error Messages, under System Restart.
+Si el problema se repite, consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Reinicio del sistema».
 ^L^L
-If you report this difficulty, please mention the number ^1^2.
+Si informa de este problema, indique el número ^1^2.
 ; A non-recoverable error was detected.
 ; 1) Error location refnum, 2) Low-level err from os.
 ; References: SysErr
 
 201 ask alert
-The Lisa Office System 1 micro diskette is having technical difficulties.
+El microdisquete Lisa Office System 1 tiene dificultades técnicas.
 ^L^L
-You may continue at your own risk by clicking Continue.  To restart the Lisa,
-click Restart.
+Puede continuar por su cuenta y riesgo haciendo clic en Continuar.  Para reiniciar el Lisa,
+haga clic en Reiniciar.
 ^L^L
-If the problem recurs, refer to the Lisa Office System manual, Appendix A,
-Office System Error Messages, under System Restart.
+Si el problema se repite, consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Reinicio del sistema».
 ^L^L
-If you report this difficulty, please mention the number ^1^2.
-^!Restart^?Continue
+Si informa de este problema, indique el número ^1^2.
+^!Reiniciar^?Continuar
 ; A possibly non-fatal Filer error was detected.
 ; 1) Filer err, 2) Low-level err from os, database, etc.
 ; References:
 ;   FGlobals.SysErr
 
 202 stop alert
-The write-protect tab must be off; the red tab must show through the
-front of the micro diskette.  Refer to the Lisa 2 Owner's Guide,
-Appendix D, Caring For Micro Diskettes.
+La pestaña de protección contra escritura debe estar quitada: la pestaña roja debe verse
+por la parte delantera del microdisquete.  Consulte la Guía del propietario del Lisa 2,
+Apéndice D, Cuidado de los microdisquetes.
 ; Mount: OS says there is a write-protect tab on the diskette.
 
 208 ask alert
-Please reinsert the Lisa Office System 1 micro diskette at this time.
-The Lisa will not be able to ^1 until the Lisa Office System 1 micro
-diskette has been reinserted.
+Vuelva a introducir ahora el microdisquete Lisa Office System 1.
+El Lisa no podrá ^1 hasta que se vuelva a introducir el microdisquete
+Lisa Office System 1.
 ^L^L
-^?Cancel^!Continue
+^?Cancelar^!Continuar
 ;During repair/quit the boot volume must be mounted, so get the diskette in place.
 
 209 stop alert
-The micro diskette you inserted is not the Lisa Office System 1 micro diskette.
+El microdisquete que ha introducido no es el microdisquete Lisa Office System 1.
 ;User must insert the correct boot volume diskette before the program can continue.
 
 ;--------------- RESTORE alerts ---------------
 
 220 wait alert
-The Lisa is restoring the ^1 from the micro diskette.
+El Lisa está restaurando el ^1 desde el microdisquete.
 ^L^L
-To terminate the operation, hold down the Apple key while you type a period.
+Para detener la operación, mantenga pulsada la tecla Apple mientras escribe un punto.
 ; RESTORE, Rebuilding disk from diskettes.
 ; Arg 1) 'the disk attached to the parallel connector'
 
 221 ask alert
-Please insert another full backup or changes-only backup diskette into
-the micro diskette drive.  The diskettes can be inserted in any order.
-(The restore will automatically continue when the diskette is inserted.
-You won't have to click Continue.)
+Introduzca otro disquete de copia completa o de copia de cambios en
+la unidad de microdisquetes.  Puede introducirlos en cualquier orden.
+(La restauración continuará automáticamente al introducir el disquete.
+No tendrá que hacer clic en Continuar.)
 ^L^L
-If all the diskettes from the full backup and the most recent changes-only
-backup have been inserted, click Finished.
-^?Finished^!Continue
+Si ya ha introducido todos los disquetes de la copia completa y de la última copia
+de cambios, haga clic en Terminado.
+^?Terminado^!Continuar
 ; Rebuilding a disk from diskettes. Old style backup (no sequencing).
 
 222 ask alert
-Please insert the first diskette of the most recent changes-only backup.
-If you have not done a changes-only backup, click Finished.
-^?Finished^!Continue
+Introduzca el primer disquete de la última copia de cambios.
+Si no ha hecho ninguna copia de cambios, haga clic en Terminado.
+^?Terminado^!Continuar
 ; Last full backup diskette has been processed.
 
 223 ask alert
-Please insert ^1 number ^2 into the micro diskette drive.  (The restore will
-automatically continue when the diskette is inserted.  You won't have to
-click Continue.)
-^?Cancel^!Continue
+Introduzca el ^1 número ^2 en la unidad de microdisquetes.  (La restauración
+continuará automáticamente al introducir el disquete.  No tendrá que
+hacer clic en Continuar.)
+^?Cancelar^!Continuar
 ; Rebuilding a disk from diskettes.
 ; 1) full backup / incremental backup diskette, 2) disk sequence number
 
 224
-full backup diskette
+disquete de copia completa
 
 225
-changes only backup diskette
+disquete de copia de cambios
 
 226 stop alert
-This is not the correct ^4 to insert at this time.  The correct diskette
-to insert is number ^2.
+Este no es el ^4 que debe introducir ahora.  El disquete que debe
+introducir es el número ^2.
 ^L^L
-This is ^4 number ^3.
+Este es el ^4 número ^3.
 ; RESTORE -- wrong sequence backup diskette
 
 227 stop alert
-If you want to restore ^1 from backup diskettes, the diskettes must be
-inserted in order beginning with the first full backup diskette.  After
-all of the full diskettes has been copied you will be asked to insert
-the most recent set of changes-only diskettes, if any, also in order.
+Si desea restaurar ^1 desde disquetes de copia de seguridad, debe introducirlos
+en orden, empezando por el primer disquete de la copia completa.  Cuando
+se hayan copiado todos los disquetes de la copia completa, se le pedirá que introduzca
+el último juego de disquetes de copia de cambios, si lo hay, también en orden.
 ^L^L
-This is backup diskette number ^3.
+Este es el disquete de copia número ^3.
 ; User is starting to restore a hard disk from diskettes, we know it's a
 ; new style backup, but the first number is not = 1;
 ; 1) disk location 2) inserted diskette diskette number
 
 228 ask alert
-Please insert the first full backup diskette.
-^?Cancel^!Continue
+Introduzca el primer disquete de la copia completa.
+^?Cancelar^!Continuar
 ; RESTORE -- first request user sees for diskettes
 
 229 stop alert
-This diskette does not seem to be a backup diskette.
+Este disquete no parece un disquete de copia de seguridad.
 ; Restore: Not a backup diskette
 
 230 stop alert
-The backup diskette you inserted is not part of the current set of
-backup diskettes being used to restore the disk.  Each set of backup
-diskettes must be used separately to restore the disk.
+El disquete de copia que ha introducido no forma parte del juego de
+disquetes de copia que se está usando para restaurar el disco.  Cada juego de
+disquetes de copia debe usarse por separado para restaurar el disco.
 ; Restore -- user inserted a disk that wasn't part of the current set
 ; of backup diskettes, based on the (backup volume ID), the (copy thread)
 ; or the (date and time of backup).
 
 231 note alert
-The disk has been restored.
+Se ha restaurado el disco.
 ; end of successful restore
 
 232 stop alert
-The disk was not restored.
+No se ha restaurado el disco.
 ; User said don't erase or the disk could not be initialized.
 ; References: Restore
 
 ;---------------------- Some String Arguments ----------------------
 
 302
-initialize the disk
+inicializar el disco
 ;String argument for MountBoot, from InitNewProfile
 
 303
-turn off
+apagarse
 ;String argument for MountBoot, from Quit
 
 304
-repair the disk
+reparar el disco
 ;String argument for MountBoot, from Repair
 
 305
-finish restoring the disk
+terminar de restaurar el disco
 ;String argument for MountBoot, from Restore
 
 308
-install the Lisa Office System software
+instalar el software del Lisa Office System
 ;String argument for MountBoot, from beginning of Install
 
 309
-finish installing the Lisa Office System software
+terminar de instalar el software del Lisa Office System
 ;String argument for MountBoot, from end of Install
 
 310
-expansion slot
+ranura de expansión
 
 311
-upper connector
+conector superior
 
 312
-lower connector
+conector inferior
 
 313
-serial A connector
+conector serie A
 
 314
-serial B connector
+conector serie B
 
 315
-parallel connector
+conector paralelo
 
 316
-internal connector
+conector interno
 
 317
-an invalid location
+una posición no válida
 
 318
-the Priam disk
+el disco Priam
 
 319
-the disk
+el disco
 
 320
-the external micro-disk
+el microdisco externo
 
 321
-attached to the
+conectado al
 
 322
-currently not specified
+sin indicar
 
 ;---------------------- Archive Tape Restore ----------------------
 
 330 ask alert
-Please insert the first archive tape into the tape drive and click Continue.
+Introduzca la primera cinta de archivo en la unidad de cinta y haga clic en Continuar.
 ^L^L
-Click Cancel to quit.
-^?Cancel^!Continue
+Haga clic en Cancelar para salir.
+^?Cancelar^!Continuar
 ; user is backing up/restoring the priam
 
 331 ask alert
-Please insert the next archive tape ^1 into the tape drive and click Continue.
+Introduzca la siguiente cinta de archivo, ^1, en la unidad de cinta y haga clic en Continuar.
 ^L^L
-If you click Cancel to stop the restore, the disk will be unusable until erased
-or fully restored.
-^?Cancel^!Continue
+Si hace clic en Cancelar para detener la restauración, no podrá usar el disco hasta que lo borre
+o lo restaure por completo.
+^?Cancelar^!Continuar
 ; user is restoring the priam
 
 332 ask alert
-The Lisa is having technical difficulties with the archive tape.  You should:
+El Lisa tiene dificultades técnicas con la cinta de archivo.  Haga lo siguiente:
 ^L^L
-  1) remove the tape,^L
-  2) insure the safe switch is off,^L
-  3) firmly reinsert the tape, and^L
-  4) click Continue.
+  1) saque la cinta,^L
+  2) compruebe que el seguro está quitado,^L
+  3) vuelva a introducir la cinta firmemente y^L
+  4) haga clic en Continuar.
 ^L^L
-Click Cancel to quit.
-^?Cancel^!Continue
+Haga clic en Cancelar para salir.
+^?Cancelar^!Continuar
 ; OS could not mount the tape.
 
 333 stop alert
-The Lisa is having difficulty reading from the archive tape.  You should
-make sure it is the correct tape and has been inserted firmly.
+El Lisa tiene dificultades para leer la cinta de archivo.  Compruebe
+que es la cinta correcta y que está bien introducida.
 ^L^L
-The restore operation has been cancelled.
+Se ha cancelado la restauración.
 ; restoring priam from archive tape. Couldn't read from the tape.
 
 334 ask alert
-This is not a Lisa archive tape.  You should remove this tape and replace
-it with archive tape ^1.
+Esta no es una cinta de archivo del Lisa.  Saque esta cinta y sustitúyala
+por la cinta de archivo ^1.
 ^L^L
-Click Cancel to quit.
-^?Cancel^!Continue
+Haga clic en Cancelar para salir.
+^?Cancelar^!Continuar
 ; Restoring a priam.  The tape does not have a valid header.
 ; 1) tape number
 
 335 ask alert
-This is archive tape number ^1.  You should remove this tape and replace
-it with tape number ^2.  The archive tapes must be inserted in the same
-order in which they were created.
+Esta es la cinta de archivo número ^1.  Sáquela y sustitúyala
+por la cinta número ^2.  Las cintas de archivo deben introducirse en el mismo
+orden en que se crearon.
 ^L^L
-Click Cancel to quit.
-^?Cancel^!Continue
+Haga clic en Cancelar para salir.
+^?Cancelar^!Continuar
 ; Restoring a priam.  The tape is out of sequence.
 ; 1) sequence number of the current tape, 2) seq no of the required tape
 
 336 wait alert
-Restoring the ^1 from archive tape ^2, ^3.
+Restaurando el ^1 desde la cinta de archivo ^2, ^3.
 ; Backingup the Priam
 ; 1) device name, 2) tape number, 3) tape date/time
 
 337 ask alert
-If you proceed, the disk will be restored to the way it was on ^1.  All
-changes made since then will be lost.
-^!Cancel^?Proceed
+Si continúa, el disco volverá a quedar como estaba el ^1.  Se perderán todos
+los cambios hechos desde entonces.
+^!Cancelar^?Continuar
 ; Priam restore.  First valid restore archive tape inserted.
 
 339 stop alert
-The Lisa was unable to use the archive tape drive.  Make sure that the
-Priam is connected securely to the Lisa.  If this problem continues, call
-a qualified service representative.
+El Lisa no ha podido usar la unidad de cinta de archivo.  Compruebe que el
+Priam está bien conectado al Lisa.  Si el problema continúa, llame
+a un técnico de servicio autorizado.
 ^L^L
-If you report this difficulty, please mention the number ^1.
+Si informa de este problema, indique el número ^1.
 ; Priam backup, error with mounting the archive tape unit.
 ; ARG1 = OS error number
 
 341 stop alert
-The Lisa is having difficulties accessing the Priam disk.  Make sure that the
-Priam is connected securely to the Lisa.  If this problem continues, call a
-qualified service representative.
+El Lisa tiene dificultades para acceder al disco Priam.  Compruebe que el
+Priam está bien conectado al Lisa.  Si el problema continúa, llame a un
+técnico de servicio autorizado.
 ^L^L
-If you report this difficulty, please mention the number ^1.
+Si informa de este problema, indique el número ^1.
 ; Priam backup, error doing Lookup on Priam disk.
 ; ARG1 = OS error number
 

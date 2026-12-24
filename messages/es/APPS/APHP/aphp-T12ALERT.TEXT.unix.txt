@@ -2,12 +2,12 @@
 3
 2000
 ?
-Wait
-Stop
-Note
-Caution
-Cancel
-OK
+Espere
+Alto
+Nota
+Atención
+Cancelar
+Aceptar
 
 ;;;;;;;;;;;
 ;                           {Copyright 1983, 1984, Apple Computer, Inc.}
@@ -15,9 +15,9 @@ OK
 
 
 1 note alert
-The Calculator could not find the message that should appear here.  If you are
-unable to proceed, contact a qualified service representative, and mention
-the number ^N.
+La Calculadora no ha encontrado el mensaje que debería aparecer aquí.  Si no
+puede continuar, póngase en contacto con un técnico de servicio autorizado e indique
+el número ^N.
 ;;;;;;;;;;;
 ;being asked to be displayed in a fashion contray to its definition.
 ;
@@ -26,11 +26,11 @@ the number ^N.
 ;;;;;;;;;;;
 
 2 stop alert
-The Calculator is having technical difficulties accessing the disk that contains the
-Calculator tool.^L^L
-Put away your documents one at a time or push the on-off button to save them all.^L^L
-If the problem recurs, refer to the Lisa Office System manual, Appendix A,,
-Office System Error Messages, under Difficulty Accessing Disk.
+La Calculadora tiene dificultades técnicas para acceder al disco que contiene la
+herramienta Calculadora.^L^L
+Retire los documentos uno a uno o pulse el botón de encendido para guardarlos todos.^L^L
+Si el problema se repite, consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Dificultad para acceder al disco».
 ;;;;;;;;;;
 ;This alert is the bail-out alert for the alert manager in case it has a problem
 ;displaying the real alert.
@@ -38,83 +38,83 @@ Office System Error Messages, under Difficulty Accessing Disk.
 
 
 100 stop soft; medium; loud+alert
-The Apple-key combination you just typed is not associated with an
-available menu item at this time.
+La combinación con la tecla Apple que acaba de escribir no corresponde a ningún
+elemento de menú disponible en este momento.
 ;;;;;;;;;;
 ;The user entered a command key which either does not exist or is not in affect
 ;at this time.
 ;;;;;;;;;;
 
 101 stop soft; alert
-You cannot edit what is on the Clipboard.
+No puede modificar el contenido del Portapapeles.
 ;;;;;;;;;;
 ;If the scrap is active, the user is not allowed to type into it.
 ;;;;;;;;;;
 
 102 stop soft; alert
-You cannot type more than ^2 characters for a number.
+No puede escribir más de ^2 caracteres en un número.
 
 103 stop silent; soft; loud+alert
-The Calculator could not recognize the character you just typed.
-^L^LRetype the character using the number keys only.
+La Calculadora no reconoce el carácter que acaba de escribir.
+^L^LVuelva a escribirlo usando solo las teclas numéricas.
 ;;;;;;;;;
 ; The user has hit a key which the calculator does not recognize.
 ;;;;;;;;;
 
 104 stop soft; medium; loud+alert
-To continue, clear the Calculator.
-^L^LPress the CE/C key or choose Clear All from the Edit menu.
+Para continuar, borre la Calculadora.
+^L^LPulse la tecla CE/C o elija Borrar todo en el menú Edición.
 
 105 stop soft; alert
-The selection is protected.  To edit it, first choose Unprotect from the Protect menu.
+La selección está protegida.  Para modificarla, elija primero Desproteger en el menú Proteger.
 ;;;;;;;;;;
 ;The user cannot changed something that is protected.
 ;;;;;;;;;;
 
 106 stop soft; alert
-You have set the format to ^1.  Therefore, you cannot type more than ^2 digits to the
-left of the decimal point.
+Ha elegido el formato ^1.  Por eso no puede escribir más de ^2 cifras a la
+izquierda del punto decimal.
 ;;;;;;;;;;
 ;The user exceeded the maximum number of characters that is allowed in
 ;a number.
 ;;;;;;;;;;
 
 107 stop silent; soft+alert
-Before you ^C, select at least one character.
+Antes de ^C, seleccione al menos un carácter.
 ;;;;;;;;;;
 ;The user attempted to do something when the selection has a zero length.  For
 ;example, set an insertion point and then attempted to cut or copy.
 ;;;;;;;;;;
 
 108 stop alert
-You cannot paste at the selected location because the Clipboard does not
-have a number on it at this time.  To paste, first cut or copy
-a number to the Clipboard.
+No puede pegar en el lugar seleccionado porque el Portapapeles no
+contiene ningún número.  Para pegar, corte o copie antes
+un número en el Portapapeles.
 ;;;;;;;;;;
 ;The user attempted to paste something from the scrap which was not a number.
 ;;;;;;;;;;
 ;;MC; Field editor attempting to paste over text.
 
 109 stop alert
-The Calculator cannot undo the last operation.
+La Calculadora no puede deshacer la última operación.
 ;;;;;;;;;;
 ;Not all operations are undoable.  The user attempted to undo the impossible.
 ;;;;;;;;;;
 
 110 stop silent; soft; loud+alert
-The Calculator cannot scroll the tape horizontally.
+La Calculadora no puede desplazar la cinta en horizontal.
 
 111 stop silent; soft; loud+alert
-You cannot resize the Calculator window.
+No puede cambiar el tamaño de la ventana de la Calculadora.
 
 112 stop silent; soft; loud+alert
-You cannot select any numbers on the tape.
+No puede seleccionar números en la cinta.
 
 113 stop silent; soft; loud+alert
-You did not click on a button.
+No ha hecho clic en ninguna tecla.
 
 114 stop alert
-You cannot paste at the selected location because the result would exceed ^1 characters.
+No puede pegar en el lugar seleccionado porque el resultado tendría más de ^1 caracteres.
 ;;;;;;;;;;
 ;The user exceeded the maximum number of characters that is allowed in the calculator.
 ;
@@ -123,7 +123,7 @@ You cannot paste at the selected location because the result would exceed ^1 cha
 ;;;;;;;;;;
 
 118 stop soft+alert
-Before you ^C, select the tape or the displayed number.
+Antes de ^C, seleccione la cinta o el número que aparece en pantalla.
 ;;;;;;;;;;
 ;The user is attempting to do something that requires a selection before the
 ;operation can be completed.
@@ -133,8 +133,8 @@ Before you ^C, select the tape or the displayed number.
 ;;;;;;;;;;
 
 121 note alert
-The Calculator cannot remember how you customized it.
-^L^LThe Calculator will be customized as a ^1.
+La Calculadora no recuerda cómo la había personalizado.
+^L^LSe configurará como ^1.
 ;;;;;;;;;;
 ;If the document being opened was created by an older version of the Calculator,
 ;this message informs the user that the document should be saved immediately to
@@ -145,74 +145,74 @@ The Calculator cannot remember how you customized it.
 122 note alert = 121
 
 123 stop alert
-The Calculator can no longer record your entries on the tape because
-there is not enough room left on the disk that contains the Calculator.
-^L^LYou may be able to make more room
-on this disk.  Refer to the Lisa Office System manual, Appendix A,
-Office System Error Messages, under Insufficient Room on Disk.
+La Calculadora ya no puede anotar sus entradas en la cinta porque
+no queda espacio suficiente en el disco que contiene la Calculadora.
+^L^LQuizá pueda dejar más espacio
+en ese disco.  Consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Espacio insuficiente en el disco».
 
 0
 
 2
-File/Print
-Set Aside Everything
-Set Aside
+Archivo/Imprimir
+Apartar todo
+Apartar
 -
-Save & Put Away
+Guardar y retirar
 -
-Format for Printer ...
-Print Current Tape Selection
-Monitor the Printer ...
+Formato para la impresora ...
+Imprimir la selección de la cinta
+Controlar la impresora ...
 
 3
-Edit
-Undo Last Change
+Edición
+Deshacer el último cambio
 -
-Cut/X
-Copy/C
-Paste/V
+Cortar/X
+Copiar/C
+Pegar/V
 -
-Clear All
-Clear Tape
+Borrar todo
+Borrar la cinta
 
 4
-Format
-Floating Decimal
+Formato
+Decimal flotante
 0.
 0.0
 0.00
 0.000
 0.0000
 -
-Rounding of Results
-No Rounding of Results
-Automatic Decimal Point
-Keyed Decimal Point
+Redondear los resultados
+No redondear los resultados
+Punto decimal automático
+Punto decimal tecleado
 
 5
-Customize
-Reverse Polish
-Four Function
-Adding Machine
+Personalizar
+Polaca inversa
+Cuatro operaciones
+Sumadora
 -
-Show Tape
-Hide Tape
-Advance Tape
+Mostrar la cinta
+Ocultar la cinta
+Avanzar la cinta
 -
-Show Registers
-Hide Registers
+Mostrar los registros
+Ocultar los registros
 
 6
 MenuBuzz
 ◊Total
-Reset Calculator
-Clear Last Entry
-Clear Memory
-Exchange X with Y
-Exchange X with Memory
-Recall from Memory
+Reiniciar la calculadora
+Borrar la última entrada
+Borrar la memoria
+Intercambiar X e Y
+Intercambiar X y la memoria
+Recuperar de la memoria
 Total
-Enter
+Intro
 ◊ Total
 %
 M-
@@ -227,7 +227,7 @@ M÷
 : Y
 : M
 ◊
-◊ Paste
+◊ Pegar
 √
 +
 -
@@ -235,53 +235,53 @@ x
 ÷
 
 7
-File/Print
-Set Aside Everything
-Set Aside
+Archivo/Imprimir
+Apartar todo
+Apartar
 -
-Monitor the Printer ...
+Controlar la impresora ...
 
 8
 Menu2Buzz
-Reverse Polish Calculator
-Four Function Calculator
-Adding Machine
+Calculadora polaca inversa
+Calculadora de cuatro operaciones
+Sumadora
 xAx x9x x$x x%x x.9 x.% 9,9 A'A A-A A.A A–A A’A
-Set Aside
-Memory
+Apartar
+Memoria
 Error
-Infinity
--Infinity
-Overflow
-Strip
+Infinito
+-Infinito
+Desborde
+Cinta
 
 9
-Tracing
-Clear All Flags
-Trace Events
-Trace Program
-Flag set
+Seguimiento
+Quitar todas las marcas
+Seguir los sucesos
+Seguir el programa
+Marca puesta
 PxHz TheHeap
-Debugging Program
-Show Bounding Boxes
-Show Entry Only
-Show data registers
-Show Memory
-Hide Memory
-Show Status Msgs
+Depurar el programa
+Mostrar los contornos
+Mostrar solo la entrada
+Mostrar los registros de datos
+Mostrar la memoria
+Ocultar la memoria
+Mostrar los mensajes de estado
 
 10
 menuSummary
-type
-choose a File/Print menu item
-choose an Edit menu item
-choose a Format menu item
-choose a Customize Layout menu item
-choose the MenuBuzz menu item
-choose a File/Print menu item
-choose a Tracing menu item
-choose a menuSummary menu item
-scroll the tape
+escribir
+elegir un elemento del menú Archivo/Imprimir
+elegir un elemento del menú Edición
+elegir un elemento del menú Formato
+elegir un elemento del menú Personalizar
+elegir el elemento del menú MenuBuzz
+elegir un elemento del menú Archivo/Imprimir
+elegir un elemento del menú Seguimiento
+elegir un elemento del menú menuSummary
+desplazar la cinta
 
 0
 

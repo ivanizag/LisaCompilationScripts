@@ -80,7 +80,7 @@
 # the extra texts of patches/messages/NAME (or us) into the message files.
 # Everything after the Workshop install then goes to out/patched/
 # (out/patched/disks/NAME/, and -patched in the names of the diskettes and
-# installs, as in LOS1-es-ai-patched.dc42), so the build without patches is
+# installs, as in LOS1-es-patched.dc42), so the build without patches is
 # never changed.
 
 # Works with GNU make 3.81, the one macOS has: a recipe that needs one shell

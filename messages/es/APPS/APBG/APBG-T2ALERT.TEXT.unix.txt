@@ -1,6 +1,6 @@
 1001
 5
-3900
+3800
 ?
 Espere
 Alto
@@ -20,7 +20,7 @@ Siguiente
 ; Version of 16:30 11Jan83
 ;
 1 note alert
-LisaCalc no ha encontrado el mensaje que debería aparecer aquí.  Si no puede
+LisaGraph no ha encontrado el mensaje que debería aparecer aquí.  Si no puede
 continuar, póngase en contacto con un técnico de servicio autorizado e indique
 el número ^N.
 ^LLa última orden fue ^C.
@@ -33,8 +33,8 @@ el número ^N.
 ;;;;;;;;;;;
 
 2 stop alert
-LisaCalc tiene dificultades técnicas para acceder al disco que contiene la herramienta
-LisaCalc.^L^L
+LisaGraph tiene dificultades técnicas para acceder al disco que contiene la herramienta
+LisaGraph.^L^L
 Retire los documentos uno a uno o pulse el botón de encendido para guardarlos todos.^L^L
 Si el problema se repite, consulte el manual del Lisa Office System, Apéndice A,
 Mensajes de error del Office System, en «Dificultad para acceder al disco».
@@ -89,10 +89,10 @@ Antes de ^C, haga una selección.
 ;;;;;;;;;;
 
 105 stop soft; alert
-La selección está protegida o es invisible.
-^L^LPara modificarla, elija primero Desproteger o Visible en el menú Proteger.
+La selección está protegida.
+^L^LPara modificarla, elija primero Desproteger en el menú Proteger.
 ;;;;;;;;;;
-;The user cannot change something that is protected or invisible.
+;The user cannot change something that is protected.
 ;;;;;;;;;;
 
 106 stop soft; alert
@@ -126,7 +126,7 @@ contiene texto.
 ;;MC; Field editor attempting to paste over text.
 
 109 stop alert
-LisaCalc no puede deshacer la última operación.
+LisaGraph no puede deshacer la última operación.
 ;;;;;;;;;;
 ;Not all operations are undoable.  The user attempted to undo the impossible.
 ;;;;;;;;;;
@@ -172,14 +172,14 @@ Una vez que haga clic en Aceptar, no podrá cambiar de opinión, ni siquiera con
 ;;;;;;;;;;
 
 113 stop soft; medium; loud+alert
-LisaCalc no tiene en cuenta las teclas Intro, Tabulador, Retorno y de flecha cuando
+LisaGraph no tiene en cuenta las teclas Intro, Tabulador, Retorno y de flecha cuando
 la selección es mayor que una celda.
 ;;;;;;;;;;
 ;Cursor movement keys cannot be used when more than one cell is selected.
 ;;;;;;;;;;
 
 114 stop alert
-La hoja de cálculo no puede tener más de 255 filas o columnas.  Si tiene filas o
+La tabla no puede tener más de 255 filas o columnas.  Si tiene filas o
 columnas vacías, puede hacer sitio cortándolas o pegando
 sobre ellas.
 ;;;;;;;;;;
@@ -188,15 +188,15 @@ sobre ellas.
 ;;;;;;;;;;
 
 115 note alert
-La selección contiene al menos una celda protegida o invisible.  Se borran las celdas
-sin proteger, pero no las demás.
-^L^LPara borrar las celdas protegidas o invisibles, elija primero Desproteger en el menú Proteger.
+La selección contiene al menos una celda protegida.  Se borran las celdas sin proteger,
+pero no las protegidas.
+^L^LPara borrar celdas protegidas, elija primero Desproteger en el menú Proteger.
 ;;;;;;;;;;
-;During a "Clear Entries", any cell which is protected or invisible will not be cleared.
+;During a "Clear Entries", any cell which is protected will not be cleared.
 ;;;;;;;;;;
 
 116 caution cancel alert
-LisaCalc no podrá deshacer esta operación.
+LisaGraph no podrá deshacer esta operación.
 ^L^LSi aun así quiere hacerla, haga clic en Aceptar.^L^L
 Para dejar el documento como está, haga clic en Cancelar.
 ;;;;;;;;;;
@@ -206,10 +206,10 @@ Para dejar el documento como está, haga clic en Cancelar.
 ;;;;;;;;;;
 
 117 note alert
-El documento que acaba de abrir se guardó con una versión anterior de LisaCalc.
+El documento que acaba de abrir se guardó con una versión anterior de LisaGraph.
 ^L^LPara seguir trabajando, retire ahora mismo este documento y vuelva a abrirlo.
 ;;;;;;;;;;
-;If the document being opened was created by an older version of LisaCalc,
+;If the document being opened was created by an older version of LisaGraph,
 ;this message informs the user that the document should be saved immediately to
 ;insure that its file format is updated.  This message is considered temporary
 ;since a strategy to handle this problem has not be worked out.
@@ -245,7 +245,7 @@ No puede pegar un grupo de celdas cortadas en un número mayor de celdas.
 ;;;;;;;;;;
 
 121 stop alert
-LisaCalc no puede registrar la información que ha introducido porque no
+LisaGraph no puede registrar la información que ha introducido porque no
 queda memoria suficiente.
 ^L^LQuizá pueda dejar más memoria libre para hacer más cambios.  Consulte
 el manual del Lisa Office System, Apéndice A, Mensajes de error del Office System, en
@@ -256,7 +256,7 @@ el manual del Lisa Office System, Apéndice A, Mensajes de error del Office Syst
 ;;;;;;;;;;
 
 122 stop alert
-LisaCalc solo acepta cifras en el número.
+LisaGraph solo acepta cifras en el número.
 ^L^LVuelva a escribir el valor usando solo las teclas numéricas.
 ;;;;;;;;;;
 ;Used in response to a number typed into a dialog box.  Basically, the user entered
@@ -264,7 +264,7 @@ LisaCalc solo acepta cifras en el número.
 ;;;;;;;;;;
 
 123 stop alert
-LisaCalc solo acepta un número entero entre 1 y ^1.
+LisaGraph solo acepta un número entero entre 1 y ^1.
 ^L^LEscriba un número de ese intervalo.
 ;;;;;;;;;;
 ;For a dialog box with column widths or precision.  Either the user entered a number
@@ -275,7 +275,7 @@ LisaCalc solo acepta un número entero entre 1 y ^1.
 ;;;;;;;;;;
 
 124 stop alert
-LisaCalc no puede copiar las celdas porque no queda memoria suficiente.^L^L
+LisaGraph no puede copiar las celdas porque no queda memoria suficiente.^L^L
 Quizá pueda dejar más memoria libre.  Consulte
 el manual del Lisa Office System, Apéndice A, Mensajes de error del Office System, en «Memoria insuficiente».
 ;;;;;;;;;;
@@ -284,7 +284,7 @@ el manual del Lisa Office System, Apéndice A, Mensajes de error del Office Syst
 ;;;;;;;;;;
 
 125 caution cancel alert
-LisaCalc no puede poner las celdas cortadas en el Portapapeles porque no
+LisaGraph no puede poner las celdas cortadas en el Portapapeles porque no
 queda memoria suficiente.  ¿Quiere borrar las celdas sin
 ponerlas en el Portapapeles?^L^L
 Para dejar las celdas como están, haga clic en Cancelar.^L^L
@@ -298,7 +298,7 @@ Apéndice A, Mensajes de error del Office System, en «Memoria insuficiente».
 ;;;;;;;;;;
 
 126 draw alert
-LisaCalc no puede mostrar las celdas del Portapapeles porque no queda memoria
+LisaGraph no puede mostrar las celdas del Portapapeles porque no queda memoria
 suficiente.  Las celdas están en el Portapapeles y se pueden pegar en el documento.
 ^L^LQuizá pueda dejar más memoria libre.  Consulte el
 manual del Lisa Office System, Apéndice A, Mensajes de error del Office System, en «Memoria insuficiente».
@@ -310,13 +310,13 @@ manual del Lisa Office System, Apéndice A, Mensajes de error del Office System,
 ;;;;;;;;;;
 
 127 caution ok alert
-Una o varias de las celdas sobre las que intenta pegar están protegidas o son invisibles.^L^L
-Si quiere sustituir esas celdas, haga clic en Aceptar.^L^L
+Una o varias de las celdas sobre las que intenta pegar están protegidas.^L^L
+Si quiere sustituir las celdas protegidas, haga clic en Aceptar.^L^L
 Para dejar la selección como está, haga clic en Cancelar.
 ;;;;;;;;;;
 ;When the user attempts to paste over cells, the paste will not be done if one
-;of the cells is protected or invisible.  The user is prompted to see if the paste should be
-;done anyway, overwriting the protected or invisible cell(s).
+;of the cells is protected.  The user is prompted to see if the paste should be
+;done anyway, overwriting the protected cell(s).
 ;;;;;;;;;;
 
 128 stop soft; alert
@@ -336,17 +336,17 @@ ERROR GRAVE: ^1  ^2  ^3
 ;;;;;;;;;;
 
 130 caution ok alert
-Una o varias de las celdas que intenta cortar están protegidas o son invisibles.^L^L
-Si quiere cortar esas celdas, haga clic en Aceptar.^L^L
+Una o varias de las celdas que intenta cortar están protegidas.^L^L
+Si quiere cortar las celdas protegidas, haga clic en Aceptar.^L^L
 Para dejar la selección como está, haga clic en Cancelar.
 ;;;;;;;;;;
 ;When the user attempts to cut cells, the cut will not be done if one
-;of the cells is protected or invisible.  The user is prompted to see if the cut should be
-;done anyway, removing the protected or invisible cell(s).
+;of the cells is protected.  The user is prompted to see if the cut should be
+;done anyway, removing the protected cell(s).
 ;;;;;;;;;;
 
 131 wait alert
-LisaCalc está calculando.^L^L
+LisaGraph está calculando.^L^L
 Para interrumpir la operación, mantenga pulsada la tecla Apple mientras escribe un punto.
 ;;;;;;;;;;
 ;Displayed when the user does a calculation which is thought to take a long time.
@@ -354,10 +354,10 @@ Para interrumpir la operación, mantenga pulsada la tecla Apple mientras escribe
 ;;;;;;;;;;
 
 132 note alert
-Ha pedido a LisaCalc que guarde y siga.  LisaCalc ha podido guardar «^1»,
+Ha pedido a LisaGraph que guarde y siga.  LisaGraph ha podido guardar «^1»,
 pero no queda espacio suficiente en el disco que contiene el
 documento para que pueda seguir.  «^1» se ha retirado.^L^L
-Quizá pueda dejar más espacio en el disco.  Consulte el
+Quizá pueda dejar más espacio para hacer más cambios.  Consulte el
 manual del Lisa Office System, Apéndice A, Mensajes de error del Office System,
 en «Espacio insuficiente en el disco».
 ;;;;;;;;;;
@@ -428,10 +428,10 @@ Termine de modificar el elemento (^1) e introdúzcalo antes de retirar el docume
 ;;;;;;;;;;
 
 137 wait alert
-LisaCalc está ejecutando: ^C.
+LisaGraph está ejecutando: ^C.
 
 138 wait alert
-LisaCalc está guardando la última versión de «^1».^L^L
+LisaGraph está guardando la última versión de «^1».^L^L
 Para interrumpir la operación, mantenga pulsada la tecla Apple mientras escribe un punto.
 ;;;;;;;;;;
 ;This message appears when the user does a save of any type.
@@ -441,7 +441,7 @@ Para interrumpir la operación, mantenga pulsada la tecla Apple mientras escribe
 ;;;;;;;;;;
 
 139 stop alert
-LisaCalc tiene dificultades técnicas para interpretar el contenido del
+LisaGraph tiene dificultades técnicas para interpretar el contenido del
 Portapapeles.  No puede terminar de pegar.^L^L
 Si el material original aún existe, vuelva a copiarlo.
 ;;;;;;;;;;
@@ -454,7 +454,7 @@ Si el material original aún existe, vuelva a copiarlo.
 ;;;;;;;;;;
 
 140 stop alert
-LisaCalc no puede ^C porque no queda memoria suficiente.^L^L
+LisaGraph no puede ^C porque no queda memoria suficiente.^L^L
 Quizá pueda dejar más memoria libre.  Consulte el
 manual del Lisa Office System, Apéndice A, Mensajes de error del Office System,
 en «Memoria insuficiente».
@@ -468,11 +468,11 @@ en «Memoria insuficiente».
 ;;;;;;;;;;
 
 141 stop alert
-LisaCalc no puede guardar esta versión de «^1» porque
+LisaGraph no puede guardar esta versión de «^1» porque
 no queda espacio suficiente en el disco que contiene el documento.
 ^L^LQuizá pueda guardar «^1» apartándolo y llevándolo después a
-otro disco, o dejando más espacio en este disco.  Consulte el manual del Lisa Office
-System, Apéndice A, Mensajes de error del Office System, en «Espacio insuficiente en el disco».
+otro disco, o dejando más espacio en este disco.  Consulte el manual del Lisa Office System,
+Apéndice A, Mensajes de error del Office System, en «Espacio insuficiente en el disco».
 ;;;;;;;;;;
 ;reason why a save could not be finished - out of disk space.
 ;
@@ -481,7 +481,7 @@ System, Apéndice A, Mensajes de error del Office System, en «Espacio insuficie
 ;;;;;;;;;;
 
 142 stop alert
-LisaCalc tiene dificultades técnicas para guardar esta versión de «^1».^L^L
+LisaGraph tiene dificultades técnicas para guardar esta versión de «^1».^L^L
 Quizá pueda guardar el documento apartándolo y llevándolo después
 a otro disco.
 ^L^LGuarde pronto los demás documentos, sobre todo los que están en el mismo disco.
@@ -492,7 +492,7 @@ de error del Office System, en «Dificultad para guardar el documento».
 ;;;;;;;;;;
 
 143 stop alert
-LisaCalc tiene dificultades técnicas para guardar esta versión de «^1».^L^L
+LisaGraph tiene dificultades técnicas para guardar esta versión de «^1».^L^L
 Quizá pueda guardar el documento apartándolo y llevándolo después a
 otro disco.
 ^L^LGuarde pronto los demás documentos, sobre todo los que están en el mismo disco.
@@ -503,7 +503,7 @@ de error del Office System, en «Dificultad para acceder al disco».
 ;;;;;;;;;;
 
 144 note alert
-LisaCalc ha dejado de guardar «^1» porque ha pulsado Apple-punto.
+LisaGraph ha dejado de guardar «^1» porque ha pulsado Apple-punto.
 ^L^LEl documento no se ha guardado.
 
 145 note alert
@@ -520,21 +520,20 @@ coincide con el grupo de celdas del Portapapeles.
 ;;;;;;;;;;
 
 147 note alert
-LisaCalc no puede guardar el contenido del Portapapeles porque no queda espacio
-suficiente en el disco.
-^L^LPodrá pegar el contenido del Portapapeles en este documento de LisaCalc,
+LisaGraph no puede guardar el contenido del Portapapeles porque no queda
+memoria suficiente.
+^L^LPodrá pegar el contenido del Portapapeles en este documento de LisaGraph,
 pero no en otros documentos.
-^L^LQuizá pueda dejar más espacio en el disco.  Consulte el
-manual del Lisa Office System, Apéndice A, Mensajes de error del Office System,
-en «Espacio insuficiente en el disco».
+^L^LQuizá pueda dejar más memoria libre.  Consulte el manual del Lisa Office System,
+Apéndice A, Mensajes de error del Office System, en «Memoria insuficiente».
 ;;;;;;;;;;
 ;This alert currently displayed whenever there is a LCUT failure; later, the
 ;different kinds of failures will each have its own alert, perhaps.
 ;;;;;;;;;;
 
 148 draw alert
-LisaCalc tiene dificultades técnicas y no puede dejarle seguir modificando
-el documento.  LisaCalc intenta guardar todos los cambios hechos en «^1» desde
+LisaGraph tiene dificultades técnicas y no puede dejarle seguir modificando
+el documento.  LisaGraph intenta guardar todos los cambios hechos en «^1» desde
 la última vez que se abrió.
 ^L^LSi este documento parece dañado la próxima vez que lo abra, elija
 Volver a la versión anterior en el menú Archivo/Imprimir.
@@ -548,7 +547,7 @@ de error del Office System, en «Documento dañado».
 ;;;;;;;;;;
 
 149 wait alert
-LisaCalc está volviendo a la versión de «^1» guardada ^2.
+LisaGraph está volviendo a la versión de «^1» guardada ^2.
 ;;;;;;;;;;
 ;Displayed when the user does a revert to previous version.
 ;
@@ -558,19 +557,18 @@ LisaCalc está volviendo a la versión de «^1» guardada ^2.
 ;;;;;;;;;;
 
 150 note alert
-LisaCalc no puede guardar la versión en texto de los datos del Portapapeles porque
-no queda espacio suficiente en el disco.
+LisaGraph no puede guardar la versión en texto de los datos del Portapapeles porque
+no queda memoria suficiente.
 ^L^LSolo podrá pegarlos en un documento de LisaCalc o de LisaGraph.
-^L^LQuizá pueda dejar más espacio en el disco.  Consulte el
-manual del Lisa Office System, Apéndice A, Mensajes de error del Office System,
-en «Espacio insuficiente en el disco».
+^L^LQuizá pueda dejar más memoria libre.  Consulte el manual del Lisa Office System,
+Apéndice A, Mensajes de error del Office System, en «Memoria insuficiente».
 ;;;;;;;;;;
 ;This alert currently displayed whenever there is a LCUT failure; later, the
 ;different kinds of failures will each have their own alerts, perhaps.
 ;;;;;;;;;;
 
 151 caution cancel alert
-LisaCalc podrá recuperar la versión anterior de «^1», pero no podrá
+LisaGraph podrá recuperar la versión anterior de «^1», pero no podrá
 conservar el contenido del Portapapeles porque no queda espacio suficiente en el disco.^L^L
 Quizá pueda dejar más espacio en el disco.  Consulte el manual del Lisa Office System,
 Apéndice A, Mensajes de error del Office System, en «Espacio insuficiente en el disco».^L^L
@@ -585,10 +583,10 @@ Una vez que haga clic en Aceptar, no podrá cambiar de opinión, ni siquiera con
 
 152 note alert
 Termine el movimiento pegando las celdas del Portapapeles en su nuevo
-lugar.  LisaCalc corregirá entonces las fórmulas que hacen referencia a esas celdas.
+lugar.  LisaGraph corregirá entonces las fórmulas que hacen referencia a esas celdas.
 
 153 caution cancel alert
-LisaCalc podrá retirar «^1», pero no podrá
+LisaGraph podrá retirar «^1», pero no podrá
 conservar el contenido del Portapapeles porque no queda espacio suficiente en el disco.^L^L
 Quizá pueda dejar más espacio en el disco.  Consulte el manual del Lisa Office System,
 Apéndice A, Mensajes de error del Office System, en «Espacio insuficiente en el disco».^L^L
@@ -602,13 +600,13 @@ Una vez que haga clic en Aceptar, no podrá cambiar de opinión, ni siquiera con
 ;;;;;;;;;;
 
 154 draw alert
-No se puede mostrar el Portapapeles hasta que se abra un documento de LisaCalc.
+No se puede mostrar el Portapapeles hasta que se abra un documento de LisaGraph.
 ;;;;;;;;;;
 ; The process owns the scrap but is unable to display its content.
 ;;;;;;;;;;
 
 155 note alert
-LisaCalc podrá retirar «^1», pero no podrá
+LisaGraph podrá retirar «^1», pero no podrá
 conservar la versión en texto del contenido del Portapapeles porque no queda
 espacio suficiente en el disco.
 ^L^LSolo podrá pegarlo en un documento de LisaCalc o de LisaGraph.
@@ -622,10 +620,10 @@ Apéndice A, Mensajes de error del Office System, en «Espacio insuficiente en e
 ;;;;;;;;;;
 
 156 caution cancel alert
-LisaCalc tiene dificultades técnicas y no puede devolver el documento al
+LisaGraph tiene dificultades técnicas y no puede devolver el documento al
 estado en que estaba cuando falló la herramienta ^1.  Consulte el manual del Lisa Office System,
 Apéndice A, Mensajes de error del Office System, en «Dificultad para acceder al disco».^L^L
-LisaCalc puede descartar la versión dañada de «^2» y volver a la versión que
+LisaGraph puede descartar la versión dañada de «^2» y volver a la versión que
 guardó ^3.^L^L
 Si quiere volver a la última versión guardada de «^2», haga clic en Aceptar.^L^L
 Para dejar el documento en su estado actual, haga clic en Cancelar.
@@ -639,7 +637,7 @@ Para dejar el documento en su estado actual, haga clic en Cancelar.
 
 
 157 note alert
-LisaCalc ha quitado los saltos de página que ha puesto, pero la selección contiene al menos
+LisaGraph ha quitado los saltos de página que ha puesto, pero la selección contiene al menos
 un salto de página automático que no se puede quitar.
 ;;;;;;;;;;
 ;The user selected a range which had an automatic page break in it and it will not be cleared
@@ -675,7 +673,7 @@ La impresora de margarita no puede imprimir todos los estilos del documento.
 ;;MC; Remove.
 
 182 note alert
-LisaCalc no puede guardar la versión en texto de los datos del Portapapeles porque
+LisaGraph no puede guardar la versión en texto de los datos del Portapapeles porque
 no cabe en una hoja de papel normal.
 ^L^LSolo podrá pegarlos en un documento de LisaCalc o de LisaGraph.
 ;;;;;;;;;;
@@ -684,7 +682,7 @@ no cabe en una hoja de papel normal.
 ;;;;;;;;;;
 
 183 stop alert
-LisaCalc no puede ^C porque no queda espacio suficiente en el disco.^L^L
+LisaGraph no puede ^C porque no queda espacio suficiente en el disco.^L^L
 Quizá pueda dejar más espacio en el disco.  Consulte el
 manual del Lisa Office System, Apéndice A, Mensajes de error del Office System,
 en «Espacio insuficiente en el disco».
@@ -698,7 +696,7 @@ en «Espacio insuficiente en el disco».
 ;;;;;;;;;;
 
 184 caution cancel alert
-LisaCalc no puede poner las celdas cortadas en el Portapapeles porque no
+LisaGraph no puede poner las celdas cortadas en el Portapapeles porque no
 queda espacio suficiente en el disco.  ¿Quiere borrar las celdas sin
 ponerlas en el Portapapeles?^L^L
 Para dejar las celdas como están, haga clic en Cancelar.^L^L
@@ -713,7 +711,7 @@ en «Espacio insuficiente en el disco».
 ;;;;;;;;;;
 
 185 stop alert
-LisaCalc no puede copiar las celdas porque no queda
+LisaGraph no puede copiar las celdas porque no queda
 espacio suficiente en el disco.^L^L
 Quizá pueda dejar más espacio en el disco.  Consulte el
 manual del Lisa Office System, Apéndice A, Mensajes de error del Office System,
@@ -724,7 +722,7 @@ en «Espacio insuficiente en el disco».
 ;;;;;;;;;;
 
 186 draw alert
-LisaCalc no puede mostrar las celdas del Portapapeles porque no queda
+LisaGraph no puede mostrar las celdas del Portapapeles porque no queda
 espacio suficiente en el disco.  Las celdas están en el Portapapeles y se pueden pegar en el documento.
 ^L^LQuizá pueda dejar más espacio en el disco.  Consulte el
 manual del Lisa Office System, Apéndice A, Mensajes de error del Office System,
@@ -737,7 +735,7 @@ en «Espacio insuficiente en el disco».
 ;;;;;;;;;;
 
 187 stop alert
-LisaCalc no puede registrar la información que ha introducido porque no
+LisaGraph no puede registrar la información que ha introducido porque no
 queda espacio suficiente en el disco.
 ^L^LQuizá pueda dejar más espacio en el disco.  Consulte el
 manual del Lisa Office System, Apéndice A, Mensajes de error del Office System,
@@ -748,7 +746,7 @@ en «Espacio insuficiente en el disco».
 ;;;;;;;;;;
 
 188 draw alert
-LisaCalc no puede mostrar el cuadro de diálogo porque no queda memoria
+LisaGraph no puede mostrar el cuadro de diálogo porque no queda memoria
 suficiente.
 ^L^LQuizá pueda dejar más memoria libre.  Consulte el
 manual del Lisa Office System, Apéndice A, Mensajes de error del Office System, en «Memoria insuficiente».
@@ -756,27 +754,9 @@ manual del Lisa Office System, Apéndice A, Mensajes de error del Office System,
 ;The information to draw the dialog box will not fit in memory.
 ;;;;;;;;;;
 
-189 caution cancel alert
-¿Seguro que no quiere imprimir las celdas con valores de error o infinitos?^L^L
-Si aun así quiere hacerlo, haga clic en Aceptar.^L^L
-Para imprimir el documento sin cambios, haga clic en Cancelar.
-;;;;;;;;;;
-
 190 stop soft+alert
 No puede imprimir un documento en blanco.
 ;;;;;;;;;;
-;;;;;;;;;;
-
-191 caution cancel alert
-¿Seguro que quiere pegar los valores del Portapapeles en fórmulas?^L^L
-Si aun así quiere hacerlo, haga clic en Aceptar.^L^L
-Para pegar el Portapapeles como valores, haga clic en Cancelar.
-;;;;;;;;;;
-
-192 caution cancel alert
-¿Seguro que quiere copiar en el Portapapeles el texto de las fórmulas?^L^L
-Si aun así quiere hacerlo, haga clic en Aceptar.^L^L
-Para copiar el texto de los valores, haga clic en Cancelar.
 ;;;;;;;;;;
 
 ;leading text of "12 minutes ago": singular/plural
@@ -827,7 +807,7 @@ hace un tiempo
 ; as a leading currency symbol do not place the dollar sign into the alert.  If
 ; a dollar sign is placed, it will be considered as an include file to the alert program.
 1001
-9.999,00 Pts
+9.999,00 EUR
 
 ;Use semicolon in function argument list; y for yes and n for n are recommended:
 1002
@@ -881,7 +861,7 @@ fuera de la matriz.
 ;;;;;;;;;;
 
 5005 stop alert
-La coordenada de celda que ha escrito tiene un carácter que LisaCalc no reconoce.
+La coordenada de celda que ha escrito tiene un carácter que LisaGraph no reconoce.
 ^L^LEscriba una coordenada: una letra de columna seguida de un número de fila.
 ;;;;;;;;;;
 ;The user entered something into the cells display which was unrecognizable
@@ -906,14 +886,14 @@ inferior derecha, separadas por dos puntos.
 ;;;;;;;;;;
 
 5008 stop alert
-LisaCalc no ha reconocido el carácter que acaba de escribir.
+LisaGraph no ha reconocido el carácter que acaba de escribir.
 ^L^LVuelva a escribir el carácter.
 ;;;;;;;;;;
 ;A unrecogizable character appeared in the formula.
 ;;;;;;;;;;
 
 5009 stop alert
-LisaCalc no entiende ^1 y ^2 en el orden en que aparecen.
+LisaGraph no entiende ^1 y ^2 en el orden en que aparecen.
 ^L^LCompruebe si hay errores en lo que ha escrito.
 ;;;;;;;;;;
 ;The order certain keywords was not correct.  For example: A '*'  cannot
@@ -939,7 +919,7 @@ Falta unas comillas en un valor de texto o de fecha de la fórmula que ha escrit
 ;;;;;;;;;;
 
 5012 stop alert
-LisaCalc no entiende la fórmula.  Divídala poniendo
+LisaGraph no entiende la fórmula.  Divídala poniendo
 partes de ella en celdas distintas.
 ;;;;;;;;;;
 ;Displayed if the user entered a formula that cannot be parsed in order to build
@@ -948,362 +928,145 @@ partes de ella en celdas distintas.
 ;worded similar to alert 15011 which is a similar meesage but generated differently.
 ;;;;;;;;;;
 
-10000 note loud+alert
-LisaCalc no ha podido terminar el cálculo en 30 segundos.  Puede que algunos valores no se
-hayan calculado bien.
-^L^LPara asegurarse de que los valores son correctos, elija Calcular ahora en el menú Calcular.
-;;;;;
-;Displayed when LisaCalc is in "Calculate Automatically" mode and the recalculation
-;takes longer than 30 seconds.  Since the calculation was stopped prematurely,
-;some of the values will not have calculated completely.  To insure that the
-;values are correct, the user should do a "Calculate Now".
-;;;;;;;;;;
+20000 note alert
+Un dato que ha indicado es menor que el mínimo del eje Y que ha fijado.  LisaGraph
+elegirá un mínimo razonable para el eje Y.
+;;;;;;;Alerts for BG only are 20000-32767;;;;;;;;
+;Called from BG1B/RecalcYAxis
 
-10001 note loud+alert
-LisaCalc no ha podido terminar el cálculo en 30 segundos.  Hay referencias circulares
-en el documento.  Puede que algunos valores no se hayan calculado bien.
-^L^LPara asegurarse de que los valores son correctos, elija Calcular ahora en el menú Calcular.
-;;;;;
-;Displayed when LisaCalc is in "Calculate Automatically" mode and the recalculation
-;takes longer than 30 seconds.  Since the calculation was stopped prematurely,
-;some of the values will not have calculated completely.  To insure that the
-;values are correct, the user should do a "Calculate Now".
-;;;;;;;;;;
+20001 note alert
+Un dato que ha indicado es mayor que el máximo del eje Y que ha fijado.  LisaGraph
+elegirá un máximo razonable para el eje Y.
+;Y-axis maximum is too low. Called from BG1B/RecalcYAxis
 
-10002 note alert
-No hay celdas marcadas con un círculo debajo de la selección.
-;;;;;;;;;;
-;Displayed when the user does a "Find Next Circled Value" and there were not
-;any values missing from the point of the current selection.
-;;;;;;;;;;
+20003 note alert
+El incremento del eje Y que ha indicado amontonaría los valores del eje.  LisaGraph
+elegirá un incremento mayor para el eje Y.
+; Called from L:BG1B/RecalcYAxis
 
-10003 note alert
-No se ha encontrado «^1» debajo de la selección.
-;;;;;;;;;;
-;Displayed when the user does a "Find Same" and the find string could not
-;be found from the point of the current selection.
-;;;;;;;;;;
+20005 note alert
+Un dato que ha indicado es menor que el mínimo del eje X que ha fijado.  LisaGraph
+elegirá un mínimo razonable para el eje X.
+;Called from BG1B/RecalcXAxis
 
-10004 stop soft; soft+alert
-No puede escribir mientras se muestran las fórmulas o la página.
-^L^LPara introducir valores, elija No ver las páginas en el menú Página
-o Ver solo los valores en el menú Calcular.
-;;;;;;;;;;
-;If LisaCalc is in "Show Formulas & Values" mode, the user is not allowed to
-;change the worksheet by typing.
-;;;;;;;;;;
+20006 note alert
+Un dato que ha indicado es mayor que el máximo del eje X que ha fijado.  LisaGraph
+elegirá un máximo razonable para el eje X.
+;X axis maximum is too low. Called from BG1B/RecalcXAxis
 
-10005 note alert
-LisaCalc ha interrumpido el cálculo porque ha pulsado Apple-punto.  Puede que algunos
-valores no se hayan calculado bien.^L^L
-Para asegurarse de que los valores son correctos, elija Calcular ahora en el menú Calcular.
-;;;;;;;;;;
-;Displayed when the user stops the recalculation by using the command shift
-;period.  Since the recalculation was stopped prematurely, some of the values
-;will not have calculated completely.  To insure that the values are correct,
-;the user should do a "Calculate Now".
-;;;;;;;;;;
+20007 note alert
+El incremento del eje X que ha indicado amontonaría las etiquetas del eje.  LisaGraph
+elegirá un incremento mayor para el eje X.
+; Called from L:BG1B/RecalcXAxis
 
-10006 note alert
-LisaCalc ha interrumpido el cálculo porque ha pulsado Apple-punto.^L^LPuede que algunos
-valores no se hayan calculado bien por la referencia circular del documento.^L^L
-Para encontrar la referencia circular, elija Marcar celdas en el menú Calcular y marque
-las celdas que forman parte de una referencia circular.^L^L
-Para asegurarse de que los valores son correctos, elija Calcular ahora en el menú Calcular.
-;;;;;;;;;;
-;Displayed when the user stops the recalculation by using the command shift
-;period.  Since the recalculation was stopped prematurely, some of the values
-;will not have calculated completely.  To insure that the values are correct,
-;the user should do a "Calculate Now".
-;;;;;;;;;;
+20011 stop alert
+El origen del eje Y que ha indicado es menor que el mínimo del eje Y que ha fijado.  LisaGraph
+elegirá un origen razonable para el eje Y.
+;from BG1.0/BGYAxCk
 
-10007 stop alert
-LisaCalc no puede terminar el cálculo porque no queda memoria
+20012 stop alert
+El máximo del eje Y que ha indicado es menor o igual que el mínimo del eje Y que ha fijado.  LisaGraph
+elegirá un máximo razonable para el eje Y.
+;from BG1.0/BGYAxCk
+
+20013 stop alert
+El máximo del eje Y que ha indicado es menor que el origen del eje Y que ha fijado.  LisaGraph
+elegirá un máximo razonable para el eje Y.
+;from BG1.0/BGYAxCk
+
+20014 stop alert
+El origen del eje X que ha indicado es menor que el mínimo del eje X que ha fijado.  LisaGraph
+elegirá un origen razonable para el eje X.
+;from BG1.0/BGYAxCk
+
+20015 stop alert
+El máximo del eje X que ha indicado es menor o igual que el mínimo del eje X que ha fijado.  LisaGraph
+elegirá un máximo razonable para el eje X.
+;from BG1.0/BGYAxCk
+
+20016 stop alert
+El máximo del eje X que ha indicado es menor que el origen del eje X que ha fijado.  LisaGraph
+elegirá un máximo razonable para el eje X.
+;from BG1.0/BGYAxCk
+
+20018 note alert
+Antes de modificar, haga una selección.
+;called from L:BG1.0/DoBGEdits
+
+20019 note alert
+Antes de pegar, haga una selección.
+;called from L:BG1.0/DoBGEdits
+
+20021 stop soft; medium; loud+alert
+LisaGraph no tiene en cuenta las teclas Intro, Tabulador, Retorno y de flecha cuando
+la selección está en un texto de la vista del gráfico.
+;called from L:Ttl/BGKey
+
+20022
+Título del gráfico
+; default menu titles start here
+
+20023
+Subtítulo
+
+20024
+Título del eje Y
+
+20025
+Título del eje X
+
+20026
+Nota al pie
+
+20027
+Leyenda
+
+20028 stop alert
+LisaGraph no puede dibujar el gráfico porque no queda memoria
 suficiente.^L^L
-Quizá pueda dejar más memoria libre.  Consulte el manual del Lisa Office System, Apéndice
-A, Mensajes de error del Office System, en «Memoria insuficiente».
-;;;;;;;;;;
-;Displayed if during the recalculation, LisaCalc runs out of memory for saving
-;the calculated results.  Since the calculation was stopped prematurely,
-;some of the values will not have calculated completely.
-;;;;;;;;;;
+Quizá pueda dejar memoria libre para recuperar la imagen del documento.  Consulte
+el manual del Lisa Office System, Apéndice A, Mensajes de error del Office System,
+en «Memoria insuficiente».
+;called from L:BG1A/NewDataRec
 
-10008 stop alert
-LisaCalc no puede terminar el cálculo porque no queda
-espacio suficiente en el disco.^L^L
-Quizá pueda dejar más espacio en el disco.  Consulte el
-manual del Lisa Office System, Apéndice A, Mensajes de error del Office System,
-en «Espacio insuficiente en el disco».
-;;;;;;;;;;
-;Displayed if during the recalculation, LisaCalc runs out of disk space for saving
-;the calculated results.  Since the calculation was stopped prematurely,
-;some of the values will not have calculated completely.
-;;;;;;;;;;
+20029 stop alert
+LisaGraph no puede registrar la anotación que ha introducido porque no queda
+memoria suficiente.^L^L
+Quizá pueda dejar memoria libre para hacer más cambios en el documento.  Consulte
+el manual del Lisa Office System, Apéndice A, Mensajes de error del Office System,
+en «Memoria insuficiente».
+;called from L:Ttl
 
-10010 note alert
-No hay celdas sin datos en el documento.
+20031 stop alert
+Antes de copiar, seleccione al menos un carácter.
+;called from L:BG1.0/doBGCopy
 
-10011 note alert
-No hay celdas invisibles en el documento.
-
-10012 note alert
-No hay celdas que formen parte de un movimiento en el documento.
-
-10013 note alert
-No hay celdas protegidas en el documento.
-
-10014 note alert
-No hay celdas que dependan de la selección en el documento.
-
-10015 note alert
-No hay celdas que formen parte de una referencia circular en el documento.
-
-15001 stop alert
-Hay un paréntesis izquierdo sin pareja en la fórmula que ha introducido.
-^L^LBusque un paréntesis izquierdo de más o añada el paréntesis derecho que falta.
-;;;;;;;;;;
-;The formula being entered is missing a right parenthesis.
-;;;;;;;;;;
-
-15002 stop alert
-Faltan los argumentos de la función que ha introducido.
-;;;;;;;;;;
-;A function in the formula does not have any arguments.
-;;;;;;;;;;
-
-15003 stop alert
-No puede usar la constante ^1 en este lugar.
-;;;;;;;;;;
-;The constant entered is not allowed in the formula at that location.
-;For example:  cell & result are not allowed outside of the search function.
-;;;;;;;;;;
-
-15004 stop alert
-Falta uno de los operandos de ^1 en la fórmula que ha introducido.
-;;;;;;;;;;
-;One of the binary operators (i.e., +-*/ and or ...) is missing either its
-;left or right hand operand.
-;
-; ^1 = operand (i.e., + - / *)
-;
-;;;;;;;;;;
-
-15005 stop alert
-Un grupo de coordenadas no puede ser argumento de la función ^1 en este lugar.
-;;;;;;;;;;
-;Displayed if the expected argument for the given function was not correct.
-;In this case an expression was expected when a coordinate range was given.
-;
-; ^1 = the name of the offending function (i.e., sum, average, if, count, ...)
-;
-;;;;;;;;;;
-
-15006 stop alert
-La función ^1 necesita un grupo de coordenadas como argumento en este lugar.
-;;;;;;;;;;
-;Displayed if the expected argument for the given function was not correct.
-;In this case a coordinate range was expected when an expression was given.
-;
-; ^1 = the name of the offending function (i.e., sum, average, if, count, ...)
-;
-;;;;;;;;;;
-
-15007 stop alert
-La función ^1 tiene demasiados argumentos.
-;;;;;;;;;;
-;For the given function, too many arguments were present.
-;
-; ^1 = the name of the offending function (i.e., sum, average, if, count, ...)
-;
-;;;;;;;;;;
-
-15008 stop alert
-La función ^1 no tiene argumentos suficientes.
-;;;;;;;;;;
-;There was not enough arguments for the given function.
-;
-; ^1 = the name of the offending function (i.e., sum, average, if, count, ...)
-;
-;;;;;;;;;;
-
-15009 stop alert
-No puede usar el separador de argumentos para separar números en una fórmula.
-;;;;;;;;;;
-;Although the user is allowed to type in values with commas inserted (i.e., 1,234.00)
-;and also allowed to format values with commas,  numbers with commas are not allowed
-;in formulas.  The main reason is because numbers with commas would present a problem
-;when used with functions (i.e.,sum(1,234 , 999))
-;;;;;;;;;;
-
-15010 note alert
-La fórmula que acaba de introducir hace referencia a sus propias coordenadas, lo que
-crea una referencia circular.
-;;;;;;;;;;
-;A simple check is made when the user enters a formula to insure that the cell
-;which the user was entering into is not referenced by the formula.
-;;;;;;;;;;
-
-15011 stop alert
-LisaCalc no entiende la fórmula.  Divídala poniendo
-partes de ella en celdas distintas.
-;;MC; Should be very rare.
-;;;;;;;;;;
-;Displayed if the user entered a formula that cannot be translated entirely into
-;the internal form.  This should never happen since the user is limited in the
-;number of characters that can be entered for a formula.  This message should be
-;worded similar to alert 5012 which is a similar message but generated differently.
-;;;;;;;;;;
-
-15012 stop alert
-Hay un paréntesis derecho sin pareja en la fórmula que ha introducido.
-^L^LBusque un paréntesis derecho de más o añada el paréntesis izquierdo que falta.
-;;;;;;;;;;
-;The formula being entered is missing a left parenthesis.
-;;;;;;;;;;
-
-15013 stop alert
-No puede usar la función ^1 dentro de la función ^2.
-;;;;;;;;;;
-;The user is not allowed` nest certain functions.
-;;;;;;;;;;
-
-15014 stop alert
-El grupo de celdas para el resultado de la función ^1 no es correcto.^L^L
-El grupo del resultado debería haber sido ^2.
-;;;;;;;;;;
-;There was not enough rows or columns for the given function result.
-;
-; ^1 = the name of the offending function (i.e., sum, average, if, count, ...)
-;
-;;;;;;;;;;
-
-15015 stop alert
-La función ^1 solo admite ^2 columnas de datos.
-;;;;;;;;;;
-;There was not enough rows or columns for the given function result.
-;
-; ^1 = the name of the offending function (i.e., sum, average, if, count, ...)
-;
-;;;;;;;;;;
-
-15016 stop alert
-La función ^1 no admite grupos en los que el número de filas no sea igual
-al número de columnas.
-;;;;;;;;;;
-;There was cannot handle non-square rages of data.
-;
-; ^1 = the name of the offending function (i.e., sum, average, if, count, ...)
-;
-;;;;;;;;;;
+20032 stop alert
+Antes de escribir, seleccione texto o ponga un punto de inserción.
+;called from L:Ttl/BGKey
 
 0
 
 2
 Archivo/Imprimir
-Apartar todo
-Apartar
--
-Guardar y retirar
-Guardar y seguir
-Volver a la versión anterior
--
-Imprimir tal cual
-Imprimir la selección
-Formato para la impresora ...
-Imprimir ...
-Controlar la impresora ...
 
 3
 Edición
-Deshacer el último cambio
-Recuperar la entrada anterior
--
-Cortar/X
-Copiar/C
-Pegar/V
-Pegar ajustando ...
-Pegar valores
--
-Borrar las entradas
--
-Insertar en blanco
--
-Seleccionar todo el documento/A
 
 4
 Estilo
-Moderna
-Clásica
--
- 8 puntos, 20 cpp
- 8 puntos, 15 cpp
-10 puntos, 12 cpp
-12 puntos, 10 cpp
--
-Ver a tamaño real
-Ver letra pequeña
-Ver letra mediana
-Ver letra grande
 
 5
 Página
-Anchos de columna ...
--
-Insertar salto de página
-Quitar los saltos de página
--
-Ver las páginas
-No ver las páginas
--
-Opciones de impresión ...
-Información ...
 
 6
 Formato
-Texto izda./Números dcha.
-Alinear a la izquierda/L
-Centrar/K
-Alinear a la derecha/R
-Relleno
--
-Decimales flotantes
-Sin decimales
-Decimales fijos ...
-Científico ...
-1.234,56 Pts
- 1.234,56
-1234,56 Pts
-  1234,56
-1.235 Pts
- 1.235
-1235 Pts
-  1235
 
 7
 Proteger
-Desproteger
-Proteger fórmulas y valores
-Proteger solo las fórmulas
--
-Invisible
-Visible
 
 8
 Calcular
-Calcular automáticamente
-Calcular manualmente
-Calcular ahora
--
-Ver fórmulas y valores
-Ver solo los valores
--
-Marcar celdas ...
-Buscar la siguiente marcada/n
--
-Buscar qué.../w
-Buscar la siguiente/f
--
-Ayuda de funciones ...
 
 9
 Archivo/Imprimir
@@ -1317,10 +1080,10 @@ SummaryAlerts
 elegir un elemento del menú Archivo/Imprimir
 elegir un elemento del menú Edición
 elegir un elemento del menú Estilo
-elegir un elemento del menú Página
-elegir el elemento del menú Formato
-elegir un elemento del menú Proteger
-elegir un elemento del menú Calcular
+cambiar un elemento del menú Página
+cambiar un elemento del menú Formato
+elegir un elemento del menú Gráfico
+elegir un elemento del menú Personalizar
 elegir un elemento del menú Archivo/Imprimir
 
 11
@@ -1345,8 +1108,8 @@ pasar de un campo a otro del cuadro de diálogo
 13
 BuzzWords
 Insertar en blanco
-Insertar filas en blanco ...
-Insertar columnas en blanco ...
+Insertar fila en blanco
+Insertar columna en blanco
 Igual
 Relativo
 Ancho de columna--número de caracteres:
@@ -1356,8 +1119,15 @@ fórmula
 cuadro de diálogo
 Apartar
 Página
-Insertar filas en blanco--número de filas:
-Insertar columnas en blanco--número de columnas:
+Mínimo:
+Origen:
+Máximo:
+Incremento:
+Eje X:
+Eje Y:
+Sin usar
+Automático
+Escriba un número o la palabra «Automático».
 
 14
 StatusView
@@ -1370,14 +1140,154 @@ Valor (fecha):
 Valor (parte fecha):
 Valor (vacío):
 Celda:
-seleccionar el panel Fórmula/m
+seleccionar el panel Fórmula
 seleccionar el panel Celdas/g
-|M Fórmula:
+Fórmula
 |G Celdas:
-Valor (página):
+Página
+Gráfico
+Tabla
+Tal cual
+Imprimir
 
 15
 Debug
+
+16
+Archivo/Imprimir
+Apartar todo
+Apartar
+-
+Guardar y retirar
+Guardar y seguir
+Volver a la versión anterior
+-
+Imprimir
+Formato para la impresora ...
+Imprimir la tabla ...
+Imprimir el gráfico ...
+Controlar la impresora ...
+
+17
+Edición
+Deshacer el último cambio
+Recuperar la entrada anterior
+-
+Cortar/X
+Copiar/C
+Pegar/v
+-
+Borrar las entradas
+-
+Insertar en blanco
+-
+Seleccionar toda la tabla
+Seleccionar todo el gráfico/A
+
+18
+Estilo
+Texto normal/P
+Subrayado/U
+Negrita/B
+Cursiva/I
+Hueca
+Sombreada
+-
+Moderna
+Clásica
+-
+ 8 puntos, 20 cpp
+ 8 puntos, 15 cpp
+10 puntos, 12 cpp
+12 puntos, 10 cpp
+12 puntos
+14 puntos
+18 puntos
+24 puntos
+
+19
+Página
+Anchos de columna ...
+-
+Gráfico de página entera
+Media página
+Un tercio de página
+Un cuarto de página
+-
+Ver a tamaño real
+Reducir para que quepa
+
+20
+Formato
+Texto izda./Números dcha.
+Alinear a la izquierda/L
+Centrar/K
+Alinear a la derecha/R
+-
+Decimales flotantes
+Sin decimales
+Decimales fijos ...
+Científico ...
+1.234,56 EUR
+ 1.234,56
+1234,56 EUR
+  1234,56
+1.235 EUR
+ 1.235
+1235 EUR
+  1235
+
+21
+Gráfico
+Barras
+Líneas
+Dispersión
+Sectores
+Barras apiladas
+Barras macizas
+Area
+
+22
+Personalizar
+Mostrar la cuadrícula
+Ocultar la cuadrícula
+-
+Mostrar leyendas
+Ocultar leyendas
+-
+Intervalo del eje Y ...
+Intervalo del eje X ...
+-
+Mostrar como barras
+Mostrar como líneas
+-
+Mostrar la regresión
+Ocultar la regresión
+-
+Mostrar los puntos
+Ocultar los puntos
+
+23
+Estilo
+Texto normal/P
+Subrayado/U
+Negrita/B
+Cursiva/I
+Hueca
+Sombreada
+-
+Moderna
+Clásica
+-
+ 8 puntos, 20 cpp
+ 8 puntos, 15 cpp
+10 puntos, 12 cpp
+12 puntos, 10 cpp
+-
+Ver a tamaño real
+Ver letra pequeña
+Ver letra mediana
+Ver letra grande
 
 0
 

@@ -1,71 +1,71 @@
 200 stop alert
-The Lisa is having technical difficulties.  The system will restart.
+El Lisa tiene dificultades técnicas.  El sistema se reiniciará.
 ^L^L
-If the problem recurs, refer to the Lisa Office System manual,
-Appendix A, Office System Error Messages, under System Restart.
+Si el problema se repite, consulte el manual del Lisa Office System,
+Apéndice A, Mensajes de error del Office System, en «Reinicio del sistema».
 ^L^L
-If you report this difficulty, please mention the number ^1^2.
+Si informa de este problema, indique el número ^1^2.
 ; A non-recoverable Filer error was detected.
 ; 1) Filer err, 2) Low-level err from os, database, etc.
 ; References:
 ;   FGlobals.SysErr
 
 201 ask alert
-The Lisa is having technical difficulties.  You may continue at your
-own risk by clicking Continue.  To restart The Lisa, click Restart.
+El Lisa tiene dificultades técnicas.  Puede continuar por su
+cuenta y riesgo haciendo clic en Continuar.  Para reiniciar el Lisa, haga clic en Reiniciar.
 ^L^L
-If the problem recurs, refer to the Lisa Office System manual,
-Appendix A, Office System Error Messages, under System Restart.
+Si el problema se repite, consulte el manual del Lisa Office System,
+Apéndice A, Mensajes de error del Office System, en «Reinicio del sistema».
 ^L^L
-If you report this difficulty, please mention the number ^1^2.
-^!Restart^?Continue
+Si informa de este problema, indique el número ^1^2.
+^!Reiniciar^?Continuar
 ; A possibly non-fatal Filer error was detected.
 ; 1) Filer err, 2) Low-level err from os, database, etc.
 ; References:
 ;   FGlobals.SysErr
 
 202 wait alert
-The Lisa is turning off.
+El Lisa se está apagando.
 ^L^L
-WARNING: If you intend to turn the disk off, wait until the light in the Lisa's on-off
-button goes off.
+ATENCION: si va a apagar el disco, espere a que se apague la luz del botón de
+encendido del Lisa.
 ^L^L
-You may be able to terminate the operation by holding
-down the Apple key while you type a period.
+Puede que consiga detener la operación manteniendo
+pulsada la tecla Apple mientras escribe un punto.
 ; User pushed the power off button. Filer is shutting down the system.
 ; References:
 ;   FVolCtrl.PowerItDown (1902)
 
 203 stop alert
-The Lisa is having technical difficulties accessing ^1 on ^2.
+El Lisa tiene dificultades técnicas para acceder a ^1 en ^2.
 ^L^L
-Refer to the Lisa Office System manual, Appendix A, Office System Error Messages,
-under Difficulty Opening Document.
+Consulte el manual del Lisa Office System, Apéndice A, Mensajes de error del Office System,
+en «Dificultad para abrir un documento».
 ; Create/Copy/Move a document. OS cannot read from the source diskfile.
 ; 1) document name, 2) disk name.
 ; References:
 ;   FDocCtrl.TellUserWhy (2726) error fCantRead
 
 204 stop alert
-The Lisa is having technical difficulties writing ^1 to ^2.
+El Lisa tiene dificultades técnicas para escribir ^1 en ^2.
 ^L^L
-You may be able to save the document on another disk.  Refer to the Lisa
-Office System manual, Appendix A, Office System Error Messages, under
-Difficulty Saving Document.
+Quizá pueda guardar el documento en otro disco.  Consulte el manual del Lisa
+Office System, Apéndice A, Mensajes de error del Office System, en
+«Dificultad para guardar un documento».
 ; Create/Copy/Move a document. OS cannot write to the destination diskfile.
 ; 1) document name, 2) disk name.
 ; References:
 ;   FDocCtrl.TellUserWhy (2732) error fCantWrite
 
 205 stop alert
-The Lisa cannot place ^1 on ^2 because either there is not enough room or there are too
-many documents on the disk.
+El Lisa no puede poner ^1 en ^2 porque no hay espacio suficiente o hay demasiados
+documentos en el disco.
 ^L^L
-You can make more room on ^2 by discarding some old, outdated
-documents or by moving some documents to another disk.
+Puede dejar más espacio en ^2 tirando documentos antiguos que ya no
+necesite o moviendo algunos documentos a otro disco.
 ^L^L
-Refer to the Lisa Office System manual, Appendix A, Office System Error Messages, under
-Insufficient Room on Disk.
+Consulte el manual del Lisa Office System, Apéndice A, Mensajes de error del Office System, en
+«Espacio insuficiente en el disco».
 ; Create/Copy/Move a document. No room on the destination disk.
 ; 1) document name, 2) disk name.
 ; References:
@@ -73,11 +73,11 @@ Insufficient Room on Disk.
 ;   FDocCtrl.XferObj (2947) error fNoSpace while back up in progress
 
 206 stop alert
-The Lisa is having technical difficulties displaying this many documents.  Try
-putting away some documents that are open or have been opened since you started up.
+El Lisa tiene dificultades técnicas para mostrar tantos documentos.  Pruebe a
+retirar algunos documentos que estén abiertos o que haya abierto desde que arrancó.
 ^L^L
-If the problem recurs, refer to the Lisa Office System manual, Appendix A,
-Office System Error Messages, under Insufficient Memory.
+Si el problema se repite, consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Memoria insuficiente».
 ; Pull, Mount. Window manager limit of 20(?) windows or OS needs memory.
 ; References:
 ;   FDocCtrl.TellUserWhy (2743) error fNoMemory
@@ -86,34 +86,34 @@ Office System Error Messages, under Insufficient Memory.
 
 
 207 wait alert
-The Lisa is restarting.
+El Lisa se está reiniciando.
 ; Following alert 200.
 ; References:
 ;   Desk.LastWishes
 
 208 stop alert
-^1 cannot be closed because there is not enough room left on ^2.
+No se puede cerrar ^1 porque no queda espacio suficiente en ^2.
 ^L^L
-You may be able to make more room on ^2 by discarding some old, outdated documents
-or by moving some documents to another disk.
+Quizá pueda dejar más espacio en ^2 tirando documentos antiguos que ya no necesite
+o moviendo algunos documentos a otro disco.
 ^L^L
-Refer to the Lisa Office System manual, Appendix A, Office System Error Messages, under
-Insufficient Room on Disk.
+Consulte el manual del Lisa Office System, Apéndice A, Mensajes de error del Office System, en
+«Espacio insuficiente en el disco».
 ; Put Back/Twiggy button. Tool ran out of disk space while closing doc's diskfiles.
 ; 1) doc name, 2) disk name.
 ; References:
 ;   FDocCtrl.TellUserWhy (2751) error fNoSpace while putting doc away.
 
 209 ask alert
-^1 could not do as you asked.
+^1 no ha podido hacer lo que ha pedido.
 ^L^L
-You might try to turn off the Lisa or revert to the previous version of the
-document.  As a last resort, the Lisa can force the tool to release the document, but
-this will probably damage the document; it might already be damaged.
+Puede probar a apagar el Lisa o a volver a la versión anterior del
+documento.  Como último recurso, el Lisa puede obligar a la herramienta a soltar el documento, pero
+probablemente lo dañará; puede que ya esté dañado.
 ^L^L
-Refer to the Lisa Office System manual, Appendix A, Office System Error Messages,
-under Damaged Document.
-^!Cancel^?Release Doc
+Consulte el manual del Lisa Office System, Apéndice A, Mensajes de error del Office System,
+en «Documento dañado».
+^!Cancelar^?Soltar doc.
 ; Put Back/Twiggy button. Tool detected inconsistencies or crashed while closing doc.
 ; 1) tool name.
 ; References:
@@ -122,7 +122,7 @@ under Damaged Document.
 210 wait alert
 ^1  7/7
 ^L^L
-Office System ^2 (Versión española, primera prueba)
+Office System ^2
 ^L^L
 ^31983, 1984  ^4apple computer, inc.
 ; Booting up.
@@ -131,22 +131,22 @@ Office System ^2 (Versión española, primera prueba)
 ;   Filer.Initialization (4096) booting up the Filer, initing various intrinsics
 
 211 ask alert
-The ^1 is not in the standard Lisa Office System format.  Do you want to:
+El ^1 no tiene el formato normal del Lisa Office System.  ¿Qué desea hacer?
 ^L^L
-Cancel^L
-Click this if you don't want to use this disk.
+Cancelar^L
+Haga clic aquí si no quiere usar este disco.
 ^L^L
-Continue^L
-Click this if you have Lisa tools that can handle disks
-in non-Lisa format.
+Continuar^L
+Haga clic aquí si tiene herramientas del Lisa que admiten discos
+con formato distinto del Lisa.
 ^L^L
-Repair^L
-Click this to put a Lisa disk back in order.  Work on the disk will not be erased.
+Reparar^L
+Haga clic aquí para poner en orden un disco del Lisa.  No se borrará el trabajo del disco.
 ^L^L
-Initialize^L
-Click this to erase the disk and reformat it to the standard Lisa format.  Work
-stored on the disk will be erased.
-^!Cancel^?Continue^?Repair^?Initialize
+Inicializar^L
+Haga clic aquí para borrar el disco y darle de nuevo el formato normal del Lisa.  Se borrará
+el trabajo guardado en el disco.
+^!Cancelar^?Continuar^?Reparar^?Inicializar
 ; Diskette inserted. Filer could not open its catalog or system crashed when disk was
 ;                    last mounted.
 ; 1) device name.
@@ -154,17 +154,17 @@ stored on the disk will be erased.
 ;   FVolCtrl.JustMount (627) Error opening catalog
 
 212 note alert
-The Lisa did not repair the ^1.  You will have to restart using the
-Office System 1 diskette.  Refer to the Lisa Office System manual, Chapter 8,
-Troubleshooting, under Disk Repair.
+El Lisa no ha reparado el ^1.  Tendrá que reiniciar con el disquete
+Office System 1.  Consulte el manual del Lisa Office System, capítulo 8,
+Solución de problemas, en «Reparación del disco».
 ; Attempt to repair a broken boot disk failed or user said cancel to 247.
 ; 1) device name.
 ; References:
 ;   FVolCtrl.InitVolCtrl (1808) Error opening cat on boot disk, was not repaired
 
 213 ask alert
-Do you want to reuse the disk?
-^!Don't Reuse^?Reuse
+¿Desea volver a usar el disco?
+^!No reutilizar^?Reutilizar
 ; Back up. Back up to a fixed disk has failed.
 ; References:
 ;   FVolCtrl.AnotherDiskette (280) Failure backingup disk to disk.
@@ -176,7 +176,7 @@ Do you want to reuse the disk?
 ;   FVolCtrl.JustMount (683) OS Mount err 606,1197. Bad formatting
 
 215 wait alert
-The Lisa is initializing the ^1.
+El Lisa está inicializando el ^1.
 ; User responded affirmatively to 214.
 ; 1) device name
 ; References:
@@ -184,7 +184,7 @@ The Lisa is initializing the ^1.
 ;   FVolCtrl.JustMount (726) OS Mount err, user said to initialize - alert 222
 
 216 stop alert
-You will have to open ^1 and then put it away through the File/Print menu.
+Tendrá que abrir ^1 y después retirarlo con el menú Archivo/Imprimir.
 ; PutBack/in/copy an open document. App says it may be inconsistent.
 ; User must open the window and force consistency.
 ; 1) doc name
@@ -192,16 +192,16 @@ You will have to open ^1 and then put it away through the File/Print menu.
 ;   FDocCtrl.TellUserWhy (2737) error fDirtyDoc
 
 217 stop alert
-The Lisa was unable to do as you asked.
+El Lisa no ha podido hacer lo que ha pedido.
 ; Received an 'internal error' from a tool but there is no info about what was
 ; being done.
 
 218 stop alert
-The Lisa cannot use the ^1.  The disk might be damaged or the disk drive might
-not be working.
+El Lisa no puede usar el ^1.  Puede que el disco esté dañado o que la unidad
+no funcione.
 ^L^L
-Refer to the Lisa Office System manual, Appendix A, Office System Error Messages, under Disk
-Drive Problems.
+Consulte el manual del Lisa Office System, Apéndice A, Mensajes de error del Office System, en
+«Problemas con la unidad de disco».
 ; Disk could not be initialized.
 ; 1) device name.
 ; References:
@@ -212,15 +212,15 @@ Drive Problems.
 ;   FVolCtrl.GetNextDiskette (1755) Could not get a diskette from user for unexpected reason.
 
 219 ask alert
-The Lisa cannot initialize the ^1 for use by the Lisa Office System.
+El Lisa no puede inicializar el ^1 para el Lisa Office System.
 ^L^L
-Click Cancel if you don't want to use this disk.
+Haga clic en Cancelar si no quiere usar este disco.
 ^L^L
-Click Continue to set the disk aside.
+Haga clic en Continuar para apartar el disco.
 ^L^L
-Refer to the Lisa Office System manual, Appendix A, Office System Error Messages,
-under Damaged Disk.
-^?Cancel^!Continue
+Consulte el manual del Lisa Office System, Apéndice A, Mensajes de error del Office System,
+en «Disco dañado».
+^?Cancelar^!Continuar
 ; Broken disk was not repaired.
 ; 1) device name
 ; References:
@@ -228,15 +228,15 @@ under Damaged Disk.
 ;   FVolCtrl.RepairVol (2028) Filer catalog could not be repaired
 
 220 ask alert
-The Lisa cannot repair the ^1 for use by the Lisa Office System.
+El Lisa no puede reparar el ^1 para el Lisa Office System.
 ^L^L
-Click Cancel if you don't want to use this disk.
+Haga clic en Cancelar si no quiere usar este disco.
 ^L^L
-Click Continue to set the disk aside.
+Haga clic en Continuar para apartar el disco.
 ^L^L
-Refer to the Lisa Office System manual, Appendix A, Office System Error Messages,
-under Damaged Disk.
-^?Cancel^!Continue
+Consulte el manual del Lisa Office System, Apéndice A, Mensajes de error del Office System,
+en «Disco dañado».
+^?Cancelar^!Continuar
 ; Broken disk was not repaired.
 ; 1) device name
 ; References:
@@ -244,8 +244,8 @@ under Damaged Disk.
 ;   FVolCtrl.RepairVol (2028) Filer catalog could not be repaired
 
 221 wait alert
-The Lisa is repairing the ^1.  When the icons reappear, some may have returned
-to former locations.
+El Lisa está reparando el ^1.  Cuando vuelvan a aparecer los iconos, puede que algunos
+hayan vuelto a sus posiciones anteriores.
 ; Attempting to repair a broken disk.
 ; 1) device name
 ; References:
@@ -261,34 +261,34 @@ to former locations.
 ;   FVolCtrl.JustMount (721) Unexpected OS Mount err. Ask user what to do
 
 223 ask alert
-The ^1 tool is having technical difficulties displaying ^2.
+La herramienta ^1 tiene dificultades técnicas para mostrar ^2.
 ^L^L
-Would you like the tool to attempt to redisplay it?
+¿Desea que la herramienta intente mostrarlo de nuevo?
 ^L^L
-Refer to the Lisa Office System manual, Appendix A, Office System Error Messages,
-under Tool Failure.
-^?Don't Redisplay^?Redisplay
+Consulte el manual del Lisa Office System, Apéndice A, Mensajes de error del Office System,
+en «Fallo de una herramienta».
+^?No mostrar^?Mostrar
 ; Tool crash. Filer has cleaned up and reclaimed associated doc windows.
 ; 1) tool name, 2) doc name
 ; References:
 ;   FDocCtrl.SonTerminated (2558) Tool died unexpectedly.
 
 225 wait alert
-The Lisa must shut down ^1 before the ^2 can be released.  This
-might cause some windows to go blank, but nothing should be damaged.
+El Lisa debe cerrar ^1 antes de poder liberar el ^2.  Puede
+que algunas ventanas se queden en blanco, pero no debería dañarse nada.
 ; Unmounting a disk that has open diskfiles.
 ; 1) process/tool name, 2) device name
 ; References:
 ;   FVolCtrl.UnmountVol (923) A process has an open diskfile on disk being unmounted
 
 228 ask alert
-WARNING: Everything on ^1, the ^2, is about to be erased.  Do you really want
-this to happen?
+ATENCION: se va a borrar todo el contenido de ^1 (^2).  ¿Seguro que desea
+hacerlo?
 ^L^L
-If you want to leave things as they are now, click Cancel.
+Si quiere dejar las cosas como están, haga clic en Cancelar.
 ^L^L
-Once you click Erase, you will not be able to change your mind, even by choosing Undo.
-^!Cancel^?Erase
+Una vez que haga clic en Borrar, no podrá cambiar de idea, ni siquiera eligiendo Deshacer.
+^!Cancelar^?Borrar
 ; Disk reinitialization.
 ; 1) name of disk.
 ; 2) user name of device.
@@ -298,52 +298,52 @@ Once you click Erase, you will not be able to change your mind, even by choosing
 ;   Filer.EraseDisk (3004) User invoked Disk.Erase menu item
 
 229 caution ok alert
-Please insert the next diskette into the ^1 drive.
+Introduzca el siguiente disquete en la unidad ^1.
 ; disk backup/restore to/from diskettes.
 ; 1) UPPER or LOWER.
 ; References:
 ;   FVolCtrl.AskForDiskette (291) Requesting subsequent diskette during backup/restore
 
 230 ask alert
-You are about to discard the master copy of the ^1 tool.
+Va a tirar el original de la herramienta ^1.
 ^L^L
-Do you really want to do this?
-^!Keep^?Discard
+¿Seguro que desea hacerlo?
+^!Conservar^?Tirar
 ; Shredding the master copy of a tool.
 ; References:
 ;   Filer.MoveToTrash () User placed tool icon in trash.  It is the master copy
 
 231 ask alert
-The Lisa cannot complete the backup operation.
+El Lisa no puede terminar la copia de seguridad.
 ^L^L
-Would you like to try again?
-^!Cancel^?Retry
+¿Desea volver a intentarlo?
+^!Cancelar^?Reintentar
 ; Backup between two identical media failed.
 ; References:
 ;   FVolCtrl.BackupVol (1094) Error during backup. Restart?
 
 232 ask alert
-The last full backup of ^1 was ^2.
+La última copia completa de ^1 es del ^2.
 ^L^L
-To back up only those things that have changed, click
-Changes Only.
-^!Cancel^?Full Backup^?Changes Only
+Para copiar solo lo que ha cambiado, haga clic en
+Solo cambios.
+^!Cancelar^?Copia completa^?Solo cambios
 ; Backup. Asked if the destination media is smaller than the source.
 ; 1) name of source disk, 2) date of last complete back up.
 ; References:
 ;   FVolCtrl.BackupVol (1341) Backingup disk to diskette.
 
 234 wait alert
-The Lisa is erasing the ^1.
+El Lisa está borrando el ^1.
 ; Recycle. Unmounting disk before beginning initialization sequence.
 ; 1) device name.
 ; References:
 ;   Filer.EraseDisk (3009) User invoked Disk.Erase menu item
 
 236 wait alert
-The Lisa is backing up ^1, the ^2, to the ^3.
+El Lisa está haciendo una copia de seguridad de ^1 (^2) en el ^3.
 ^L^L
-To terminate the operation, hold down the Apple key while you type a period.
+Para detener la operación, mantenga pulsada la tecla Apple mientras escribe un punto.
 ; Backup. Transferring diskfiles from source to destination.
 ; 1) source disk name, 2) source device name, 3) dest device name
 ; References:
@@ -352,34 +352,34 @@ To terminate the operation, hold down the Apple key while you type a period.
 ;   FVolCtrl.BackupVol (1359) BackingUp between identical media.
 
 237 ask alert
-The Lisa cannot copy ^1.  To back up the remaining documents and tools, click Continue.  To
-cancel the backup, click Cancel.
-^?Cancel^!Continue
+El Lisa no puede copiar ^1.  Para copiar los demás documentos y herramientas, haga clic en Continuar.  Para
+cancelar la copia de seguridad, haga clic en Cancelar.
+^?Cancelar^!Continuar
 ; Backup. A diskfile was not transferred. Also see :fd296.
 ; 1) doc/tool name.
 ; References:
 ;   FDocCtrl.XferObj (2971) Backingup. Diskfile could not be copied
 
 238 ask alert
-Do you want to continue this operation?
-^?Cancel^!Continue
+¿Desea continuar con esta operación?
+^?Cancelar^!Continuar
 ; Backup. User did not mount a diskette when asked to or
 ;         a diskfile could not be transferred.
 ; References:
 ;   FVolCtrl.AnotherDiskette (259) BackingUp, user refused to mount requested diskette
 
 239 stop alert
-The ^1 was damaged, and the Lisa is unable to repair it.
+El ^1 estaba dañado y el Lisa no puede repararlo.
 ^L^L
-Refer to the Lisa Office System manual, Appendix A, Office System Error Messages,
-under Damaged Disk.
+Consulte el manual del Lisa Office System, Apéndice A, Mensajes de error del Office System,
+en «Disco dañado».
 ; Error returned from scavenger.  There might be hardware problems.
 ; 1) device name
 ; References:
 ;   FVolCtrl.JustMount (608) Mounting disk, scavenger failed.
 
 241 note alert
-The ^1 has been checked for damage and is now ready to use.
+Se ha comprobado que el ^1 no está dañado y ya se puede usar.
 ; Following scavenging. The scavenger made changes to the disk.
 ; 1) device name
 ; References:
@@ -387,129 +387,129 @@ The ^1 has been checked for damage and is now ready to use.
 ;   FVolCtrl.InitVolCtrl (1828) Mounting boot disk, scavenger altered the disk.
 
 242 ask alert
-The ^1 was in use when the Lisa failed.  Check the disk for damage before continuing so that
-you won't be in danger of losing everything on the disk.
-^?Don't Check^?Check
+El ^1 estaba en uso cuando falló el Lisa.  Compruebe si el disco está dañado antes de continuar
+para no arriesgarse a perder todo lo que contiene.
+^?No comprobar^?Comprobar
 ; Mount.
 ; 1) device name
 ; References:
 ;   FVolCtrl.JustMount (595) OS mount err -1174, system crashed while disk was mounted
 
 243 Note alert
-Since you have decided not to have the disk checked for damage, you should
-make a backup copy before proceeding.
+Como ha decidido no comprobar si el disco está dañado, debería
+hacer una copia de seguridad antes de seguir.
 ; User does not want to run the scavenger.
 ; References:
 ;   FVolCtrl.JustMount (615) User refused scavenging suggested in alert 242.
 
 244 stop alert
-The Lisa cannot check the ^1 for damages because the drive cannot read from or write
-to the disk.
+El Lisa no puede comprobar si el ^1 está dañado porque la unidad no puede leer ni escribir
+en el disco.
 ^L^L
-Try repairing the disk using another Lisa.  If the repair succeeds,
-the drive needs repair.
+Pruebe a reparar el disco en otro Lisa.  Si la reparación funciona,
+es la unidad la que necesita reparación.
 ^L^L
-Refer to the  Lisa Office System manual, Appendix A, Office System Error Messages, under Disk Drive Problems.
+Consulte el manual del Lisa Office System, Apéndice A, Mensajes de error del Office System, en «Problemas con la unidad de disco».
 ; Error while scavenging.
 ; 1) device name
 ; References:
 ;   FVolCtrl.ScavengeDevice
 
 245 wait alert
-The Lisa is checking the ^1 for damage.
+El Lisa está comprobando si el ^1 está dañado.
 ; Scavenging.
 ; 1) device name
 ; References:
 ;   FVolCtrl.JustMount (599) User accepted scavenging suggested in alert 242.
 
 246 ask alert
-The Lisa is about to make the first copy of ^1.  This copy, and all future copies,
-can be used only on this Lisa.
+El Lisa va a hacer la primera copia de ^1.  Esta copia, y todas las que se hagan después,
+solo podrán usarse en este Lisa.
 ^L^L
-Is that what you want?
+¿Es eso lo que desea?
 ^L^L
-Once you click Copy, you will not be able to change your mind, even by choosing Undo.
-^!Cancel^?Copy
+Una vez que haga clic en Copiar, no podrá cambiar de idea, ni siquiera eligiendo Deshacer.
+^!Cancelar^?Copiar
 ; Copy.  Making the first copy of an undeflowered master tool.
 ; 1) name of the tool
 ; References:
 ;   FDocCtrl.DeflowerMasterTool (1426) Making first copy of a tool master.
 
 247 ask alert
-The startup disk needs some minor repairs.
+El disco de arranque necesita algunas reparaciones menores.
 ^L^L
-For more information, refer to the Lisa Office System manual,
-Appendix A, Office System Error Messages, under Damaged Disk.
-^?Restart^!Repair
+Para más información, consulte el manual del Lisa Office System,
+Apéndice A, Mensajes de error del Office System, en «Disco dañado».
+^?Reiniciar^!Reparar
 ; System startup. The bootdisk has a bad catalog
 ; References:
 ;   FVolCtrl.InitVolCtrl (1797) Can't open the filer catalog
 
 248 stop alert
-The Lisa is having technical difficulties starting the ^1 tool.
+El Lisa tiene dificultades técnicas para iniciar la herramienta ^1.
 ^L^2
 ^L^L
-Refer to the Lisa Office System manual, Appendix A, Office System Error Messages,
-under Difficulty Starting Tool.
+Consulte el manual del Lisa Office System, Apéndice A, Mensajes de error del Office System,
+en «Dificultad para iniciar una herramienta».
 ; Pulling a document.  Tool failed to initialize.
 ; 1) tool name, 2) reason initialization failed, possibly nil.
 ; References:
 ;   FDocCtrl.ToolCantInit (1202) Tool failed to start of failed to complete initialization.
 
 249 stop alert
-The Lisa cannot place more than one copy of a tool on any disk.
+El Lisa no puede poner más de una copia de una herramienta en un mismo disco.
 ; Move/Duplicate a tool.  Tool already exists on the disk.
 ; References:
 ;   FDocCtrl.TellUserWhy (2763) User moved a second copy of a tool to a disk
 
 250 stop alert
-^1 cannot be displayed because the Lisa cannot locate a usable copy of the ^2 tool.
-To see this document, insert a diskette that has the ^2 tool.
+No se puede mostrar ^1 porque el Lisa no encuentra una copia utilizable de la herramienta ^2.
+Para ver este documento, introduzca un disquete que contenga la herramienta ^2.
 ; Pulling a document.  No codefile was found.
 ; 1) document name, 2) tool name
 ; References:
 ;   FDocCtrl.TellUserWhy
 
 251 stop alert
-^1 cannot be displayed because this copy of the ^2 tool is not licensed for use
-on this Lisa.
+No se puede mostrar ^1 porque esta copia de la herramienta ^2 no tiene licencia para usarse
+en este Lisa.
 ; Pulling a document.  Protected copy for another machine.
 ; 1) document name, 2) tool name
 ; References:
 ;   FDocCtrl.TellUserWhy
 
 252 stop alert
-^1 cannot be displayed because ^2 is having technical difficulties.
+No se puede mostrar ^1 porque ^2 tiene dificultades técnicas.
 ^L^L
-Refer to the Lisa Office System manual, Appendix A, Office System Error Messages, under Tool Failure.
+Consulte el manual del Lisa Office System, Apéndice A, Mensajes de error del Office System, en «Fallo de una herramienta».
 ; Pulling a document.  Invalid code file or missing intrinsics.
 ; 1) document name, 2) tool name
 ; References:
 ;   FDocCtrl.TellUserWhy
 
 253 stop alert
-^1 cannot be displayed because there is not enough available memory.  Try
-putting back some documents that are open or have been opened since you started up.
+No se puede mostrar ^1 porque no hay memoria suficiente.  Pruebe a
+retirar algunos documentos que estén abiertos o que haya abierto desde que arrancó.
 ^L^L
-If the problem recurs, refer to the Lisa Office System manual, Appendix A, Office System Error Messages,
-under Insufficient Memory and Insufficient Room on Disk.
+Si el problema se repite, consulte el manual del Lisa Office System, Apéndice A, Mensajes de error del Office System,
+en «Memoria insuficiente» y «Espacio insuficiente en el disco».
 ; Pulling a document.  Insufficient system memory/disk.
 ; 1) document name, 2) tool name
 ; References:
 ;   FDocCtrl.TellUserWhy
 
 254 stop alert
-^1 cannot be displayed because the document appears to be damaged.
+No se puede mostrar ^1 porque parece que el documento está dañado.
 ^L^L
-Refer to the Lisa Office System manual, Appendix A, Office System Error Messages,
-under Damaged Document.
+Consulte el manual del Lisa Office System, Apéndice A, Mensajes de error del Office System,
+en «Documento dañado».
 ; Pulling a document.  The data is corrupt.
 ; 1) document name.
 ; References:
 ;   FDocCtrl.TellUserWhy
 
 255 stop alert
-The Lisa has terminated the operation because you typed Apple-period.
+El Lisa ha interrumpido la operación porque ha pulsado Apple-punto.
 ; References:
 ;   FDocCtrl.TellUserWhy
 
@@ -521,137 +521,137 @@ The Lisa has terminated the operation because you typed Apple-period.
 ;   FVolCtrl.JustMount (682) OS Mount err 866,1054. Disk is not initialized
 
 257 stop alert
-^1 cannot be displayed because there is not enough available disk space on the startup
-disk.  Try moving some documents from the startup disk to another disk or discarding
-any documents that are no longer needed.
+No se puede mostrar ^1 porque no hay espacio suficiente en el disco de
+arranque.  Pruebe a mover algunos documentos del disco de arranque a otro disco o a tirar
+los documentos que ya no necesite.
 ^L^L
-Refer to the Lisa Office System manual, Appendix A, Office System Error Messages, under Insufficient Room on Disk.
+Consulte el manual del Lisa Office System, Apéndice A, Mensajes de error del Office System, en «Espacio insuficiente en el disco».
 ; Pulling a document.  Insufficient system memory/disk.
 ; 1) document name, 2) tool name
 ; References:
 ;   FDocCtrl.TellUserWhy
 
 263 wait alert
-The Lisa is terminating the operation because you typed Apple-period.
+El Lisa está interrumpiendo la operación porque ha pulsado Apple-punto.
 ; User aborted operation via 'command.'
 ; References:
 ;
 
 265 wait alert
-The Lisa is erasing the ^1.
+El Lisa está borrando el ^1.
 ; Backup and Disk/Erase menu item. Diskette being erased.
 ; 1) device name
 ; References:
 ;   FVolCtrl.EraseVol (412) Disk is being initialized/erased.
 
 270 wait alert
-The Lisa is restoring the ^1 from the ^2.
+El Lisa está restaurando el ^1 desde el ^2.
 ^L^L
-To terminate the operation, hold down the Apple key while you type a period.
+Para detener la operación, mantenga pulsada la tecla Apple mientras escribe un punto.
 ; Backup, diskette to disk. Rebuilding disk from diskettes.
 ; 1) disk device name, 2) diskette device name.
 ; References:
 ;   FVolCtrl.BackupVol (1222)
 
 271 note alert
-This is not one of this set of backup diskettes.  Only diskettes from the same
-full backup and the most recent changes-only backup should be inserted.
+Este disquete no pertenece a este juego de disquetes de copia.  Introduzca solo disquetes de la
+misma copia completa y de la última copia de cambios.
 ^L^L
-If there are no more diskettes to be inserted or you want to terminate this restoring
-operation, hold down the Apple key while you type a period.
+Si no hay más disquetes que introducir o quiere detener esta
+restauración, mantenga pulsada la tecla Apple mientras escribe un punto.
 ; Backup, rebuilding a disk from diskettes.
 
 272 note alert
-^1, the ^2, is deteriorating.  Copy its contents to another disk
-before work is lost.
+^1 (^2) se está deteriorando.  Copie su contenido en otro disco
+antes de perder trabajo.
 ^L^L
-This disk might still be usable after it is erased.
+Puede que el disco siga siendo utilizable después de borrarlo.
 ; Mount. The bad block directory is filling up.
 ; 1) disk name, 2) device name
 ; References:
 ;   FVolCtrl.JustMount (663)
 
 273 ask alert
-The Lisa will have to shut down the ^1 tool before it can be copied.  This might
-cause some windows to go blank, but nothing should be damaged.
-^!Cancel^?Shut Down
+El Lisa tendrá que cerrar la herramienta ^1 antes de poder copiarla.  Puede
+que algunas ventanas se queden en blanco, pero no debería dañarse nada.
+^!Cancelar^?Cerrar
 ; DupTool. One of the tool's diskfiles is being written to.
 
 274 stop alert
-The Lisa cannot duplicate a folder into itself.  You can duplicate
-the folder onto the same disk and then move the new folder into
-the original.
+El Lisa no puede duplicar una carpeta dentro de sí misma.  Puede duplicar
+la carpeta en el mismo disco y después mover la carpeta nueva dentro
+de la original.
 ; XferObj.  User dup'ed folder and placed the duplicate inside the original.
 ;           We could do this but time is short.
 
 275 stop alert
-The Lisa cannot check the ^1 for damage because there is not enough room left in
-memory.  Try putting away some documents that are open or have been opened since you
-started up.
+El Lisa no puede comprobar si el ^1 está dañado porque no queda espacio suficiente en
+la memoria.  Pruebe a retirar algunos documentos que estén abiertos o que haya abierto desde
+que arrancó.
 ^L^L
-If the problem recurs, refer to the Lisa Office System manual, Appendix A,
-Office System Error Messages, under Insufficient Memory.
+Si el problema se repite, consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Memoria insuficiente».
 ; Scavenging a disk - scavenger cannot get enough memory.
 ; 1) device name
 ; References:
 ;   FVolCtrl.ScavengeDevice
 
 276 ask alert
-Please insert another full backup or changes-only backup diskette into
-the ^1 drive.  The diskettes can be inserted in any order.  (The restore will automatically
-continue when the diskette is inserted.  You won't have to click Continue.)
+Introduzca otro disquete de copia completa o de copia de cambios en
+la unidad ^1.  Puede introducirlos en cualquier orden.  (La restauración continuará
+automáticamente al introducir el disquete.  No tendrá que hacer clic en Continuar.)
 ^L^L
-If all the diskettes from the full backup and the most recent changes-only backup
-have been inserted, click Finished.
-^?Finished^!Continue
+Si ya ha introducido todos los disquetes de la copia completa y de la última copia de cambios,
+haga clic en Terminado.
+^?Terminado^!Continuar
 ; Rebuilding a disk from diskettes.
 ; 1) device name
 ; References:
 ;   Vol.AnotherDiskette
 
 277 stop alert
-The Lisa is having technical difficulties and will not be able print until
-you turn the Lisa off and on.
+El Lisa tiene dificultades técnicas y no podrá imprimir hasta que
+lo apague y lo vuelva a encender.
 ; Background printing died and we can't get it restarted.
 ; References:
 ;   FDocCtrl.SonTerminated
 
 278 stop alert
-A tool cannot be moved from its master diskette.  You can, however, duplicate the
-tool and move the duplicate.
+Una herramienta no se puede mover de su disquete original.  Sin embargo, puede duplicar la
+herramienta y mover el duplicado.
 ; Moving a tool or container containing a tool.
 ; References:
 ;   FDocCtrl.DupTool
 
 279 note alert
-The startup disk should be checked for damage.
+Debería comprobar si el disco de arranque está dañado.
 ^L^L
-Refer to the Lisa Office System manual, Chapter 8, Troubleshooting, under Disk Repair.
+Consulte el manual del Lisa Office System, capítulo 8, Solución de problemas, en «Reparación del disco».
 ; Starting up. Vol_Left_mounted flag is set.
 ; References:
 ;   FVolCtrl.InitVolCtrl
 ;   FDocCtrl.ShredIntrinsics
 
 280 stop alert
-^1 cannot display the document because the document was created by a later
-version of the tool.
+^1 no puede mostrar el documento porque se creó con una versión posterior
+de la herramienta.
 ^L^L
-Refer to the Lisa Office System manual, Appendix A, Office System Error Messages,
-under Incompatible Version.
+Consulte el manual del Lisa Office System, Apéndice A, Mensajes de error del Office System,
+en «Versión incompatible».
 
 281 stop alert
-The write-protect tab must be off; that is, the red tab must show through the
-front of the diskette.  Refer to the Lisa 2 Owner's Guide, Appendix D, Caring for Micro
-Diskettes.
+La pestaña de protección contra escritura debe estar quitada: la pestaña roja debe verse
+por la parte delantera del disquete.  Consulte la Guía del propietario del Lisa 2, Apéndice D, Cuidado
+de los microdisquetes.
 ; Mount. OS says there is a write-protect tag on it.
 ; References:
 ;   FVolCtrl.JustMount
 
 282 ask alert
-Would you like to continue even though ^1 was not copied?
+¿Desea continuar aunque no se haya copiado ^1?
 ^L^L
-If you click Cancel, the transfer will be stopped.
-^?Cancel^!Continue
+Si hace clic en Cancelar, se detendrá la transferencia.
+^?Cancelar^!Continuar
 ; Copying tools and docs. One of them could not be copied.
 ; 1) name of tool/doc that could not be transferred.
 ; 2) destination device name
@@ -659,75 +659,75 @@ If you click Cancel, the transfer will be stopped.
 ;   FDocCtrl.XferObj.AbortXfer
 
 283 wait alert
-The Lisa is stopping the transfer.
+El Lisa está deteniendo la transferencia.
 ; Copying tools and docs
 
 286 stop alert
-The Lisa is having technical difficulty accessing ^1, the ^2.  The disk itself might be
-damaged, or the drive might not be working.
+El Lisa tiene dificultades técnicas para acceder a ^1 (^2).  Puede que el propio disco
+esté dañado o que la unidad no funcione.
 ^L^L
-If the problem recurs, refer to the Lisa Office System manual, Appendix A, Office System Error Messages,
-under Damaged Disk and under Disk Drive Problems.
+Si el problema se repite, consulte el manual del Lisa Office System, Apéndice A, Mensajes de error del Office System,
+en «Disco dañado» y en «Problemas con la unidad de disco».
 ; General error message.
 ; 1) name of volume, 2) device name
 ; References:
 ;   FEntry.FlrIOErr
 
 287 stop alert
-There seems to be no room left on ^1, the ^2.  You may be able to make more room
-on the disk by discarding some old, outdated documents or by moving some documents to
-another disk.
+Parece que no queda espacio en ^1 (^2).  Quizá pueda dejar más espacio
+en el disco tirando documentos antiguos que ya no necesite o moviendo algunos documentos a
+otro disco.
 ^L^L
-Refer to the Lisa Office System manual, Appendix A, Office System Error Messages, under
-Insufficient Room on Disk.
+Consulte el manual del Lisa Office System, Apéndice A, Mensajes de error del Office System, en
+«Espacio insuficiente en el disco».
 ; General error message.
 ; 1) name of volume, 2) device name
 ; References:
 ;   FEntry.FlrIOErr
 
 288 note alert
-The Lisa cannot properly adjust some of the folder sizes on ^1, the ^2.  Each
-folder's size should be set correctly the next time you open and close one of the icons
-in the folder.  The sizes will also be corrected if the disk is repaired.
+El Lisa no puede ajustar bien el tamaño de algunas carpetas de ^1 (^2).  El tamaño
+de cada carpeta debería corregirse la próxima vez que abra y cierre uno de los iconos
+de la carpeta.  También se corregirán si se repara el disco.
 ^L^L
-If the problem recurs, refer to the Lisa Office System manual, Appendix A,
-Office System Error Messages, under Damaged Disk.
+Si el problema se repite, consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Disco dañado».
 ; Error detected during a move, shred, put away.
 ; 1) disk name, 2) device name
 ; References:
 ;   AdjustObjSize
 
 289 stop alert
-The Lisa is unable to remove ^3 from ^1, the ^2.  This may be because your disk is damaged.
+El Lisa no puede quitar ^3 de ^1 (^2).  Puede que el disco esté dañado.
 ^L^L
-If the problem recurs, refer to the Lisa Office System manual, Appendix A,
-Office System Error Messages, under Damaged Disk.
+Si el problema se repite, consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Disco dañado».
 ; Error detected during while shredding a document or tool.
 ; 1) disk name, 2) device name, 3) object name
 ; References:
 ;   ShredDoc
 
 290 wait alert
-The Lisa is stopping the transfer because of technical difficulties.
+El Lisa está deteniendo la transferencia por dificultades técnicas.
 ; I/O or other errors encountered while transferring diskfiles.
 ; References:
 ;   XferObj
 
 291 stop alert
-^1 cannot be backed up to ^2 because ^2 is currently the startup disk.
+No se puede hacer una copia de seguridad de ^1 en ^2 porque ^2 es ahora el disco de arranque.
 ^L^L
-Refer to the Lisa Office System manual, Appendix A, Office System Error Messages, under Disk Backup.
+Consulte el manual del Lisa Office System, Apéndice A, Mensajes de error del Office System, en «Copia de seguridad de discos».
 ; User trying to backup a disk to the startup disk.
 ; 1) name of disk being backed up, 2) name of the startup disk
 ; References:
 ;   BackupVol
 
 292 wait alert
-There is not enough space on ^1, the ^2.  The Lisa is reclaiming disk space by
-destroying some of the things in the Wastebasket.
+No hay espacio suficiente en ^1 (^2).  El Lisa está liberando espacio
+destruyendo parte de lo que hay en la Papelera.
 ^L^L
-You may be able to terminate the operation by holding
-down the Apple key while you type a period.
+Puede que consiga detener la operación manteniendo
+pulsada la tecla Apple mientras escribe un punto.
 ; An operation was interrupted/aborted because of insufficient disk space.  The
 ; disk's wastebasket is being emptied.
 ; 1) disk name, 2) device name
@@ -735,167 +735,167 @@ down the Apple key while you type a period.
 ;   ReclaimDiskSpace
 
 293 ask alert
-The LisaGuide diskette should not be used to store documents or tools.
+El disquete de LisaGuide no debe usarse para guardar documentos ni herramientas.
 ^L^L
-If you want to use LisaGuide:
-^L 1) press the Lisa's on-off button to turn the Lisa off,
-^L 2) re-insert the LisaGuide diskette,
-^L 3) press the on-off button to turn the Lisa on again.
+Si quiere usar LisaGuide:
+^L 1) pulse el botón de encendido del Lisa para apagarlo,
+^L 2) vuelva a introducir el disquete de LisaGuide,
+^L 3) pulse el botón de encendido para volver a encender el Lisa.
 ^L^L
-For additional details, refer to the Lisa Office System manual, Chapter 1,
+Para más información, consulte el manual del Lisa Office System, capítulo 1,
 LisaGuide.
 ^L^L
-If you intend to backup or repair the LisaGuide diskette, click Continue.
-^!Eject^?Continue
+Si va a hacer una copia de seguridad del disquete de LisaGuide o a repararlo, haga clic en Continuar.
+^!Expulsar^?Continuar
 
 294 stop alert
-The Lisa is having difficulty with the ^1. You will not be able
-to use it until the Lisa has been turned off and then on again.
+El Lisa tiene dificultades con el ^1. No podrá usarlo
+hasta que apague y vuelva a encender el Lisa.
 ^L^L
-If the problem recurs, refer to the Lisa Office System manual, Appendix A,
-Office System Error Messages, under Disk Drive Problems.
+Si el problema se repite, consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Problemas con la unidad de disco».
 
 296 ask alert
-The Lisa cannot restore ^1.  To restore the remaining documents and tools, click
-Continue.  To stop restoring the disk, click Cancel.
-^?Cancel^!Continue
+El Lisa no puede restaurar ^1.  Para restaurar los demás documentos y herramientas, haga clic en
+Continuar.  Para dejar de restaurar el disco, haga clic en Cancelar.
+^?Cancelar^!Continuar
 ; Rebuild. A diskfile was not transferred. Also see 237.
 ; 1) doc/tool name.
 ; References:
 ;   FDocCtrl.XferObj (2971) Backingup. Diskfile could not be copied
 
 297 ask alert
-The ^1 has been used with an earlier release of the Lisa Office System.  The Lisa must
-update the disk before it can be used with this release.
+El ^1 se ha usado con una versión anterior del Lisa Office System.  El Lisa debe
+actualizar el disco para poder usarlo con esta versión.
 ^L^L
-Cancel^L
-Click this if you don't want to use this disk.
+Cancelar^L
+Haga clic aquí si no quiere usar este disco.
 ^L^L
-Continue^L
-Click this if you have Lisa tools that can handle disks in this old format.
+Continuar^L
+Haga clic aquí si tiene herramientas del Lisa que admiten discos con este formato antiguo.
 ^L^L
-Update^L
-Click this to update the disk for use with this Lisa.  After updating, this disk will
-not be usable by Lisas with the earlier Lisa Office System.
+Actualizar^L
+Haga clic aquí para actualizar el disco y usarlo con este Lisa.  Después de actualizarlo,
+no podrán usarlo los Lisa con la versión anterior del Lisa Office System.
 ^L^L
-Initialize^L
-Click this to erase the disk and reformat it to the standard Lisa format.  Work
-stored on the disk will be erased.
-^!Cancel^?Continue^?Update^?Initialize
+Inicializar^L
+Haga clic aquí para borrar el disco y darle de nuevo el formato normal del Lisa.  Se borrará
+el trabajo guardado en el disco.
+^!Cancelar^?Continuar^?Actualizar^?Inicializar
 ; Version mismatch in filer catalog
 ; 1) device name
 ; References:
 ;   FVolCtrl.JustMount
 
 298 note alert
-The Lisa was unable to update the disk.
+El Lisa no ha podido actualizar el disco.
 ^L^L
-Click Cancel if you don't want to use this disk.
+Haga clic en Cancelar si no quiere usar este disco.
 ^L^L
-Click Continue to set the disk aside.
+Haga clic en Continuar para apartar el disco.
 ; Conversion failed
 ; References:
 ;   FVolCtrl.JustMount
 
 299 ask alert
-The ^1 has been used with a much earlier release of the Lisa Office System.  To use the disk
-on this Lisa, first insert the disk into a Lisa with a slightly earlier release of the Lisa Office
-System and allow that Lisa to update the disk.  Then reinsert the disk into this Lisa.
+El ^1 se ha usado con una versión mucho más antigua del Lisa Office System.  Para usar el disco
+en este Lisa, introdúzcalo primero en un Lisa con una versión algo anterior del Lisa Office
+System y deje que ese Lisa lo actualice.  Después vuelva a introducirlo en este Lisa.
 ^L^L
-Refer to the Lisa Office System manual, Appendix A, Office System Error Messages,
-under Incompatible Versions.
-^!Eject^?Don't Eject
+Consulte el manual del Lisa Office System, Apéndice A, Mensajes de error del Office System,
+en «Versiones incompatibles».
+^!Expulsar^?No expulsar
 ; Version mismatch in filer catalog, DB intrinsics cannot convert the format.
 ; 1) device name
 ; References:
 ;   FVolCtrl.JustMount
 
 300 ask alert
-The ^1 has been used with a newer release of the Lisa Office System.  It cannot be
-updated for use with the release on this Lisa.
+El ^1 se ha usado con una versión más reciente del Lisa Office System.  No se puede
+actualizar para usarlo con la versión de este Lisa.
 ^L^L
-Refer to the LIsa Office System manual, Appendix A, Office System Error Messages, under Incompatible Versions.
-^!Eject^?Dont' Eject
+Consulte el manual del Lisa Office System, Apéndice A, Mensajes de error del Office System, en «Versiones incompatibles».
+^!Expulsar^?No expulsar
 ; Version mismatch in filer catalog, DB intrinsics cannot convert the format.
 ; 1) device name
 ; References:
 ;   FVolCtrl.JustMount
 
 301 wait alert
-The Lisa is updating the ^1 for use with this release of the Lisa Office System.
+El Lisa está actualizando el ^1 para usarlo con esta versión del Lisa Office System.
 ; Updating filer catalog to current format
 ; 1) device name
 ; References:
 ;   FVolCtrl.JustMount
 
 302 stop alert
-The Lisa does not have enough memory available to support access to all of the attached
-disks.  The ^1 cannot be used for now.
+El Lisa no tiene memoria suficiente para acceder a todos los discos
+conectados.  Por ahora no se puede usar el ^1.
 ^L^L
-After turning off the Lisa, disconnect any disks that you do not require.
+Después de apagar el Lisa, desconecte los discos que no necesite.
 ; 1) device name
 ; References:
 ;   FVolCtrl.JustMount
 
 304 wait alert
-The Lisa is completing the operations initiated with the Office System 1 diskette on the ^1.
+El Lisa está terminando en el ^1 las operaciones iniciadas con el disquete Office System 1.
 ; 1) device name
 ; References:
 ;   FVolCtrl.JustMount
 ;   FVolCtrl.VerifyCat
 
 305 stop alert
-The ^1 is too small to hold the contents of ^2.  The backup operation is being terminated.
+El ^1 es demasiado pequeño para contener ^2.  Se va a interrumpir la copia de seguridad.
 ; The user is trying to backup a disk to a smaller disk which is not removable.
 ; 1) destination device, 2) source device
 ; References:
 ;   Fvloctrl.BackupVol
 
 306 note alert
-The Lisa could not transfer some of the specialized system software used by ^1.  You
-may encounter difficulties when trying to use the tool.
+El Lisa no ha podido transferir parte del software de sistema especial que usa ^1.  Puede
+que tenga dificultades al usar la herramienta.
 ; One or more non-system intrinsics used by the tool could not be found/copied.
 ; 1) tool name.
 ; References:
 ;   apdm/Doc.DupTool
 
 307 stop alert
-If you want to restore ^1 from backup diskettes, the diskettes must be inserted in order
-beginning with the first full backup diskette.  After all of the full diskettes have been
-copied you will be asked to insert, in order, the most recent set of changes-only diskettes.
+Si desea restaurar ^1 desde disquetes de copia de seguridad, debe introducirlos en orden,
+empezando por el primer disquete de la copia completa.  Cuando se hayan copiado todos los
+disquetes de la copia completa, se le pedirá que introduzca, en orden, el último juego de disquetes de copia de cambios.
 ^L^L
-This is ^2 number ^3.
+Este es el ^2 número ^3.
 ; User is starting to restore a hard disk from diskettes.
 ; 1) device name, 2) full backup diskette / incremental backup diskette, 3) disk sequence number.
 ; Reference:
 ;   Vol.UpdateVol
 
 308 ask alert
-Please insert the first diskette of the most recent changes-only backup.  If you have not
-done a changes-only backup, click Finished.
-^?Finished^!Continue
+Introduzca el primer disquete de la última copia de cambios.  Si no ha
+hecho ninguna copia de cambios, haga clic en Terminado.
+^?Terminado^!Continuar
 ; Last full backup diskette has been processed.
 ; References:
 ;   Vol.AnotherDiskette
 
 309 ask alert
-Please insert ^3 number ^2 into the ^1 drive.  (The restore will automatically
-continue when the diskette is inserted.  You won't have to click Continue.)
-^?Cancel^!Continue
+Introduzca el ^3 número ^2 en la unidad ^1.  (La restauración continuará
+automáticamente al introducir el disquete.  No tendrá que hacer clic en Continuar.)
+^?Cancelar^!Continuar
 ; Rebuilding a disk from diskettes.
 ; 1) device name, 2) disk sequence number, 3) full backup / incremental backup diskette
 ; References:
 ;   FVolCtrl.AnotherDiskette
 
 310 note alert
-This is not the correct backup diskette.  It is out of sequence.
+Este no es el disquete de copia correcto.  Está fuera de orden.
 ; References:
 ;   Vol.AnotherDiskette
 
 311 ask alert
-^1 is too large to fit on a diskette.  To backup the remaining documents and tools, click Continue.  To
-cancel the backup, click Cancel.
-^?Cancel^!Continue
+^1 es demasiado grande para caber en un disquete.  Para copiar los demás documentos y herramientas, haga clic en Continuar.  Para
+cancelar la copia de seguridad, haga clic en Cancelar.
+^?Cancelar^!Continuar
 ; Backup. A diskfile was not transferred.
 ; 1) doc/tool name.
 ; References:
@@ -903,364 +903,364 @@ cancel the backup, click Cancel.
 ;   FDocCtrl.XferSysFiles
 
 312 wait alert
-The Lisa is reconstructing ^1 on ^2.
+El Lisa está reconstruyendo ^1 en ^2.
 ; Reconstructing an entire document from its pieces.
 ; 1) doc name, 2) destination device name
 
 313 caution ok alert
-Please insert the next diskette into the ^1 drive.
+Introduzca el siguiente disquete en la unidad ^1.
 ^L^L
-WARNING: the diskette will be erased when it is inserted.
+ATENCION: el disquete se borrará al introducirlo.
 ; disk backup/restore to/from diskettes.
 ; 1) UPPER or LOWER.
 ; References:
 ;   FVolCtrl.AskForDiskette (291) Requesting subsequent diskette during backup/restore
 
 314 stop alert
-You cannot put anything into an unusable disk.
+No puede poner nada en un disco inutilizable.
 ; user tried to move something into a foreign disk window/icon.
 ; References:
 ;   Desk.HitContainer
 
 315 stop alert
-The Lisa cannot copy information from a non-Lisa Office System diskette.
+El Lisa no puede copiar información de un disquete que no es del Lisa Office System.
 ; user tried to backup a foreign diskette
 
 316 ask alert
-Do you want to back up the contents of ^1 to the archive tape or restore the disk
-from the tape?
+¿Desea hacer una copia de seguridad de ^1 en la cinta de archivo o restaurar el disco
+desde la cinta?
 ^L^L
-Cancel^L
-Click Cancel to quit.
+Cancelar^L
+Haga clic en Cancelar para salir.
 ^L^L
-Back up^L
-Click Back up to copy the work on the disk to archive tapes.^L
-Caution! Each of the archive tapes will be erased as it is inserted.
+Copiar^L
+Haga clic en Copiar para copiar el trabajo del disco en cintas de archivo.^L
+¡Atención! Cada cinta de archivo se borrará al introducirla.
 ^L^L
-Restore^L
-Click Restore to copy the work saved on the archive tapes to the disk.^L
-WARNING! Restore will destroy all work already on the disk.
-^!Cancel^?Back up^?Restore
+Restaurar^L
+Haga clic en Restaurar para copiar en el disco el trabajo guardado en las cintas de archivo.^L
+¡ATENCION! Restaurar destruirá todo el trabajo que haya en el disco.
+^!Cancelar^?Copiar^?Restaurar
 ; 1) device name
 ; use duplicated the priam icon
 ; References:
 ;   Desk.DupContents
 
 317 ask alert
-Please insert the first archive tape into the tape drive and click Continue.
+Introduzca la primera cinta de archivo en la unidad de cinta y haga clic en Continuar.
 ^L^L
-Click Cancel to cancel the back up.
-^?Cancel^!Continue
+Haga clic en Cancelar para cancelar la copia de seguridad.
+^?Cancelar^!Continuar
 ; user is backing up/restoring the priam
 ; References:
 ;   Vol.BackupVol
 
 318 ask alert
-Please insert the next archive tape ^1 into the tape drive and click Continue.
+Introduzca la siguiente cinta de archivo, ^1, en la unidad de cinta y haga clic en Continuar.
 ^L^L
-If you click Cancel to stop the backup, the tape already copied is useless.
-^?Cancel^!Continue
+Si hace clic en Cancelar para detener la copia, la cinta ya copiada no servirá.
+^?Cancelar^!Continuar
 ; user is backing up the priam
 ; References:
 ;   Vol.Backup
 
 319 ask alert
-Please insert the next archive tape ^1 into the tape drive and click Continue.
+Introduzca la siguiente cinta de archivo, ^1, en la unidad de cinta y haga clic en Continuar.
 ^L^L
-If you click Cancel to stop the restore, the disk will be unusable until erased
-or fully restored.
-^?Cancel^!Continue
+Si hace clic en Cancelar para detener la restauración, no podrá usar el disco hasta que lo borre
+o lo restaure por completo.
+^?Cancelar^!Continuar
 ; user is restoring the priam
 ; References:
 ;   Vol.Backup
 
 320 note alert
-The password assigned to ^1 has been changed to the new password.
+Se ha cambiado la contraseña de ^1 por la nueva.
 ; Password set correctly
 ; References: Apdm/desk4.attdonebtn
 
 321 note alert
-The password assigned to ^1 has not been changed.
+No se ha cambiado la contraseña de ^1.
 ; Password not changed on a protected file
 ; (and there was a possibility that it might have been)
 
 322 note alert
-A password was not assigned to ^1.
+No se ha puesto contraseña a ^1.
 ; Password not set on an unprotected file
 
 323 note alert
-^1 is now protected with a password.
+^1 ya está protegido con contraseña.
 ; Unprotected doc/tool now has a password.
 
 324 stop alert
-The second password you entered did not match the new
-password you entered initially.
+La segunda contraseña que ha escrito no coincide con la
+nueva contraseña que escribió primero.
 ; Changing/setting password, re-enter unsuccessful
 
 325 stop alert
-The Lisa is having technical difficulties assigning
-the new password to ^1.
+El Lisa tiene dificultades técnicas para poner
+la nueva contraseña a ^1.
 ^L^L
-Refer to the Lisa Office System manual, Appendix A, Office System Error Messages, under Passwords.
+Consulte el manual del Lisa Office System, Apéndice A, Mensajes de error del Office System, en «Contraseñas».
 ; Call to Set_Password returned an error
 
 326 stop alert
-The Lisa is having technical difficulties displaying the
-attributes of ^1.
+El Lisa tiene dificultades técnicas para mostrar los
+atributos de ^1.
 ^L^L
-If you report this problem, please mention the number ^2^3.
+Si informa de este problema, indique el número ^2^3.
 ; AttError called with high level error = AttOSError.
 
 327 stop alert
-The password you entered was not the password assigned to ^1.
+La contraseña que ha escrito no es la de ^1.
 ; user entered wrong password while state(safe) -> state(verified)
 ; OR user entered wrong password when prompted in GetPassword
 
 328 stop alert
-A valid password must be at least one character in length.
+Una contraseña válida debe tener al menos un carácter.
 ; user clicked 'Enter' without typing anything in the password field
 
 329 stop soft; medium; alert
-Before typing, select a field to edit.
+Antes de escribir, seleccione un campo.
 ; Attempted typing without a selected field.
 
 330 stop alert
-You are not allowed to edit a password with command keys.  Backspace is
-the only allowable editing command.
+No se puede modificar una contraseña con las teclas de órdenes.  La tecla de retroceso
+es la única orden de edición permitida.
 ; Attempted to use Apple-(something) to edit the password
 
 331 stop soft; alert
-You cannot enter more than ^1 characters in this field.
+No puede escribir más de ^1 caracteres en este campo.
 ; Attempted to enter more than the maxLen number of characters into a dialog field
 
 332 stop alert
-A password may not contain spaces or nonstandard text characters.
+Una contraseña no puede contener espacios ni caracteres especiales.
 ; User typed a password w/spaces and/or strange control characters
 
 333 stop alert
-The Lisa is having technical difficulties clearing the password
-assigned to ^1.
+El Lisa tiene dificultades técnicas para quitar la contraseña
+de ^1.
 ^L^L
-Refer to the Lisa Office System manual, Appendix A, Office System Error Messages, under Passwords.
+Consulte el manual del Lisa Office System, Apéndice A, Mensajes de error del Office System, en «Contraseñas».
 ; Call to Set_Password returned an error
 ; REF AttNoPassBtn
 
 334 note alert
-^1 is now unprotected.
+^1 ya no está protegido.
 ; Password successfully set to '' on the file
 ; REF AttNoPassBtn
 
 335 ask alert
-Do you want to duplicate the contents of ^1 to another diskette?
+¿Desea duplicar el contenido de ^1 en otro disquete?
 ^L^L
 No^L
-Click No if you are doing something else, such as restoring a hard disk from
-backup diskettes.
+Haga clic en No si va a hacer otra cosa, como restaurar un disco duro desde
+disquetes de copia de seguridad.
 ^L^L
-Yes^L
-Click Duplicate.  Because  the Lisa has only one micro diskette drive, it will be
-necessary for you to switch the original and the backup diskettes when
-requested by the Lisa.  Work now stored on the backup diskette will be erased.
-^!No^?Duplicate
+Sí^L
+Haga clic en Duplicar.  Como el Lisa solo tiene una unidad de microdisquetes, tendrá
+que cambiar el disquete original por el de copia cuando
+el Lisa se lo pida.  Se borrará el trabajo que haya en el disquete de copia.
+^!No^?Duplicar
 ; 1) device name
 ; user duplicated the only diskette.
 ; References:
 ;   Desk.DupContents
 
 336 ask alert
-Please insert the backup diskette into the micro diskette drive.
+Introduzca el disquete de copia en la unidad de microdisquetes.
 ^L^L
-If you click Cancel, the backup diskette will not be usable until you erase it.
-^?Cancel^!Continue
+Si hace clic en Cancelar, no podrá usar el disquete de copia hasta que lo borre.
+^?Cancelar^!Continuar
 ; user is backing up a micro diskette
 ; references:
 ;   Vol.BackupVol
 
 337 ask alert
-Please insert the original diskette into the micro diskette drive.
+Introduzca el disquete original en la unidad de microdisquetes.
 ^L^L
-If you click Cancel, the backup diskette will not be usable until you erase it.
-^?Cancel^!Continue
+Si hace clic en Cancelar, no podrá usar el disquete de copia hasta que lo borre.
+^?Cancelar^!Continuar
 ; user is backing up a micro diskette
 ; references:
 ;   Vol.BackupVol
 
 338 wait alert
-The backup procedure will be complete in a moment.
+La copia terminará en un momento.
 ; user finished backing up a diskette or priam
 ; References:
 ;   Vol.BackupVol
 
 339 stop alert
-The Lisa cannot back up a non-Lisa-format diskette.
+El Lisa no puede copiar un disquete que no tiene formato del Lisa.
 ; user tried to duplicate a foreign diskette
 ; References:
 ;   Desk.DupContents
 
 340 wait alert
-The Lisa is reading from the original micro diskette.
+El Lisa está leyendo el microdisquete original.
 ; user is backing up a single diskette
 ; References:
 ;   Vol.BackupVol
 
 341 wait alert
-The Lisa is writing to the backup diskette.
+El Lisa está escribiendo en el disquete de copia.
 ; user is backing up a single diskette
 ; References:
 ;   Vol.BackupVol
 
 342 stop alert
-Errors were encountered while reading from the original diskette.  The diskette cannot
-be duplicated.  Try repairing the disk.
+Se han producido errores al leer el disquete original.  No se puede
+duplicar el disquete.  Pruebe a reparar el disco.
 ^L^L
-Refer to the Lisa Office System manual, Appendix A, Office System Error Messages, under Disk Backup.
+Consulte el manual del Lisa Office System, Apéndice A, Mensajes de error del Office System, en «Copia de seguridad de discos».
 ; user is backing up a single diskette
 ; References:
 ;   Vol.BackupVol
 
 343 stop alert
-Errors were encountered while writing to the backup diskette.  Try using a different
-diskette.
+Se han producido errores al escribir en el disquete de copia.  Pruebe con otro
+disquete.
 ^L^L
-Refer to the Lisa Office System manual, Appendix A, Office System Error Messages, under Disk Backup.
+Consulte el manual del Lisa Office System, Apéndice A, Mensajes de error del Office System, en «Copia de seguridad de discos».
 ; user is backing up a single diskette
 ; References:
 ;   Vol.BackupVol
 
 344 ask alert
-The Lisa is having technical difficulties with the archive tape.  You should:
+El Lisa tiene dificultades técnicas con la cinta de archivo.  Haga lo siguiente:
 ^L^L
-  1) remove the tape,^L
-  2) insure the safe switch is off,^L
-  3) firmly reinsert the tape, and^L
-  4) click Continue.
+  1) saque la cinta,^L
+  2) compruebe que el seguro está quitado,^L
+  3) vuelva a introducir la cinta firmemente y^L
+  4) haga clic en Continuar.
 ^L^L
-Click Cancel to quit.
-^?Cancel^!Continue
+Haga clic en Cancelar para salir.
+^?Cancelar^!Continuar
 ; OS could not mount the tape.
 ; References:
 ;   Vol.Backupvol
 
 345 stop alert
-The Lisa is having difficulty writing to the archive tape.  You should remove
-the tape and insure that the arrow on the safe switch points away from "SAFE."
+El Lisa tiene dificultades para escribir en la cinta de archivo.  Saque
+la cinta y compruebe que la flecha del seguro no apunta hacia «SAFE».
 ^L^L
-The backup operation has been cancelled.
+Se ha cancelado la copia de seguridad.
 ; backingup priam to archive tape. Couldn't write to the tape.
 ; References:
 ;   Vol.BackupVol
 
 346 stop alert
-The Lisa is having difficulty reading the archive tape.
+El Lisa tiene dificultades para leer la cinta de archivo.
 ^L^L
-The restore operation has been cancelled.
+Se ha cancelado la restauración.
 ; restoring a priam from archive tape. Couldn't read the tape.
 ; References:
 ;   Vol.BackupVol
 
 347 ask alert
-This is not a Lisa archive tape.  You should remove this tape and replace
-it with archive tape ^1.
+Esta no es una cinta de archivo del Lisa.  Saque esta cinta y sustitúyala
+por la cinta de archivo ^1.
 ^L^L
-Click Cancel to quit.
-^?Cancel^!Continue
+Haga clic en Cancelar para salir.
+^?Cancelar^!Continuar
 ; Restoring a priam.  The tape does not have a valid header.
 ; 1) tape number
 ; Reference:
 ;   Vol.BackupVol
 
 348 ask alert
-This is archive tape number ^1.  You should remove this tape and replace
-it with tape number ^2.  The archive tapes must be inserted in the same
-order in which they were created.
+Esta es la cinta de archivo número ^1.  Sáquela y sustitúyala
+por la cinta número ^2.  Las cintas de archivo deben introducirse en el mismo
+orden en que se crearon.
 ^L^L
-Click Cancel to quit.
-^?Cancel^!Continue
+Haga clic en Cancelar para salir.
+^?Cancelar^!Continuar
 ; Restoring a priam.  The tape is out of sequence.
 ; 1) sequence number of the current tape, 2) seq no of the required tape
 ; Reference:
 ;   Vol.BackupVol
 
 349 wait alert
-The Lisa is running the new tape to the end and back for improved reliablity.
+El Lisa está pasando la cinta nueva hasta el final y de vuelta para que sea más fiable.
 ; Backing up the priam.  The tape appears to be new so retensioning for improved
 ; reliabilty.
 ; References:
 ;   Vol.BackupVol
 
 350 wait alert
-Backing up the ^1 to archive tapes.
+Haciendo una copia del ^1 en cintas de archivo.
 ; Backingup the Priam
 ; 1) device name
 ; References:
 ;   Vol.BackupVol
 
 351 wait alert
-Restoring the ^1 from archive tape ^2, ^3.
+Restaurando el ^1 desde la cinta de archivo ^2, ^3.
 ; Backingup the Priam
 ; 1) device name, 2) tape number, 3) tape date/time
 ; References:
 ;   Vol.BackupVol
 
 352 ask alert
-This tape is number ^1 of the archive tapes just saved.  Replace it
-with a fresh tape and click Continue.
+Esta es la cinta número ^1 de las cintas de archivo recién guardadas.  Sustitúyala
+por una cinta nueva y haga clic en Continuar.
 ^L^L
-Click Cancel to quit.
-^?Cancel^!Continue
+Haga clic en Cancelar para salir.
+^?Cancelar^!Continuar
 ; Backingup the Priam. User just reinserted one of the tapes just dumped.
 ; 1) tape sequence number
 ; References:
 ;   Vol.BackupVol
 
 353 stop alert
-The tape drive is unusable.  Call a qualified service representative.
+La unidad de cinta no se puede usar.  Llame a un técnico de servicio autorizado.
 ; Priam backup - can't mount tape drive
 ; References:
 ;   Vol.Backupvol
 
 354 ask alert
-If you proceed, the disk will be restored to the way it was on ^1.  All
-changes made since then will be lost.
-^!Cancel^?Proceed
+Si continúa, el disco volverá a quedar como estaba el ^1.  Se perderán todos
+los cambios hechos desde entonces.
+^!Cancelar^?Continuar
 ; Priam backup.  First valid restore archive tape inserted.
 ; References:
 ;   Vol.BackupVol
 
 355 note alert
-The ^1 has been restored from archive tape.
+Se ha restaurado el ^1 desde la cinta de archivo.
 ; Priam backup.
 ; References:
 ;   Vol.BackupVol
 
 356 note alert
-The ^1 has been backed up to archive tape.
+Se ha hecho una copia del ^1 en la cinta de archivo.
 ; Priam backup.
 ; References:
 ;   Vol.BackupVol
 
 357 note alert
-This is the original diskette.
+Este es el disquete original.
 ; Diskette backup.  User inserted the wrong disk
 ; References:
 ;   Vol.BackupVol
 
 358 note alert
-This is the duplicate diskette.
+Este es el disquete duplicado.
 ; Diskette backup.  User inserted the wrong disk
 ; References:
 ;   Vol.BackupVol
 
 359 note alert
-This is neither the original nor the duplicate diskette.
+Este no es ni el disquete original ni el duplicado.
 ; Diskette backup.  User inserted the wrong disk
 ; References:
 ;   Vol.BackupVol
 
 360 ask alert
-^1 is very large.  Are you sure that you want it to be made into
-a stationery pad?
-^!Cancel^?Make Pad
+^1 es muy grande.  ¿Seguro que desea convertirlo en
+un bloc de hojas?
+^!Cancelar^?Hacer bloc
 ; User chose File/Print - Make Stationery Pad.  Some users have accidently made pads out of normal
 ; work folders.
 ; 1) icon name
@@ -1268,8 +1268,8 @@ a stationery pad?
 ;   Desk.MakePadContents
 
 370 note alert
-The Lisa encountered technical difficulties with ^1.  The problem has
-been corrected; however, ^1 is no longer protected.
+El Lisa ha tenido dificultades técnicas con ^1.  El problema se ha
+corregido, pero ^1 ya no está protegido.
 ; REF Cat/FixPassword
 
 
@@ -1277,216 +1277,216 @@ been corrected; however, ^1 is no longer protected.
 ; DISKS BY LOCATION
 
 398
-internal hard disk
+disco duro interno
 ; internal hard disk
 
 399
-micro diskette
+microdisquete
 ; Pepsi sony drive
 
 400
-upper diskette
+disquete superior
 ; Drive 1
 
 401
-lower diskette
+disquete inferior
 ; Drive 2
 
 402
-disk attached to the parallel connector
+disco conectado al conector paralelo
 ; Parallel device
 
 403
-disk attached to the lower connector, expansion slot 1
+disco conectado al conector inferior, ranura de expansión 1
 
 404
-disk attached to the upper connector, expansion slot 1
+disco conectado al conector superior, ranura de expansión 1
 
 405
-disk attached to the inside connector, expansion slot 1
+disco conectado al conector interno, ranura de expansión 1
 
 406
-disk attached to the lower connector, expansion slot 2
+disco conectado al conector inferior, ranura de expansión 2
 
 407
-disk attached to the upper connector, expansion slot 2
+disco conectado al conector superior, ranura de expansión 2
 
 408
-disk attached to the inside connector, expansion slot 2
+disco conectado al conector interno, ranura de expansión 2
 
 409
-disk attached to the lower connector, expansion slot 3
+disco conectado al conector inferior, ranura de expansión 3
 
 410
-disk attached to the upper connector, expansion slot 3
+disco conectado al conector superior, ranura de expansión 3
 
 411
-disk attached to the inside connector, expansion slot 3
+disco conectado al conector interno, ranura de expansión 3
 
 412
-disk attached to the 4th connector, expansion slot 1
+disco conectado al cuarto conector, ranura de expansión 1
 
 413
-disk attached to the 4th connector, expansion slot 2
+disco conectado al cuarto conector, ranura de expansión 2
 
 414
-disk attached to the 4th connector, expansion slot 3
+disco conectado al cuarto conector, ranura de expansión 3
 
 415
-There is insufficient disk space on the startup disk.
+No hay espacio suficiente en el disco de arranque.
 
 416
-The Lisa is having technical difficulties displaying this many documents.
+El Lisa tiene dificultades técnicas para mostrar tantos documentos.
 
 417
-The tool appears to be damaged.
+Parece que la herramienta está dañada.
 
 420
-disk attached to slot
+disco conectado a la ranura
 
 421
-disk attached to serial A connector
+disco conectado al conector serie A
 
 422
-disk attached to serial B connector
+disco conectado al conector serie B
 
 423
-, connector
+, conector
 
 424
-, device
+, dispositivo
 
 425
-full backup diskette
+disquete de copia completa
 
 426
-changes only backup diskette
+disquete de copia de cambios
 
 427
-(Backup of { disk })
+(Copia de { disk })
 ; the '{' and '}' are place holders for date and disk number
 
 428
-(Changes since { disk })
+(Cambios desde { disk })
 ; the '{' and '}' are place holders for date and disk number
 
 ; DOCUMENT WINDOW MESSAGES - these appear when an open document window belongs to the filer
 
 430 draw alert
-Click in this ^1 window to display its contents.
+Haga clic en esta ventana de ^1 para ver su contenido.
 ; blank - Document is already open on desk when its disk is inserted or inconsistent password
 ; was reset to null.
 ; 1) tool name
 
 431 draw alert
-This ^1 window cannot be displayed at this time because there is not enough room on ^2.
+Ahora no se puede mostrar esta ventana de ^1 porque no hay espacio suficiente en ^2.
 ; noDisk - Tool cannot display document. No disk space for data segments, temporary files.
 ; 1) toolname, 2) document disk name
 
 432 draw alert
-^1 encountered technical difficulties while starting up.  You should discard
-this copy of the tool and replace it with a duplicate from the master tool diskette.
+^1 ha tenido dificultades técnicas al iniciarse.  Debería tirar
+esta copia de la herramienta y sustituirla por un duplicado del disquete original de la herramienta.
 ; badTool - The tool cannot be executed.
 ; 1) tool name
 
 433 draw alert
-To display this window, you should insert a diskette containing the ^1 tool and
-click in the window.
+Para ver esta ventana, introduzca un disquete que contenga la herramienta ^1 y
+haga clic en la ventana.
 ; noTool - No tool available.
 ; 1) tool name
 
 434 draw alert
-^1 failed while displaying this window.
+^1 ha fallado al mostrar esta ventana.
 ; toolCrashed - Tool died unexpectedly
 ; 1) tool name
 
 435 draw alert
-The Lisa needs more memory to display this document.  Try putting away some of the
-windows that have been opened since starting up.
+El Lisa necesita más memoria para mostrar este documento.  Pruebe a retirar algunas de las
+ventanas que ha abierto desde que arrancó.
 ; tooBusy - ?
 
 436 draw alert
-^1 is unable to display this document.  The document may be damaged.
+^1 no puede mostrar este documento.  Puede que el documento esté dañado.
 ; deadDoc - Tool says the doc data is corrupt
 
 437 draw alert
-This tool is used to create and edit documents.  To use the tool, tear off a piece
-of ^1 stationery and open it.
+Esta herramienta sirve para crear y modificar documentos.  Para usarla, arranque una hoja
+del bloc de ^1 y ábrala.
 ; docReqd - user tried to open a tool icon
 
 438 draw alert
-Click in the window if you want the Lisa to try to display it.
+Haga clic en la ventana si quiere que el Lisa intente mostrarla.
 ; The retry message that enable the user to try again to display the document.
 
 439 draw alert
-The contents of the Clipboard cannot be displayed until a ^1 document is opened.
+No se puede mostrar el contenido del Portapapeles hasta que se abra un documento de ^1.
 ; The filer owns the scrap but is unable to display its content. The msg
 ; appears in the clipboard window.
 
 440 draw alert
-Just a moment, please...
+Un momento, por favor...
 ; The document is being opened by a process.
 ; 1) toolname
 
 441 draw alert
-This copy of the ^1 tool is not licensed for use on this Lisa.  Insert either a
-diskette that contains a copy made for this machine or the tool master diskette.
+Esta copia de la herramienta ^1 no tiene licencia para usarse en este Lisa.  Introduzca un
+disquete con una copia hecha para esta máquina o el disquete original de la herramienta.
 ; protectedTool - The tool cannot be executed. It is copy protected.
 ; 1) tool name
 
 442 draw alert
-This document was created by a newer version of ^1.  The older version on this
-Lisa cannot display it.
+Este documento se creó con una versión más reciente de ^1.  La versión anterior de este
+Lisa no puede mostrarlo.
 ; Doc created by more recent version of the tool.
 ; 1) tool name
 
 443 draw alert
-There is either insufficient free space or too many documents on the startup
-disk.  You can make more room on ^2 by discarding some old, outdated
-documents or by moving some documents to another disk.
+No hay espacio libre suficiente o hay demasiados documentos en el disco de
+arranque.  Puede dejar más espacio en ^2 tirando documentos antiguos que ya no
+necesite o moviendo algunos documentos a otro disco.
 
 444 draw alert
-This document has been used with a much earlier release of the ^1 tool.  To view the document
-on this Lisa, first move the document to a Lisa with a slightly earlier release of the tool
-to alter the document, then move the document back to this Lisa.
+Este documento se ha usado con una versión mucho más antigua de la herramienta ^1.  Para verlo
+en este Lisa, muévalo primero a un Lisa con una versión algo anterior de la herramienta
+para que lo modifique y después vuelva a moverlo a este Lisa.
 
 445 draw alert
-This document has been used with an earlier release of the ^1 tool.  If you want to view the document,
-you will need to permit the tool to alter the document's storage format.
+Este documento se ha usado con una versión anterior de la herramienta ^1.  Si quiere verlo,
+tendrá que permitir que la herramienta cambie el formato en que se guarda.
 
 447 draw alert
-To use this disk, open a special tool that can read non-Lisa disks.^L
-No such tool?  Do you want to:
+Para usar este disco, abra una herramienta especial que pueda leer discos que no son del Lisa.^L
+¿No tiene esa herramienta?  Puede:
 ^L^L
-Set the disk aside^L
-Choose Set Aside from the File/Print menu.
+Apartar el disco^L
+Elija Apartar en el menú Archivo/Imprimir.
 ^L^L
-Repair^L
-Choose Repair from the Housekeeping menu to put a Lisa disk back in order.  Work stored on the disk
-will not be erased.
+Reparar^L
+Elija Reparar en el menú Mantenimiento para poner en orden un disco del Lisa.  No se borrará
+el trabajo guardado en el disco.
 ^L^L
-Erase^L
-Choose Erase from the Housekeeping menu to erase the disk and reformat it to the standard Lisa
-format.  Work on the disk will be erased.
+Borrar^L
+Elija Borrar en el menú Mantenimiento para borrar el disco y darle de nuevo el formato normal
+del Lisa.  Se borrará el trabajo del disco.
 ; volume does not have a filer catalog, may be a workshop diskette. (volState = sNoCatalog)
 
 448 draw alert = 447
 ; volume does not appear to be initialized. (volState = sNoFileSystem)
 
 449 draw alert
-To use this disk, open the special a special tool that can read
-Macintosh disks.  No such tool? Do you want to:
+Para usar este disco, abra una herramienta especial que pueda leer
+discos de Macintosh.  ¿No tiene esa herramienta?  Puede:
 ^L^L
-Set the disk aside^L
-Choose Set Aside from the File/Print menu.
+Apartar el disco^L
+Elija Apartar en el menú Archivo/Imprimir.
 ^L^L
-Repair^L
-Choose Repair from the Housekeeping menu to put a Lisa disk in order.  Work stored on the disk
-will not be erased.
+Reparar^L
+Elija Reparar en el menú Mantenimiento para poner en orden un disco del Lisa.  No se borrará
+el trabajo guardado en el disco.
 ^L^L
-Erase^L
-Choose Erase from the Housekeeping menu to erase the disk and reformat it to the standard Lisa
-format.  Work on the disk will be erased.
+Borrar^L
+Elija Borrar en el menú Mantenimiento para borrar el disco y darle de nuevo el formato normal
+del Lisa.  Se borrará el trabajo del disco.
 ; implementation pending.
 ; volume is macintosh formatted. (volState = sMacDisk)
 

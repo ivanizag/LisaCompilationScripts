@@ -7,16 +7,16 @@ Thanks to alexthecat123 for his research on how to build the Lisa source and for
 
 This repo follows alexthecat123's method using the [izlisa](https://github.com/ivanizag/izlisa) emulator in headless mode.
 
-![The Spanish build with the seven applications on a ProFile, and the Clock showing 23/12/2026](doc/es-ai-patched.png)
+![The Spanish build with the seven applications on a ProFile, and the Clock showing 23/12/2026](doc/es-patched.png)
 
-The Spanish version (`make PATCHES=yes MESSAGES=es-ai all apptest`), with the seven applications installed on a ProFile and the Clock in 2026.
+The Spanish version (`make PATCHES=yes MESSAGES=es all apptest`), with the seven applications installed on a ProFile and the Clock in 2026.
 
 ## Use
 
 First download `lisa-source.zip` from
 https://info.computerhistory.org/apple-lisa-code  and accept the licence. That's the only step that has to be done manually.
 
-Then run `make`. The result will be the five Lisa Office System install diskettes in `out/disks/us/LOS1-us.dc42` to `LOS5-us.dc42`, and a test install on a blank 5 MB ProFile image in `out/disks/us/installed-us-5MB.image`. `make PROFILE_MB=10` makes it on a 10 MB ProFile instead, `installed-us-10MB.image`. The names of the diskettes and installs carry the language (`MESSAGES`) and, for a build with patches, `-patched`: `LOS1-es-ai-patched.dc42`, `installed-es-ai-patched-5MB.image`.
+Then run `make`. The result will be the five Lisa Office System install diskettes in `out/disks/us/LOS1-us.dc42` to `LOS5-us.dc42`, and a test install on a blank 5 MB ProFile image in `out/disks/us/installed-us-5MB.image`. `make PROFILE_MB=10` makes it on a 10 MB ProFile instead, `installed-us-10MB.image`. The names of the diskettes and installs carry the language (`MESSAGES`) and, for a build with patches, `-patched`: `LOS1-es-patched.dc42`, `installed-es-patched-5MB.image`.
 
 `make -j` runs the steps that don't need each other at the same time, each emulator in a folder of its own under `out/work`: the languages, the applications while the Office System is packed, and the builds with and without patches. `make -j24 all_versions` builds everything: every language, with the applications, without and with patches.
 
@@ -54,10 +54,9 @@ The same in Spanish, with the message files of messages/es:
             `PATCHES=yes`.
 
 A language folder doesn't need every file: a message file it lacks is taken from
-messages/us. The folders now: `us`, Apple's English text; `es`, a Spanish
-translation in progress; and `es-ai`, a complete Spanish (Spain) translation made
-with AI, best with `PATCHES=yes`, whose extras complete it (the pads' names, dates
-with four-digit years).
+messages/us. The folders now: `us`, Apple's English text, and `es`, a complete
+Spanish (Spain) translation, best with `PATCHES=yes`, whose extras complete it (the
+pads' names, dates with four-digit years).
 
 The applications with diskettes of their own (LisaWrite, LisaGraph, LisaCalc, LisaDraw,
 LisaList, LisaProject and LisaTerminal). They build on the build disk, and
@@ -88,7 +87,7 @@ LisaWrite has no spelling checker, as Apple didn't release its dictionary.
 
 ### Patches
 
-Any of the targets with `PATCHES=yes` (for example `make PATCHES=yes MESSAGES=es-ai all
+Any of the targets with `PATCHES=yes` (for example `make PATCHES=yes MESSAGES=es all
 apptest`) changes the code, for text it doesn't translate otherwise:
 - the patches of `patches/source/` are applied to the source after Alex's;
 - the extra texts that the patched code reads, in `patches/messages/NAME/` (or
@@ -106,7 +105,7 @@ never changed by them. The patches now:
   (`scripts/host/padnames.py`), so the pads can be "Hoja de LisaWrite" and not
   "LisaWrite Paper".
 - `desktop-pad-name.diff`: the Desktop Manager puts the tool's name where entry 751 has a
-  `#` (es-ai's extra text is `Hoja de #`) for the pads it makes; without a `#` the word
+  `#` (the Spanish extra text is `Hoja de #`) for the pads it makes; without a `#` the word
   follows the name, as before.
 - `clock-2020-2035.diff`: the clock keeps the year in 4 bits, which meant 1980 to 1995;
   they mean 2020 to 2035 in the clock driver (LIBHW/TIMERS), the OS's checks
@@ -123,7 +122,7 @@ never changed by them. The patches now:
 - `year-four-digits.diff`: a `4` after the separator of the date format (entry 11 of
   the Desktop Manager's messages, 110 of the Clock's), as in `dmy0/4`, shows the year
   in four digits in the Desktop Manager and the Clock; the Clock still edits its last
-  two. The extras in `patches/messages` set it for us (`mdy0/4`) and es-ai (`dmy0/4`).
+  two. The extras in `patches/messages` set it for us (`mdy0/4`) and es (`dmy0/4`).
 
 Other targets are:
 - `make help` lists the targets; each step below is one.

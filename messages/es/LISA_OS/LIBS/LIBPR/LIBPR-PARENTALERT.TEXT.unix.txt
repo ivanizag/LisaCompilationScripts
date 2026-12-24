@@ -1,74 +1,74 @@
 100
 ?
-Wait
-Stop
-Note
-Caution
-Cancel
-OK
+Espere
+Alto
+Nota
+Atención
+Cancelar
+Aceptar
 
 1 note alert
-The Lisa could not find the message that should appear here.  If
-you are unable to proceed, contact a qualified service representative,
-and mention the number ^N.^L^L
+El Lisa no ha encontrado el mensaje que debería aparecer aquí.  Si
+no puede continuar, póngase en contacto con un técnico de servicio autorizado
+e indique el número ^N.^L^L
 
 ;Alert Error .. never called by the PrMgr!
 2 stop alert
-The Lisa is having difficulty accessing the
-printing information on the startup disk.^L^L
-Refer to the Lisa Office System manual, Appendix A,
-Office System Error Messages, under Difficulty Accessing Disk.^L^L
-If you report this difficulty, mention the number ^1.
+El Lisa tiene dificultades para acceder a la
+información de impresión del disco de arranque.^L^L
+Consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Dificultad para acceder al disco».^L^L
+Si informa de este problema, indique el número ^1.
 
 ;Bad background print process or one of its files
 5 stop alert
-The Lisa is unable to find the software required to manage the printing
-process.  Check Preferences to make sure accurate information concerning
-printers and device software has been entered there.  If the problem
-persists, the software is missing or damaged; and you will have to reinstall
-the Lisa Office System software.  Refer to the Lisa Office System manual,
-Chapter 8, Troubleshooting, under Disk Repair.^L^L  If you
-report this problem, mention the number ^1.
+El Lisa no encuentra el software necesario para gestionar la
+impresión.  Compruebe en Preferencias que la información sobre
+impresoras y software de dispositivos es correcta.  Si el problema
+continúa, el software falta o está dañado, y tendrá que volver a instalar
+el software del Lisa Office System.  Consulte el manual del Lisa Office System,
+capítulo 8, Solución de problemas, en «Reparación del disco».^L^L  Si
+informa de este problema, indique el número ^1.
 
 ;Unable to establish a default printer
 6 stop alert
-The Lisa is unable to find the software required to manage the printing
-process.  Check Preferences to make sure accurate information concerning
-printers and device software has been entered there.  If the problem
-persists, the software is missing or damaged; and you will have to reinstall
-the Lisa Office System software.  Refer to the Lisa Office System manual,
-Chapter 8, Troubleshooting, under Disk Repair.^L^L  If you
-report this problem, mention the number ^1.
+El Lisa no encuentra el software necesario para gestionar la
+impresión.  Compruebe en Preferencias que la información sobre
+impresoras y software de dispositivos es correcta.  Si el problema
+continúa, el software falta o está dañado, y tendrá que volver a instalar
+el software del Lisa Office System.  Consulte el manual del Lisa Office System,
+capítulo 8, Solución de problemas, en «Reparación del disco».^L^L  Si
+informa de este problema, indique el número ^1.
 
 ;Unable to match configured printer entry with a driver and process
 7 stop alert
-The Lisa is unable to find the software required to manage the printing
-process.  Check Preferences to make sure accurate information concerning
-printers and device software has been entered there.  If the problem
-persists, the software is missing or damaged; and you will have to reinstall
-the Lisa Office System software.  Refer to the Lisa Office System manual,
-Chapter 8, Troubleshooting, under Disk Repair.^L^L  If you
-report this problem, mention the number ^1.
+El Lisa no encuentra el software necesario para gestionar la
+impresión.  Compruebe en Preferencias que la información sobre
+impresoras y software de dispositivos es correcta.  Si el problema
+continúa, el software falta o está dañado, y tendrá que volver a instalar
+el software del Lisa Office System.  Consulte el manual del Lisa Office System,
+capítulo 8, Solución de problemas, en «Reparación del disco».^L^L  Si
+informa de este problema, indique el número ^1.
 
 ;The process associated with this printer does not exist or is smashed
 8 stop alert
-The Lisa is unable to find the software required to manage
-the ^1.  Check Preferences to make sure accurate information concerning
-printers and device software has been entered there.  If the problem
-persists, the software is missing or damaged; and you will have to reinstall
-the Lisa Office System software.  Refer to the Lisa Office System manual,
-Chapter 8, Troubleshooting, under Disk Repair.^L^L  If you
-report this problem, mention the number ^2.
+El Lisa no encuentra el software necesario para gestionar
+^1.  Compruebe en Preferencias que la información sobre
+impresoras y software de dispositivos es correcta.  Si el problema
+continúa, el software falta o está dañado, y tendrá que volver a instalar
+el software del Lisa Office System.  Consulte el manual del Lisa Office System,
+capítulo 8, Solución de problemas, en «Reparación del disco».^L^L  Si
+informa de este problema, indique el número ^2.
 
 ;Button file missing
 9 stop alert
-The Lisa is unable to find the software required to manage the printing
-process.  Check Preferences to make sure accurate information concerning
-printers and device software has been entered there.  If the problem
-persists, the software is missing or damaged; and you will have to reinstall
-the Lisa Office System software.  Refer to the Lisa Office System manual,
-Chapter 8, Troubleshooting, under Disk Repair.^L^L  If you
-report this problem, mention the number ^N.
+El Lisa no encuentra el software necesario para gestionar la
+impresión.  Compruebe en Preferencias que la información sobre
+impresoras y software de dispositivos es correcta.  Si el problema
+continúa, el software falta o está dañado, y tendrá que volver a instalar
+el software del Lisa Office System.  Consulte el manual del Lisa Office System,
+capítulo 8, Solución de problemas, en «Reparación del disco».^L^L  Si
+informa de este problema, indique el número ^N.
 
 0
 

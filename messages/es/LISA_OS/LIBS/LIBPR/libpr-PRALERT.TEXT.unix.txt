@@ -1,68 +1,68 @@
 100
 ?
-Wait
-Stop
-Note
-Caution
-Cancel
-OK
+Espere
+Alto
+Nota
+Atención
+Cancelar
+Aceptar
 
 1 note alert
-The Lisa could not find the message that should appear here.  If
-you are unable to proceed, contact a qualified service representative,
-and mention the number ^N.
+El Lisa no ha encontrado el mensaje que debería aparecer aquí.  Si
+no puede continuar, póngase en contacto con un técnico de servicio autorizado
+e indique el número ^N.
 
 ;Alert Error .. never called by the PrMgr!
 2 stop alert
-The Lisa is having difficulty accessing the
-printing information on the startup disk.^L^L
-Refer to the Lisa Office System manual, Appendix A,
-Office System Error Messages, under Difficulty Accessing Disk.^L^L
-If you report this difficulty, mention the number ^1.
+El Lisa tiene dificultades para acceder a la
+información de impresión del disco de arranque.^L^L
+Consulte el manual del Lisa Office System, Apéndice A,
+Mensajes de error del Office System, en «Dificultad para acceder al disco».^L^L
+Si informa de este problema, indique el número ^1.
 
 ;Not enough disk space left to spool.  PrDocStart/PrPageStart
 5 stop alert
-There is not enough room left on the startup disk
-to finish preparing your document for printing.  Please discard
-some obsolete documents or move some documents to another disk to
-make more room.^L^L  Refer to the Office System manual, Appendix A,
-Office System Error Messages, under Insufficient Room on Disk.^L^L
+No queda espacio suficiente en el disco de arranque
+para terminar de preparar el documento para la impresión.  Tire
+documentos que ya no necesite o mueva algunos documentos a otro disco para
+dejar más espacio.^L^L  Consulte el manual del Office System, Apéndice A,
+Mensajes de error del Office System, en «Espacio insuficiente en el disco».^L^L
 
 ;Specified pages outside of page range of document. PrDocStart
 6 note alert
-The document selected for printing will not be printed because it
-contains no pages within the requested page range.^L^L
+El documento seleccionado no se imprimirá porque no
+contiene ninguna página dentro del intervalo de páginas indicado.^L^L
 
 ;Spooling
 7 wait alert
-"^1" is being prepared for printing.^L^L
-To terminate printing now, hold down the Apple key while you type a period.^L^L
+Se está preparando «^1» para la impresión.^L^L
+Para detener la impresión ahora, mantenga pulsada la tecla Apple mientras escribe un punto.^L^L
 
 ;No printer, but you may choose another
 8 ask alert
-The requested printer for this document is not connected.  You may cancel at this time
-or reformat your document by choosing another printer.^L^L
-^!Cancel^?Change Printer…
+La impresora indicada para este documento no está conectada.  Puede cancelar ahora
+o volver a dar formato al documento eligiendo otra impresora.^L^L
+^!Cancelar^?Otra impresora…
 
 ;No printer, no choice
 9 stop alert
-This document cannot be printed because the printer for which
-it is formatted is not available on this Lisa.^L^L
+Este documento no se puede imprimir porque la impresora para la que
+tiene formato no está disponible en este Lisa.^L^L
 
 ;The world has ended.
 10 stop alert
-Software required for printing is either missing or damaged.^L^L
-You will have to reinstall the Lisa Office System software.  Refer to the
-Lisa Office System manual, Chapter 8, Troubleshooting, under Disk
-Repair.  If you report this difficulty, mention the number ^1.^L
+Falta el software necesario para imprimir o está dañado.^L^L
+Tendrá que volver a instalar el software del Lisa Office System.  Consulte el
+manual del Lisa Office System, capítulo 8, Solución de problemas, en «Reparación
+del disco».  Si informa de este problema, indique el número ^1.^L
 
 ;Not enough disk space to make more than one copy
 11 caution cancel alert
-Multiple copies of the document cannot be printed because there is
-not enough space left on the startup disk.^L^L  You can make more space by
-discarding obsolete documents or moving some documents to another
-disk.  If you want to do this before printing, click Cancel.^L^L  If
-you want one copy only printed at this time click OK.^L
+No se pueden imprimir varias copias del documento porque no
+queda espacio suficiente en el disco de arranque.^L^L  Puede dejar más espacio
+tirando documentos que ya no necesite o moviendo algunos documentos a otro
+disco.  Si desea hacerlo antes de imprimir, haga clic en Cancelar.^L^L  Si
+desea imprimir ahora una sola copia, haga clic en Aceptar.^L
 
 0
 
