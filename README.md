@@ -99,10 +99,18 @@ unchanged. Next to lessons.txt, a language has:
 - apim-T7FlrMenus, apim-t7TopcsMenu and apim-t7TutorMenus: the simulated Desktop's
   menus, and the Topics and Tutor menus.
 - apim-IMAlert and apim-t7FLRALERT: LisaGuide's alerts and the simulated Desktop's.
+- demos.txt: what changes in the recorded demonstrations. They replay Apple's mouse and
+  keyboard on the English Desktop, so in a translation they would click where the
+  English menu titles and words are, and type English names. demos.txt says how far the
+  presses on each menu title move, which other clicks move and by how much, and the
+  names to type instead; scripts/host/lisajournal.py rewrites the demonstrations from
+  it. Without it they are Apple's.
 
-The recorded demonstrations replay mouse positions, so they are the same for every
-language. A translated text should take no more lines than Apple's, as the lesson's
-window and buttons are laid out around it. The new word list leaves out the offsets
+A translated text should take no more lines than Apple's, as the lesson's window and
+buttons are laid out around it, and its lines no more than 60 characters, the width of
+the narrow window beside the simulated Desktop: the laid-out texts aren't wrapped. The
+Lisa's fonts have no capital Á, Í, Ó or Ú: LisaGuide shows a box for them, so the
+Spanish texts write those capitals without the accent. The new word list leaves out the offsets
 whose codes start with * or <: LisaGuide would read (*... as a comment and (<... as a
 different kind of argument, miss the label in it, and run to the end of the script.
 
@@ -110,6 +118,15 @@ The applications keep Apple's tool numbers (LisaWrite 1, LisaGraph 2, LisaCalc 3
 LisaDraw 4, LisaList 5, LisaProject 8, LisaTerminal 10), so they get their icons from
 the Office System: scripts/host/toolnumbers.py undoes the renumbering of Alex's patches.
 LisaWrite has no spelling checker, as Apple didn't release its dictionary.
+
+LisaList as built fails when the columns of a list are changed: after Add/Remove Columns,
+Show Modified List gives "The LisaList tool is having technical difficulties", in every
+language and even with no change made, and the list stays as it was. It isn't a CPU fault:
+LisaList stops itself, its fatal error procedure (MMFatalErr in APLL/LMMAT7) calling Halt
+when one of its checks fails. Its phrase files are the same as Apple's, and Apple's
+LisaList 3.0 works on this Office System, so the difference is in the program as compiled
+and linked here. Not fixed: finding the failing check needs LisaList built with MMDebug,
+which prints it on the alternate console, or a linker map to follow the stack at the Halt.
 
 ### Patches
 

@@ -151,7 +151,7 @@ dmy0/
 1
 Archivo/Imprimir
 Apartar todo
-Apartar «Reloj»
+Apartar "Reloj"
 -
 Guardar y retirar
 Guardar y seguir

@@ -22,8 +22,8 @@ written, else a text whose lines are run together and wrapped, an empty line
 starting a new paragraph. A G marks a text in the font of pictures, that
 stays as it is.
 
-build makes OUTDIR/LGCSCRIPT.TEXT, LGCScriptWords, LGCScriptMap and
-FlrMenus.text from Apple's and the language's MSGDIR
+build makes OUTDIR/LGCSCRIPT.TEXT, LGCScriptWords, LGCScriptMap,
+FlrMenus.text and the demonstrations, Sim*.jrnl, from Apple's and the language's MSGDIR
 (messages/NAME/LISA_OS/GUIDE_APIM):
   lessons.txt        the texts, by the numbers of the us file; one missing
                      keeps Apple's
@@ -35,6 +35,8 @@ FlrMenus.text from Apple's and the language's MSGDIR
                      buttons (Back, Continue, Demo, Practice)
   apim-T7FlrMenus.unix.txt
                      the simulated Desktop's menus
+  demos.txt          where the demonstrations' clicks and typing move to,
+                     see lisajournal.py
 The word list is made anew, the commands' codes changed to match, and the
 map's positions moved by what the texts before them grew or shrank. With
 Apple's texts, no names and Apple's menus, Apple's files are written
@@ -47,7 +49,8 @@ import re
 import struct
 import sys
 
-from checkimage import contents
+from checkimage import contents, files, open_volume
+import lisajournal
 
 CODE = (b'!"#$%&*+,-./:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ\\^_`abcdefghijklmnopqrstuvwxyz|~'
         + bytes(range(0x80, 0xB3)))
@@ -76,6 +79,7 @@ BUTTONS = [(b'CONT', b'Continue'), (b'DEMO', b'Demo'), (b'PRAC', b'Practice')]
 LESSONS = 'lessons.txt'
 NAMES = 'names.txt'
 MENUS = 'apim-T7FlrMenus.unix.txt'
+DEMOS = 'demos.txt'
 
 
 # ------------------------------------------------------------ Lisa text files
@@ -385,6 +389,24 @@ class Words:
         return bytes(d)
 
 
+def demos(guide, msgdir, put):
+    """The demonstrations, Sim*.jrnl, with the changes of demos.txt."""
+    dpath = os.path.join(msgdir, DEMOS)
+    changes, menus = lisajournal.read_changes(dpath) \
+        if os.path.exists(dpath) else ({}, None)
+    vol = open_volume(guide)
+    names = set()
+    for r in files(vol):
+        name = r['name']
+        if name.upper().endswith('.JRNL'):
+            names.add(name[4:].upper()[:-5])
+            put(name[4:], lisajournal.translate(
+                name[4:], vol.read_file(r['sfile']), changes, menus))
+    unknown = set(changes) - names
+    if unknown:
+        sys.exit('demos.txt: no journals %s' % sorted(unknown))
+
+
 def build(guide, msgdir, outdir):
     sdata, wdata, mdata, fdata = apple_files(guide)
     os.makedirs(outdir, exist_ok=True)
@@ -392,6 +414,8 @@ def build(guide, msgdir, outdir):
     def put(name, data):
         with open(os.path.join(outdir, name), 'wb') as f:
             f.write(data)
+
+    demos(guide, msgdir, put)
 
     # the menus
     flines, _ = read_text(fdata)
@@ -529,6 +553,7 @@ def build(guide, msgdir, outdir):
     put('LGCSCRIPT.TEXT', new_script)
     put('LGCScriptWords', wl.bytes())
     put('LGCScriptMap', bytes(new_map))
+
 
 
 def map_positions(m):

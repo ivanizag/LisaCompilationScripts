@@ -1145,9 +1145,9 @@ seleccionar el panel Celdas/g
 Fórmula
 |G Celdas:
 Página
-Gráfico
-Tabla
-Tal cual
+gráfico
+tabla
+tal cual
 Imprimir
 
 15

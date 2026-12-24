@@ -1,0 +1,30 @@
+; LisaGuide's demonstrations in Spanish: where Apple's recorded clicks move,
+; and what they type, on the Spanish Desktop; see scripts/host/lisajournal.py.
+
+; The menu titles: Archivo/Imprimir starts where File/Print does, Edición
+; 54 pixels and Temas 76 pixels to the right of Edit and Topics
+menus 0 54 76
+
+; Mi nota: "Para:" is two characters (16 pixels) longer than "To:"
+; Editar 2, insert: after "Para:"
+SimIns2 539,57 +16,+0
+; Editar 3, replace: "hard" of "Richard"
+SimRep 569,57 +16,+0
+SimRep 602,55 +16,+0
+; Editar 4, cut: "Rick"
+SimCut 546,56 +16,+0
+SimCut 584,56 +16,+0
+
+; Más edición 4, copy: BORRADOR PARCIAL is three characters longer than
+; PARTIAL DRAFT
+SimCopy 499,55 +24,+0
+
+; Más archivo 2, rename: after "Informes mensuales", wider than
+; "Monthly Reports"
+SimRen2 666,103 +12,+0
+
+; The names typed
+SIMINS1 YOUR NAME = SU NOMBRE
+SimRen My Memo = Mi nota
+SimRen2 Dup = Copia
+SimPad My Pad = Mi bloc

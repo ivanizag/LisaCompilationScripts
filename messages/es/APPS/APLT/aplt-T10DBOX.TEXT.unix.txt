@@ -33,7 +33,7 @@
 
 4
  2  2 0 Paridad:
-15  2 0 Ninguno
+15  2 0 Ninguna
 25  2 0 Par
 35  2 0 Impar
 

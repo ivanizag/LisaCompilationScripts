@@ -77,7 +77,7 @@ número de ese intervalo.
 ;;;;;;;
 
 13 stop alert
-No puede cortar ^1 del diagrama.  Solo puede cortar texto, tareas
+No puede cortar eso del diagrama.  Solo puede cortar texto, tareas
 o flechas del diagrama.
 ;;;;;;;
 ; Called in pemenus unit when user requests cut and something other
@@ -102,8 +102,8 @@ tarea y conviértala en hito.
 ;;;;;;;
 
 17 stop alert
-No puede pegar en el lugar seleccionado porque no se puede pegar sobre ^1
-seleccionado.  Solo puede pegar texto sobre texto
+No puede pegar en el lugar seleccionado porque no se puede pegar
+sobre lo que ha seleccionado.  Solo puede pegar texto sobre texto
 o una tarea sobre una tarea.
 ;;;;;;;
 ; Called in pemenus unit when paste requested and something other than
@@ -180,9 +180,9 @@ ajustará al año inicial.
 ;;;;;;;
 
 25 Stop alert
-No puede pegar en el lugar seleccionado porque ahora el Portapapeles no
-contiene ^1.  Solo puede pegar texto sobre texto y una tarea
-sobre una tarea.
+No puede pegar en el lugar seleccionado porque lo que contiene ahora
+el Portapapeles no se puede pegar ahí.  Solo puede pegar texto sobre
+texto y una tarea sobre una tarea.
 ;;;;;;;
 ; Clipboard incompatible types.
 ; Called in pescrap when the user says paste and the
@@ -233,8 +233,8 @@ Antes de fijar las fechas planificadas, seleccione una tarea.
 ;;;;;;;
 
 31 Stop alert
-LisaProject solo acepta ^1 dentro del calendario del
-proyecto.  Escriba ^1 de ese intervalo.
+LisaProject solo acepta fechas dentro del calendario del
+proyecto.  Escriba una fecha de ese intervalo.
 ;;;;;;;
 ; Called when user resets scheduled start and finish dates and sets them
 ; to be outside the current calendar range.
@@ -338,7 +338,7 @@ se pueden subrayar las fechas planificadas de inicio o de fin y los títulos.
 ;;;;;;;
 
 45 stop alert
-Antes de ^1, haga una selección.
+Haga primero una selección.
 ;;;;;;;
 ; Called in pemenus unit when user has nothing selected and requests a copy.
 ; Copy item is not disabled.
@@ -443,7 +443,7 @@ se activó la ventana.
 ;;;;;;;
 
 58 stop alert
-Antes de ^1, seleccione al menos un carácter.
+Seleccione primero al menos un carácter.
 ;;;;;;;
 ; A non-null text selection is required.  user has an insertion point
 ; and says copy or cut,  need a non-null field selected. called in pemenus.
@@ -744,7 +744,7 @@ Tabla de tareas
 
 7
 Buzzwords
-ASAP
+Cuanto antes
 dd/mm/aa
 Título
 Subtítulo

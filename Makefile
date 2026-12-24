@@ -215,11 +215,13 @@ APP_DISKS := 1:LisaWrite 2:LisaGraph 3:LisaCalc 4:LisaDraw 5:LisaList \
   8:LisaProject 10:LisaTerminal
 ALL_DISKS := $(APP_DISKS) 7:LisaGuide
 # LisaGuide's lessons and simulated Desktop in the language of
-# messages/$(MESSAGES)/LISA_OS/GUIDE_APIM, made by scripts/host/lisaguide.py
+# messages/$(MESSAGES)/LISA_OS/GUIDE_APIM, and its demonstrations, made by
+# scripts/host/lisaguide.py
 # from Apple's: these files of the diskette come from there
 GUIDE_MSG := $(MSG)/LISA_OS/GUIDE_APIM
 GUIDE_TEXT := $(V)/guide-$(MESSAGES)
-GUIDE_BUILT := FlrMenus.text LGCSCRIPT.TEXT LGCScriptMap LGCScriptWords
+GUIDE_BUILT := FlrMenus.text LGCSCRIPT.TEXT LGCScriptMap LGCScriptWords \
+  $(filter %.jrnl,$(GUIDE_DATA))
 GUIDE_COPIES := $(foreach f,$(GUIDE_DATA),$(GD1):{T7}$(f):APIM/{T7}$(f)$(if \
   $(filter $(f),$(GUIDE_BUILT)),:$(GUIDE_TEXT)/$(f)))
 # the text, disks and test results of the messages used, and those of the
@@ -477,7 +479,7 @@ $(APPTEXT): $(C)/guide.image $(APP_MSG_FILES) $(MERGED_MADE) $(APPTEXT_EXEC) \
 # in the same language, initializes them first, as it does a blank diskette,
 # naming them AOS 3.0 as Apple's. The host writes the exec files that fill
 # them, and LisaGuide's lessons, on a copy of the apptext disk
-$(GUIDE_TEXT)/.made: $(GD1) $(filter $(GUIDE_MSG)/%,$(MSG_ALL)) $(T)/lisaguide.py \
+$(GUIDE_TEXT)/.made: $(GD1) $(filter $(GUIDE_MSG)/%,$(MSG_ALL)) $(T)/lisaguide.py $(T)/lisajournal.py \
   $(VOLTOOLS)
 	python3 $(T)/lisaguide.py build $(GD1) $(GUIDE_MSG) $(GUIDE_TEXT)
 	touch $@
