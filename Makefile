@@ -85,6 +85,7 @@
 # make -j24 all_versions builds everything, in about 17 minutes.
 #
 # PROFILE_MB=10 makes the test installs on a 10 MB ProFile instead of 5 MB.
+# The diskettes are made with the 5 MB one, which is also made if needed.
 #
 # PATCHES=yes applies the patches of patches/source after Alex's and merges
 # the extra texts of patches/messages/NAME (or us) into the message files.
@@ -243,6 +244,10 @@ APPTEXT := $(C)/apptext-$(MESSAGES).image
 AD    := $(DD)/apps
 # In the names of the diskettes and installs: the language, and -patched
 TAG   := $(MESSAGES)$(if $(PATCHED),-patched)
+# the install the diskettes steps boot, to repair the Office System
+# diskettes and initialize the applications': the 5 MB one, whatever
+# PROFILE_MB, so a 10 MB install doesn't make the diskettes again
+OFFICE := $(DD)/installed-$(TAG)-5MB.image
 
 # script FILE: a scripts/izlisa/ emulator script as one -script argument
 script = "$$(tr '\n' ' ' < $(P)/$(1))"
@@ -516,7 +521,7 @@ $(GUIDE_TEXT)/.made: $(GD1) $(filter $(GUIDE_MSG)/%,$(MSG_ALL)) $(T)/lisaguide.p
 	python3 $(T)/lisaguide.py build $(GD1) $(GUIDE_MSG) $(GUIDE_TEXT)
 	touch $@
 
-$(AD)/.made: $(APPTEXT) $(DD)/installed-$(TAG)-$(PROFILE_MB)MB.image $(APPDISK_EXEC) $(APPDISK_MADE) $(GD1) \
+$(AD)/.made: $(APPTEXT) $(OFFICE) $(APPDISK_EXEC) $(APPDISK_MADE) $(GD1) \
   $(GUIDE_TEXT)/.made \
   $(P)/appblanks.script $(P)/appdisks.script \
   $(T)/blankdc42.py $(T)/mkbuilddisk.py $(T)/checkdisk.py $(VOLTOOLS) \
@@ -527,7 +532,7 @@ $(AD)/.made: $(APPTEXT) $(DD)/installed-$(TAG)-$(PROFILE_MB)MB.image $(APPDISK_E
 	python3 $(T)/checkdisk.py $< $(wd)/b.image $(APPDISK_DIR) $(GUIDE_COPIES)
 	cd $(wd); \
 	for p in $(ALL_DISKS); do python3 $(T)/blankdc42.py app$${p%%:*}.dc42; done; \
-	cp $(DD)/installed-$(TAG)-$(PROFILE_MB)MB.image office.image; \
+	cp $(OFFICE) office.image; \
 	$(LISA) -pram "" -profile office.image -frames 1 \
 	  -script $(call script,appblanks.script) | tail -1; \
 	rm -f office.image; \
@@ -635,16 +640,16 @@ $(DD)/installed-$(TAG)-%MB.image: $(RAWDISKS) $(P)/test.script | $(ROM) $(DD)
 # in the standard format". The installed Office System shows the alert for
 # LOS1, scripts/host/loscatalog.py finds its Repair button and writes the
 # steps that repair each diskette, rename it after its volume and eject it
-$(DISKS): $(RAWDISKS) $(DD)/installed-$(TAG)-$(PROFILE_MB)MB.image \
+$(DISKS): $(RAWDISKS) $(OFFICE) \
   $(T)/loscatalog.py | $(ROM) $(DD)
 	$(newwd); cd $(wd); \
 	for n in 1 2 3 4 5; do cp $(RAW)/LOS$$n.dc42 LOS$$n.dc42; done; \
 	cp $(RAW)/LOS1.dc42 probe.dc42; \
-	cp $(DD)/installed-$(TAG)-$(PROFILE_MB)MB.image probe.image; \
+	cp $(OFFICE) probe.image; \
 	$(LISA) -pram "" -profile probe.image -frames 1 \
 	  -script "idle=1800,100000 disk=probe.dc42 3000 idle=1800,30000 png=alert.png" | tail -1; \
 	python3 $(T)/loscatalog.py alert.png LOS1.dc42 LOS2.dc42 LOS3.dc42 LOS4.dc42 LOS5.dc42 > catalog.script; \
-	cp $(DD)/installed-$(TAG)-$(PROFILE_MB)MB.image catalog.image; \
+	cp $(OFFICE) catalog.image; \
 	$(LISA) -pram "" -profile catalog.image -frames 1 \
 	  -script "$$(cat catalog.script)" -png catalog.png | tail -1; \
 	for n in 1 2 3 4 5; do \
