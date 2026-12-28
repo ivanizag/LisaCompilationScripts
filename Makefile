@@ -16,13 +16,15 @@
 #   text      puts the message files of messages/us (or MESSAGES) on
 #             the disk and makes the phrase and button files from them: a
 #             change of text reruns only this step and those after
-#   disks     creates the diskette images with the build results:
-#             out/disks/us/LOS1-us.dc42 to LOS5-us.dc42, with the parameter
-#             memory settings of scripts/host/mkpram.py
-#   test      install from the install diskettes on a blank 5 MB ProFile and
-#             tests that it runs in the emulator:
-#             out/disks/us/installed-us-5MB.image (PROFILE_MB=10 for a 10 MB
-#             one, installed-us-10MB.image)
+#   test      creates the diskette images with the build results, with the
+#             parameter memory settings of scripts/host/mkpram.py, installs
+#             from them on a blank 5 MB ProFile and tests that it runs in the
+#             emulator: out/disks/us/installed-us-5MB.image (PROFILE_MB=10 for
+#             a 10 MB one, installed-us-10MB.image)
+#   disks     gives those diskettes the Desktop's catalog, which the
+#             Workshop's File Manager doesn't make, with the Desktop's
+#             Repair on the test install: out/disks/us/LOS1-us.dc42 to
+#             LOS5-us.dc42
 #             (default)
 #
 # The same in Spanish, with the message files of messages/es:
@@ -233,6 +235,10 @@ GUIDE_COPIES := $(foreach f,$(GUIDE_DATA),$(GD1):{T7}$(f):APIM/{T7}$(f)$(if \
 TEXT  := $(C)/text-$(MESSAGES).image
 DD    := $(D)/$(MESSAGES)
 DISKS := $(DD)/.made
+# the Office System diskettes as the Workshop makes them, before the
+# Desktop's catalog: the test installs from them
+RAW   := $(V)/losdisks/$(MESSAGES)
+RAWDISKS := $(RAW)/.made
 APPTEXT := $(C)/apptext-$(MESSAGES).image
 AD    := $(DD)/apps
 # In the names of the diskettes and installs: the language, and -patched
@@ -257,7 +263,7 @@ LANG_APPTEST := $(addprefix apptest-,$(LANGUAGES))
   apps appsource guide apptext appdisks apptest \
   all_es test_es disks_es text_es apptest_es appdisks_es apptext_es \
   all_languages apptest_languages all_versions zip $(LANG_ALL) $(LANG_APPTEST)
-all test: fetch $(DD)/installed-$(TAG)-$(PROFILE_MB)MB.image
+all test: fetch $(DD)/installed-$(TAG)-$(PROFILE_MB)MB.image $(DISKS)
 disks: fetch $(DISKS)
 text: fetch $(TEXT)
 # all_es is all with MESSAGES=es, and so on
@@ -319,7 +325,7 @@ clean:
 distclean: clean
 	rm -rf $(R)/fetched
 
-$(sort $(W) $(C) $(OUT)/checkpoints $(DD) $(O)):
+$(sort $(W) $(C) $(OUT)/checkpoints $(DD) $(RAW) $(O)):
 	mkdir -p $@
 
 $(ROM): | $(EMU) $(W)
@@ -590,7 +596,7 @@ $(TEXT): $(C)/pack.image $(MSG_FILES) $(MERGED_MADE) $(TEXT_EXEC) $(P)/text.scri
 	rm before-text.image; \
 	mv b.image $@
 
-$(DISKS): $(TEXT) $(P)/disks.script $(T)/blankdc42.py $(T)/mkpram.py | $(ROM) $(DD)
+$(RAWDISKS): $(TEXT) $(P)/disks.script $(T)/blankdc42.py $(T)/mkpram.py | $(ROM) $(RAW)
 	$(newwd); cd $(wd); \
 	cp $(TEXT) b.image; \
 	for n in 1 2 3 4 5; do python3 $(T)/blankdc42.py new$$n.dc42; done; \
@@ -602,14 +608,14 @@ $(DISKS): $(TEXT) $(P)/disks.script $(T)/blankdc42.py $(T)/mkpram.py | $(ROM) $(
 	$(CHECK) new3.dc42 --min 5 SYS2LIB.OBJ TKLIB.OBJ; \
 	$(CHECK) new4.dc42 --min 27 SYSTEM.DMALERTSPHRASE 'shell.Office System'; \
 	$(CHECK) new5.dc42 --min 5 FONT.LIB; \
-	for n in 1 2 3 4 5; do mv new$$n.dc42 $(DD)/LOS$$n-$(TAG).dc42; done; \
+	for n in 1 2 3 4 5; do mv new$$n.dc42 $(RAW)/LOS$$n.dc42; done; \
 	rm -f blank1.dc42 b.image pram.bin; \
 	touch $@
 
 # a ProFile of 5 MB is 9,728 blocks of 532 bytes, one of 10 MB twice that
-$(DD)/installed-$(TAG)-%MB.image: $(DISKS) $(P)/test.script | $(ROM)
+$(DD)/installed-$(TAG)-%MB.image: $(RAWDISKS) $(P)/test.script | $(ROM) $(DD)
 	$(newwd); cd $(wd); \
-	for n in 1 2 3 4 5; do cp $(DD)/LOS$$n-$(TAG).dc42 inst$$n.dc42; done; \
+	for n in 1 2 3 4 5; do cp $(RAW)/LOS$$n.dc42 inst$$n.dc42; done; \
 	head -c $$(($* * 9728 / 5 * 532)) /dev/zero > installed.image; \
 	$(LISA) -pram "" -profile installed.image -frames 600 \
 	  -floppyboot -after 9000 -script $(call script,test.script) \
@@ -623,3 +629,27 @@ $(DD)/installed-$(TAG)-%MB.image: $(DISKS) $(P)/test.script | $(ROM)
 	$(CHECK) installed.image --new before-boot.image 1; \
 	rm -f before-boot.image; \
 	mv installed.image $@
+
+# the Office System diskettes with the Desktop's catalog, as Apple's have it:
+# the File Manager makes them without, so a running Desktop finds them "not
+# in the standard format". The installed Office System shows the alert for
+# LOS1, scripts/host/loscatalog.py finds its Repair button and writes the
+# steps that repair each diskette, rename it after its volume and eject it
+$(DISKS): $(RAWDISKS) $(DD)/installed-$(TAG)-$(PROFILE_MB)MB.image \
+  $(T)/loscatalog.py | $(ROM) $(DD)
+	$(newwd); cd $(wd); \
+	for n in 1 2 3 4 5; do cp $(RAW)/LOS$$n.dc42 LOS$$n.dc42; done; \
+	cp $(RAW)/LOS1.dc42 probe.dc42; \
+	cp $(DD)/installed-$(TAG)-$(PROFILE_MB)MB.image probe.image; \
+	$(LISA) -pram "" -profile probe.image -frames 1 \
+	  -script "idle=1800,100000 disk=probe.dc42 3000 idle=1800,30000 png=alert.png" | tail -1; \
+	python3 $(T)/loscatalog.py alert.png LOS1.dc42 LOS2.dc42 LOS3.dc42 LOS4.dc42 LOS5.dc42 > catalog.script; \
+	cp $(DD)/installed-$(TAG)-$(PROFILE_MB)MB.image catalog.image; \
+	$(LISA) -pram "" -profile catalog.image -frames 1 \
+	  -script "$$(cat catalog.script)" -png catalog.png | tail -1; \
+	for n in 1 2 3 4 5; do \
+	  $(CHECK) LOS$$n.dc42 --new $(RAW)/LOS$$n.dc42 3 '{!CATALOG}' '{!CATALOG}$$R' '{!SaveDesktop}' || exit 1; \
+	done; \
+	for n in 1 2 3 4 5; do mv LOS$$n.dc42 $(DD)/LOS$$n-$(TAG).dc42; done; \
+	rm -f probe.dc42 probe.image catalog.image; \
+	touch $@

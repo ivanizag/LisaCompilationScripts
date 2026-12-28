@@ -40,11 +40,18 @@ The full build does all these steps:
 - `make text`: puts the message files of messages/us (or MESSAGES) on
             the disk and makes the phrase and button files from them: a
             change of text reruns only this step and those after
-- `make disks`: creates the diskette images with the build results: out/disks/us/LOS1-us.dc42 to LOS5-us.dc42,
-            with the parameter memory settings of scripts/host/mkpram.py
-- `make test`: install from the install diskettes on a blank 5 MB ProFile and tests that it
-            runs in the emulator: out/disks/us/installed-us-5MB.image
+- `make test`: creates the diskette images with the build results, with the parameter memory
+            settings of scripts/host/mkpram.py, installs from them on a blank 5 MB ProFile
+            and tests that it runs in the emulator: out/disks/us/installed-us-5MB.image
             (installed-us-10MB.image with PROFILE_MB=10)
+- `make disks`: gives those diskettes the Desktop's catalog, booting the test install:
+            out/disks/us/LOS1-us.dc42 to LOS5-us.dc42. The Workshop's File Manager makes
+            them without it ({!CATALOG}, {!CATALOG}$R and {!SaveDesktop}), which is enough
+            to start the Lisa and install, but a running Desktop finds them "not in the
+            standard Lisa Office System format". The Desktop's own Repair writes it, as
+            Apple's diskettes have it, and each is renamed after its volume, Office System
+            1 3.0...: scripts/host/loscatalog.py finds the Repair button on the screen, for
+            any language, and writes the steps.
 
 The same in Spanish, with the message files of messages/es:
 - `make all_es`: runs `text_es`, `disks_es` and `test_es`, into `out/disks/es/`. The steps
